@@ -1,0 +1,14 @@
+{"row": 2, "column": "conc_mgL", "raw": "12.5", "new": "12500.0", "rule": "unit_convert:mg/L->µg/Lx1000", "action": "converted", "column_out": "concentration_ugL"}
+{"row": 2, "column": "yield_pct", "raw": "９２．５", "new": "92.5", "rule": "numeric_normalize:fullwidth_to_ascii", "action": "normalized", "column_out": "yield_percent"}
+{"row": 2, "column": "batch_note", "raw": "瀵圭収缁勫埆", "new": "对照组别", "rule": "mojibake_repair:utf8_via_gbk", "action": "repaired"}
+{"row": 3, "column": "conc_mgL", "raw": "-999", "new": "", "rule": "sentinel_to_missing", "action": "normalized", "column_out": "concentration_ugL"}
+{"row": 3, "column": "batch_note", "raw": "å æ ·éå¤", "new": "å æ ·éå¤", "rule": "mojibake_repair:utf8_via_gbk", "action": "flag", "note": "repair failed, kept raw: 'gbk' codec can't encode character '\\xe5' in position 0: illegal multibyte sequence"}
+{"row": 4, "column": "conc_mgL", "raw": "12.5", "new": "12500.0", "rule": "unit_convert:mg/L->µg/Lx1000", "action": "converted", "column_out": "concentration_ugL"}
+{"row": 4, "column": "batch_note", "raw": "瀵圭収缁勫埆", "new": "对照组别", "rule": "mojibake_repair:utf8_via_gbk", "action": "repaired"}
+{"row": 5, "column": "conc_mgL", "raw": "1,024.5", "new": "1024.5", "rule": "numeric_normalize:strip_thousands_sep", "action": "normalized", "column_out": "concentration_ugL"}
+{"row": 5, "column": "conc_mgL", "raw": "1,024.5", "new": "1024500.0", "rule": "unit_convert:mg/L->µg/Lx1000", "action": "converted", "column_out": "concentration_ugL"}
+{"row": 5, "column": "yield_pct", "raw": "105.2", "new": "105.2", "rule": "qc_range:[0,100]", "action": "flag", "column_out": "yield_percent", "note": "out of QC range; value kept"}
+{"row": 6, "column": "conc_mgL", "raw": "0", "new": "0", "rule": "unit_convert:mg/L->µg/Lx1000", "action": "converted", "column_out": "concentration_ugL"}
+{"row": 7, "column": "conc_mgL", "raw": "7.3E2", "new": "730000", "rule": "unit_convert:mg/L->µg/Lx1000", "action": "converted", "column_out": "concentration_ugL"}
+{"row": 8, "column": "conc_mgL", "raw": "~5.2", "new": "~5.2", "rule": "numeric_parse", "action": "flag", "column_out": "concentration_ugL", "note": "not parseable as number; raw kept"}
+{"row": 4, "column": "sample_id", "raw": ["s-01"], "new": null, "rule": "dedup:flag_only", "action": "flag", "note": "duplicate of row 2; kept"}

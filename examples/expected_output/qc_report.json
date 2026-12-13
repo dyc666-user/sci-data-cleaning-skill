@@ -1,0 +1,50 @@
+{
+  "case_id": "EXAMPLE-DEMO",
+  "input_file": "E:\\北化分赛\\bohrium\\sci-data-cleaning\\examples\\example_raw.csv",
+  "encoding_used": "utf-8-sig",
+  "encoding_notes": [],
+  "delimiter": ",",
+  "rows_in": 7,
+  "rows_out": 7,
+  "exact_duplicate_rows_remaining": 0,
+  "key_duplicate_flags": 1,
+  "dedup_action": "flag_only",
+  "columns": {
+    "sample_id": {
+      "missing_after_clean": 0,
+      "missing_rate": 0.0,
+      "sentinel_normalized": 0,
+      "unit_converted": 0,
+      "out_of_range_flagged": 0,
+      "unparseable_flagged": 0
+    },
+    "concentration_ugL": {
+      "missing_after_clean": 1,
+      "missing_rate": 0.14285714285714285,
+      "sentinel_normalized": 1,
+      "unit_converted": 5,
+      "out_of_range_flagged": 0,
+      "unparseable_flagged": 1
+    },
+    "yield_percent": {
+      "missing_after_clean": 0,
+      "missing_rate": 0.0,
+      "sentinel_normalized": 0,
+      "unit_converted": 0,
+      "out_of_range_flagged": 1,
+      "unparseable_flagged": 0
+    },
+    "batch_note": {
+      "missing_after_clean": 0,
+      "missing_rate": 0.0,
+      "sentinel_normalized": 0,
+      "unit_converted": 0,
+      "out_of_range_flagged": 0,
+      "unparseable_flagged": 0
+    }
+  },
+  "change_log_records": 14,
+  "imputation_performed": false,
+  "generated_utc": "2026-12-13T11:25:21.323733+00:00",
+  "generator": "clean_table.py (stdlib, deterministic)"
+}

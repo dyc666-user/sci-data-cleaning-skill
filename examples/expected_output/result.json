@@ -1,0 +1,7 @@
+{
+  "status": "success",
+  "cleaned_table": "cleaned.csv",
+  "quality_report": "qc_report.md",
+  "uncertainty": "batch_note 第3行乱码修复失败已保留原值并标记（示例数据）",
+  "case_id": "EXAMPLE-DEMO"
+}

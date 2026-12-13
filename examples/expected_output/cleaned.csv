@@ -1,0 +1,8 @@
+sample_id,concentration_ugL,yield_percent,batch_note,concentration_ugL__raw
+S-01,12500.0,92.5,对照组别,12.5
+S-02,,88.1,å æ ·éå¤,
+s-01 ,12500.0,91.8,对照组别,12.5
+S-03,1024500.0,105.2,ok,"1,024.5"
+S-04,0,0,ok,0
+S-05,730000,95.0,ok,7.3E2
+S-06,~5.2,90.0,ok,~5.2
