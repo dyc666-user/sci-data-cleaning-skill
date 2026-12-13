@@ -1,0 +1,16 @@
+{
+  "case_id": "DEMO-SYNTHETIC",
+  "source": {"path": "examples/example_data.csv", "encoding": "utf-8-sig"},
+  "units": {"score": "synthetic-unit", "biomarker": "synthetic-index"},
+  "missing_values": ["-999"],
+  "dedup": {"action": "exact", "keys": []},
+  "alpha": 0.05,
+  "seed": 20261213,
+  "figures": true,
+  "analyses": [
+    {"id": "descriptive", "type": "descriptive", "columns": ["score", "biomarker"], "by": "group"},
+    {"id": "group_comparison", "type": "group_compare", "outcome": "score", "group": "group", "design": "independent", "method": "auto", "posthoc": true},
+    {"id": "association", "type": "correlation", "x": "biomarker", "y": "score", "method": "pearson"},
+    {"id": "regression", "type": "regression", "outcome": "score", "predictors": ["biomarker"]}
+  ]
+}

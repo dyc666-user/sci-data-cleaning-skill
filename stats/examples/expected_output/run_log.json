@@ -1,0 +1,14 @@
+{
+  "started_note": "Timestamp records completion only; numeric results are deterministic",
+  "completed_utc": "2026-12-13T14:37:34.056510+00:00",
+  "plan": "examples\\example_plan.json",
+  "outdir": "examples\\expected_output",
+  "status": "success",
+  "seed": 20261213,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  }
+}
