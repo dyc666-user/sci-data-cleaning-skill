@@ -1,0 +1,74 @@
+{
+  "before": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v1\\presentation.pptx",
+  "after": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v2\\presentation.pptx",
+  "before_sha256": "6c4f492bbf9f8ebed7ee470cc0776ea90da345fbe51547318c060cc53d95924b",
+  "after_sha256": "9992f47d1d65862195c0861cb0c2fb54f7ff3118476ad9a31659b7bc3483e09d",
+  "before_slides": 6,
+  "after_slides": 6,
+  "changed_slides": [
+    {
+      "slide_id": "257",
+      "before_page": 2,
+      "after_page": 2,
+      "position_changed": false,
+      "layout_before": "Title and Content",
+      "layout_after": "Title and Content",
+      "notes_changed": true,
+      "shapes": [
+        {
+          "shape_id": 3,
+          "name": "Content Placeholder 2",
+          "changes": {
+            "text": {
+              "before": "Structured retrieval targets evidence coverage in synthetic benchmarks.\nThe proposed contribution is a two-stage method with explicit evidence links.",
+              "after": "Structured retrieval focuses on evidence coverage in synthetic benchmarks.\nThe proposed contribution is a two-stage method with explicit evidence links."
+            }
+          }
+        }
+      ],
+      "added_shapes": [],
+      "deleted_shapes": []
+    },
+    {
+      "slide_id": "259",
+      "before_page": 4,
+      "after_page": 4,
+      "position_changed": false,
+      "layout_before": "Title Only",
+      "layout_after": "Title Only",
+      "notes_changed": false,
+      "shapes": [
+        {
+          "shape_id": 4,
+          "name": "EvidenceChart",
+          "changes": {
+            "box": {
+              "before": [
+                5303520,
+                1417320,
+                6126480,
+                4114800
+              ],
+              "after": [
+                5120640,
+                1508760,
+                6126480,
+                3977639
+              ]
+            }
+          }
+        }
+      ],
+      "added_shapes": [],
+      "deleted_shapes": []
+    }
+  ],
+  "added_slide_ids": [],
+  "deleted_slide_ids": [],
+  "template_changed_parts": [],
+  "summary": {
+    "changed_slide_count": 2,
+    "unchanged_slide_count": 4,
+    "template_changed": false
+  }
+}

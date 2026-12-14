@@ -1,0 +1,55 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "success",
+  "mode": "edit",
+  "source_deck": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v1\\presentation.pptx",
+  "source_deck_sha256": "6c4f492bbf9f8ebed7ee470cc0776ea90da345fbe51547318c060cc53d95924b",
+  "pptx": "presentation.pptx",
+  "pptx_sha256": "9992f47d1d65862195c0861cb0c2fb54f7ff3118476ad9a31659b7bc3483e09d",
+  "slide_count": 6,
+  "revision_id": "20261214T091730_6c4f492bbf",
+  "before_snapshot": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\history\\revisions\\20261214T091730_6c4f492bbf\\before.pptx",
+  "after_snapshot": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\history\\revisions\\20261214T091730_6c4f492bbf\\after.pptx",
+  "notes_present": true,
+  "render": {
+    "preview_status": "ok",
+    "preview_reason": "",
+    "renderer": "powerpoint-com",
+    "pdf": "slides.pdf",
+    "png": [
+      {
+        "path": "preview\\slide-1.png",
+        "sha256": "69d9196008d10b765155787ae277af3a82fe600140ea920d365a07ad7215cda5",
+        "bytes": 23991
+      },
+      {
+        "path": "preview\\slide-2.png",
+        "sha256": "62408fdd5fdff1485e2639121b514a5cc4384710a907ca008e2f1694836d0213",
+        "bytes": 55101
+      },
+      {
+        "path": "preview\\slide-3.png",
+        "sha256": "37cda0a1368d0223fe41f63d622553cd032929db9392934d0a8aae1de3c55e13",
+        "bytes": 38569
+      },
+      {
+        "path": "preview\\slide-4.png",
+        "sha256": "85a7ecc563aec04d115782cf1cb478cb208c62baa3a177ffa9e71fe83c07001d",
+        "bytes": 74053
+      },
+      {
+        "path": "preview\\slide-5.png",
+        "sha256": "2e44a44f392743d5c07ae1fb0628a72963cc36b908ca36c5a61527a89809f99b",
+        "bytes": 39737
+      },
+      {
+        "path": "preview\\slide-6.png",
+        "sha256": "6a7cfa99850b63de7b34fb9f240f6d34ed07ce3b3c5dece5529298d1b6490dce",
+        "bytes": 48881
+      }
+    ],
+    "png_count": 6,
+    "dpi": 110,
+    "pdf_sha256": "974cfa883565b06b7c4857cdc771155e0b69950d384d75fb41aba8549b13bec9"
+  }
+}

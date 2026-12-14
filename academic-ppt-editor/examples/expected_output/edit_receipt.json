@@ -1,0 +1,22 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "revision_id": "20261214T091730_6c4f492bbf",
+  "before": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\history\\revisions\\20261214T091730_6c4f492bbf\\before.pptx",
+  "after": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\history\\revisions\\20261214T091730_6c4f492bbf\\after.pptx",
+  "source_sha256": "6c4f492bbf9f8ebed7ee470cc0776ea90da345fbe51547318c060cc53d95924b",
+  "output_sha256": "9992f47d1d65862195c0861cb0c2fb54f7ff3118476ad9a31659b7bc3483e09d",
+  "target_shape_ids": {
+    "257": [
+      3
+    ],
+    "259": [
+      4
+    ]
+  },
+  "touched_slide_ids": [
+    "257",
+    "259"
+  ],
+  "operation_count": 3,
+  "label": "Local wording, notes and chart layout revision"
+}

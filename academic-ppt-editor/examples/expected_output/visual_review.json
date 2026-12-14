@@ -1,0 +1,17 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "pass",
+  "version": "v2 local revision",
+  "renderer": "powerpoint-com",
+  "preview_directory": "preview/",
+  "image_dimensions": [1467, 825],
+  "slides": [
+    {"slide": 1, "status": "pass", "observation": "未触及页面；论文标题、受众和首页来源脚注完整。"},
+    {"slide": 2, "status": "pass", "observation": "run 内修改后 focuses on evidence coverage 换行正常；第二 bullet、来源和备注更新未造成遮挡。"},
+    {"slide": 3, "status": "pass", "observation": "未触及页面；标题与 retriever/reader 正文保持。"},
+    {"slide": 4, "status": "pass", "observation": "原生 chart 移动后无标题/文字重叠；80/92 与 Figure 1 证据一致。初轮自动纵轴 74–94% 已修正为 0–100%，避免视觉夸大。"},
+    {"slide": 5, "status": "pass", "observation": "未触及页面；合成数据与外部有效性限制完整。"},
+    {"slide": 6, "status": "pass", "observation": "未触及页面；结论、适用边界和来源脚注保持。"}
+  ],
+  "limitations": "仅覆盖合成 v2 实际渲染，不认证平台正式案例、所有模板或科学语义。"
+}

@@ -1,0 +1,35 @@
+{
+  "base_plan": "example_plan.json",
+  "starting_deck": "work/v1/presentation.pptx",
+  "revision": {"label": "Local wording, notes and chart layout revision", "reason": "Demonstrate guarded editing without regenerating untouched slides."},
+  "operations": [
+    {
+      "type": "replace_runs",
+      "slide": 2,
+      "target": {
+        "placeholder_idx": 1,
+        "expected_text": "Structured retrieval targets evidence coverage in synthetic benchmarks.\nThe proposed contribution is a two-stage method with explicit evidence links."
+      },
+      "replacements": [{"expected": "targets evidence coverage", "new": "focuses on evidence coverage"}]
+    },
+    {
+      "type": "set_notes",
+      "slide": 2,
+      "notes": {
+        "speaker": "Emphasize that the revised wording narrows attention to evidence coverage without changing the research claim.",
+        "transition": "Move from this focused problem statement to the two-stage method.",
+        "qa": "The edit changes presentation wording only; all source terminology and scope remain unchanged."
+      }
+    },
+    {
+      "type": "move_resize",
+      "slide": 4,
+      "target": {"shape_name": "EvidenceChart"},
+      "expected_box": {"x": 5.8, "y": 1.55, "w": 6.7, "h": 4.5},
+      "x": 5.6,
+      "y": 1.65,
+      "w": 6.7,
+      "h": 4.35
+    }
+  ]
+}

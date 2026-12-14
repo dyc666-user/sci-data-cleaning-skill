@@ -1,0 +1,27 @@
+﻿python : test_01_synthetic_pdf_and_real_template (__main__.DeckEditorTests.test_01_synthetic_pdf_and_real_template) ...
+ ok
+At line:1 char:129
++ ... UTF8Encoding]::new($false); python "scripts\selftest.py" 2>&1|Out-Fil ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_synthet...emplate) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_native_chart_workbook_axis_and_notes (__main__.DeckEditorTests.test_02_native_chart_workbook_axis_and_notes) ..
+. ok
+test_03_real_render_and_all_evidence_verified (__main__.DeckEditorTests.test_03_real_render_and_all_evidence_verified) 
+... ok
+test_04_wrong_verbatim_quote_rejected (__main__.DeckEditorTests.test_04_wrong_verbatim_quote_rejected) ... ok
+test_05_guarded_local_edit_and_non_target_preservation (__main__.DeckEditorTests.test_05_guarded_local_edit_and_non_tar
+get_preservation) ... ok
+test_06_wrong_expected_text_and_box_rejected (__main__.DeckEditorTests.test_06_wrong_expected_text_and_box_rejected) ..
+. ok
+test_07_chart_data_update_and_guard (__main__.DeckEditorTests.test_07_chart_data_update_and_guard) ... ok
+test_08_named_versions_and_rollback (__main__.DeckEditorTests.test_08_named_versions_and_rollback) ... ok
+test_09_slide_count_constraint_enforced (__main__.DeckEditorTests.test_09_slide_count_constraint_enforced) ... ok
+test_10_missing_notes_rejected (__main__.DeckEditorTests.test_10_missing_notes_rejected) ... ok
+test_11_full_slide_raster_rejected (__main__.DeckEditorTests.test_11_full_slide_raster_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 32.985s
+
+OK

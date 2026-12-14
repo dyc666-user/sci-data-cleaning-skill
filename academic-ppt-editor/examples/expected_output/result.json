@@ -1,0 +1,25 @@
+{
+  "editable_presentation": "presentation.pptx（运行时二进制；按 examples/README.md 重建）",
+  "evidence_map": "evidence_map.json",
+  "speaker_notes": "speaker_notes.md",
+  "rendered_preview": {
+    "pdf": "slides.pdf（运行时生成）",
+    "manifest": "render_log.json",
+    "png_count": 6
+  },
+  "version_diff": {
+    "json": "version_diff.json",
+    "markdown": "version_diff.md",
+    "changed_slides": [
+      2,
+      4
+    ]
+  },
+  "rollback": {
+    "receipt": "edit_receipt.json",
+    "history": "before/after 快照由 edit_deck 保留；命名版本由 version_deck.py 管理"
+  },
+  "status": "success",
+  "limitations": "仅为合成最小示例；PPTX/PDF/PNG 和快照不进入文本提交包。科学语义与正式案例表现仍需平台评测。",
+  "case_id": "SYNTHETIC-PAPER-DECK"
+}
