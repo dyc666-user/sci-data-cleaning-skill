@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "failures": [],
+  "warnings": [],
+  "checks": [
+    "same cleaned row count: 18"
+  ],
+  "source_sha256": "cb54bd1db3c30348495728d760a98e64acada362b6bdb512004a016be43f5e05",
+  "plan_sha256": "0a36493cabb02775fe1b3ffef56b8ef1ff8297b571c1642755a9a7d81b479586",
+  "numeric_backfill": "statistics report and captions are copied programmatically from their JSON-linked generators; no manual number transcription",
+  "visual_review": "actual PNG review remains required; see figures/visual_audit.json"
+}

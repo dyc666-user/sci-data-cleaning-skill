@@ -1,0 +1,35 @@
+{
+  "case_id": "DEMO-MULTISTEP-SYNTHETIC",
+  "input_dir": "input",
+  "source": {"path": "input/example_data.csv", "encoding": "utf-8-sig"},
+  "units": {"score": "synthetic-unit", "biomarker": "synthetic-index"},
+  "missing_values": ["-999"],
+  "dedup": {"action": "exact", "keys": []},
+  "alpha": 0.05,
+  "seed": 20261214,
+  "analyses": [
+    {"id": "descriptive_by_group", "type": "descriptive", "columns": ["score", "biomarker"], "by": "group"},
+    {"id": "three_group_comparison", "type": "group_compare", "group": "group", "outcome": "score", "groups": ["A", "B", "C"],
+     "method": "auto", "design": "independent", "posthoc": true, "diagnostics": true},
+    {"id": "score_biomarker_correlation", "type": "correlation", "x": "score", "y": "biomarker", "method": "pearson"}
+  ],
+  "style": {"formats": ["svg", "png"], "dpi": 300, "font_family": "auto", "panel_width_mm": 89, "panel_height_mm": 60},
+  "figures": [
+    {
+      "id": "figure1_comparison",
+      "ncols": 2,
+      "caption": "合成三组观测的分布与均值比较。箱线图显示中位数、四分位数与全部原始点；柱为均值，误差线为双侧 95% t 置信区间。",
+      "panels": [
+        {"id": "distribution", "label": "A", "type": "box", "x": "group", "y": "score", "title": "Observed distributions",
+         "significance": [{"x1": "A", "x2": "B", "p": 0.0011363554001152703, "label": "p=0.00114", "method": "Welch t with Holm correction", "evidence": "example_stats.json"}]},
+        {"id": "means", "label": "B", "type": "bar", "x": "group", "y": "score", "aggregation": "mean", "error": "ci95", "raw_points": true, "title": "Mean and 95% CI"}
+      ]
+    },
+    {
+      "id": "figure2_association",
+      "ncols": 1,
+      "caption": "合成 biomarker 与 score 的散点关系。颜色和点形共同区分类别；关联不表示因果。",
+      "panels": [{"id": "scatter", "label": "A", "type": "scatter", "x": "biomarker", "y": "score", "color": "group"}]
+    }
+  ]
+}

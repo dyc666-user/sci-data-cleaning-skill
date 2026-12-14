@@ -1,0 +1,334 @@
+{
+  "case_id": "DEMO-MULTISTEP-SYNTHETIC",
+  "status": "success",
+  "alpha": 0.05,
+  "source": {
+    "path": "input\\example_data.csv",
+    "label": "input\\example_data.csv",
+    "encoding": "utf-8-sig",
+    "sha256": "cb54bd1db3c30348495728d760a98e64acada362b6bdb512004a016be43f5e05"
+  },
+  "cleaning": {
+    "missing_normalized": [
+      {
+        "column": "score",
+        "count": 1,
+        "examples": [
+          {
+            "source_row": 6,
+            "raw": "-999"
+          }
+        ]
+      }
+    ],
+    "duplicates": {
+      "action": "exact",
+      "keys": [
+        "id",
+        "group",
+        "score",
+        "biomarker"
+      ],
+      "keep": "first",
+      "dropped_source_rows": [
+        8
+      ]
+    },
+    "outliers": "IQR candidates are reported in descriptive output; never dropped automatically",
+    "row_count_input": 19,
+    "row_count_analyzable": 18
+  },
+  "units": {
+    "score": "synthetic-unit",
+    "biomarker": "synthetic-index"
+  },
+  "analyses": [
+    {
+      "type": "descriptive",
+      "id": "descriptive_by_group",
+      "columns": {},
+      "by": "group",
+      "groups": {
+        "A": {
+          "score": {
+            "n": 5,
+            "missing": 1,
+            "mean": 10.739999999999998,
+            "sd": 0.8532291603080615,
+            "mean_ci": [
+              9.68057606942785,
+              11.799423930572146
+            ],
+            "median": 10.6,
+            "q1": 10.2,
+            "q3": 11.1,
+            "min": 9.8,
+            "max": 12.0,
+            "skewness": 0.7085235657144051,
+            "iqr_outlier_count": 0,
+            "iqr_outlier_source_rows": []
+          },
+          "biomarker": {
+            "n": 6,
+            "missing": 0,
+            "mean": 2.316666666666667,
+            "sd": 0.31885210782848317,
+            "mean_ci": [
+              1.9820519008554993,
+              2.6512814324778344
+            ],
+            "median": 2.3,
+            "q1": 2.125,
+            "q3": 2.475,
+            "min": 1.9,
+            "max": 2.8,
+            "skewness": 0.3290492056063855,
+            "iqr_outlier_count": 0,
+            "iqr_outlier_source_rows": []
+          }
+        },
+        "B": {
+          "score": {
+            "n": 6,
+            "missing": 0,
+            "mean": 13.416666666666666,
+            "sd": 0.6337717780610518,
+            "mean_ci": [
+              12.75156397520915,
+              14.081769358124182
+            ],
+            "median": 13.3,
+            "q1": 12.95,
+            "q3": 13.875,
+            "min": 12.7,
+            "max": 14.3,
+            "skewness": 0.4131230439798155,
+            "iqr_outlier_count": 0,
+            "iqr_outlier_source_rows": []
+          },
+          "biomarker": {
+            "n": 6,
+            "missing": 0,
+            "mean": 3.4000000000000004,
+            "sd": 0.2607680962081059,
+            "mean_ci": [
+              3.126340666091389,
+              3.6736593339086117
+            ],
+            "median": 3.3499999999999996,
+            "q1": 3.225,
+            "q3": 3.55,
+            "min": 3.1,
+            "max": 3.8,
+            "skewness": 0.6090604323199642,
+            "iqr_outlier_count": 0,
+            "iqr_outlier_source_rows": []
+          }
+        },
+        "C": {
+          "score": {
+            "n": 6,
+            "missing": 0,
+            "mean": 16.333333333333332,
+            "sd": 1.888562063228706,
+            "mean_ci": [
+              14.351408996025635,
+              18.31525767064103
+            ],
+            "median": 15.85,
+            "q1": 15.25,
+            "q3": 16.299999999999997,
+            "min": 14.8,
+            "max": 20.0,
+            "skewness": 1.9384772418760152,
+            "iqr_outlier_count": 1,
+            "iqr_outlier_source_rows": [
+              20
+            ]
+          },
+          "biomarker": {
+            "n": 6,
+            "missing": 0,
+            "mean": 4.583333333333333,
+            "sd": 0.7359800721939873,
+            "mean_ci": [
+              3.810969615319743,
+              5.355697051346923
+            ],
+            "median": 4.35,
+            "q1": 4.1499999999999995,
+            "q3": 4.625,
+            "min": 4.0,
+            "max": 6.0,
+            "skewness": 1.8846664135103415,
+            "iqr_outlier_count": 1,
+            "iqr_outlier_source_rows": [
+              20
+            ]
+          }
+        }
+      },
+      "status": "success"
+    },
+    {
+      "type": "group_compare",
+      "id": "three_group_comparison",
+      "design": "independent",
+      "method": "welch_anova",
+      "outcome": "score",
+      "group": "group",
+      "group_labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "groups": {
+        "A": {
+          "n": 5,
+          "mean": 10.739999999999998,
+          "sd": 0.8532291603080615,
+          "median": 10.6,
+          "q1": 10.2,
+          "q3": 11.1,
+          "min": 9.8,
+          "max": 12.0
+        },
+        "B": {
+          "n": 6,
+          "mean": 13.416666666666666,
+          "sd": 0.6337717780610518,
+          "median": 13.3,
+          "q1": 12.95,
+          "q3": 13.875,
+          "min": 12.7,
+          "max": 14.3
+        },
+        "C": {
+          "n": 6,
+          "mean": 16.333333333333332,
+          "sd": 1.888562063228706,
+          "median": 15.85,
+          "q1": 15.25,
+          "q3": 16.299999999999997,
+          "min": 14.8,
+          "max": 20.0
+        }
+      },
+      "assumptions": {
+        "normality_by_group": {
+          "A": {
+            "test": "Shapiro-Wilk",
+            "status": "completed",
+            "n": 5,
+            "W": 0.9685736270572798,
+            "p": 0.8660223275334071,
+            "interpretation": "p>=alpha means not rejected, not proof of normality"
+          },
+          "B": {
+            "test": "Shapiro-Wilk",
+            "status": "completed",
+            "n": 6,
+            "W": 0.9384328953623234,
+            "p": 0.6465988705226959,
+            "interpretation": "p>=alpha means not rejected, not proof of normality"
+          },
+          "C": {
+            "test": "Shapiro-Wilk",
+            "status": "completed",
+            "n": 6,
+            "W": 0.7821937686181054,
+            "p": 0.04040068997715769,
+            "interpretation": "p>=alpha means not rejected, not proof of normality"
+          }
+        },
+        "variance": {
+          "test": "Levene (median center)",
+          "status": "completed",
+          "statistic": 0.6886171368379461,
+          "p": 0.5184998477600844,
+          "interpretation": "Diagnostic only; default Welch inference is not selected by this p-value"
+        },
+        "independence": "Must be established from study design; not testable from values alone"
+      },
+      "alternative": "two-sided",
+      "test": {
+        "statistic": 25.802084078314195,
+        "df_between": 2,
+        "df_within": 8.229120972888436,
+        "p": 0.0002850612422231716,
+        "statistic_name": "F"
+      },
+      "effect": {
+        "name": "eta squared (descriptive total-SQ decomposition)",
+        "estimate": 0.7905227377754672,
+        "ci": [
+          0.7196335494752942,
+          0.9578770919672166
+        ],
+        "ci_method": "stratified percentile bootstrap, 1000 resamples",
+        "note": "Same eta-squared point estimate for classical and Welch ANOVA; Welch uses adjusted inference"
+      },
+      "posthoc": {
+        "method": "pairwise Welch t with Holm familywise correction",
+        "pairs": [
+          {
+            "group1": "A",
+            "group2": "B",
+            "mean_difference": -2.6766666666666676,
+            "statistic": -5.805898133276631,
+            "statistic_name": "Welch t",
+            "p_raw": 0.0005681777000576351,
+            "p_holm": 0.0011363554001152703
+          },
+          {
+            "group1": "A",
+            "group2": "C",
+            "mean_difference": -5.593333333333334,
+            "statistic": -6.501922677069352,
+            "statistic_name": "Welch t",
+            "p_raw": 0.0002944405680587493,
+            "p_holm": 0.000883321704176248
+          },
+          {
+            "group1": "B",
+            "group2": "C",
+            "mean_difference": -2.916666666666666,
+            "statistic": -3.586396904296134,
+            "statistic_name": "Welch t",
+            "p_raw": 0.011195862330203466,
+            "p_holm": 0.011195862330203466
+          }
+        ]
+      },
+      "status": "success",
+      "figure": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\analysis\\three_group_comparison.png"
+    },
+    {
+      "type": "correlation",
+      "id": "score_biomarker_correlation",
+      "method": "pearson",
+      "x": "score",
+      "y": "biomarker",
+      "n": 17,
+      "estimate": 0.9991777700116833,
+      "p": 2.6657054159521693e-22,
+      "ci": [
+        0.9976576632783112,
+        0.9997115152351014
+      ],
+      "ci_method": "Fisher z exact normal-transformation interval",
+      "missing_pairwise_excluded": 1,
+      "interpretation": "Association does not establish causation; inspect scatterplot and influential observations",
+      "status": "success",
+      "figure": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\analysis\\score_biomarker_correlation.png"
+    }
+  ],
+  "limitations": [],
+  "seed": 20261214,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  }
+}

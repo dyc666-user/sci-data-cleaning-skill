@@ -1,0 +1,109 @@
+{
+  "schema_version": "multistep-pipeline/v1",
+  "case_id": "DEMO-MULTISTEP-SYNTHETIC",
+  "plan_sha256": "0a36493cabb02775fe1b3ffef56b8ef1ff8297b571c1642755a9a7d81b479586",
+  "source_path": "E:\\北化分赛\\bohrium\\research-multistep\\examples\\input\\example_data.csv",
+  "source_sha256": "cb54bd1db3c30348495728d760a98e64acada362b6bdb512004a016be43f5e05",
+  "status": "success",
+  "steps": {
+    "inspect": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T05:19:20.669118+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T05:19:22.568401+00:00",
+      "log": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\logs\\inspect.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep\\scripts\\inspect_inputs.py",
+        "--input-dir",
+        "E:\\北化分赛\\bohrium\\research-multistep\\examples\\input",
+        "--out",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\input_inventory.json"
+      ],
+      "error": null
+    },
+    "analyze": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T05:19:22.570399+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T05:19:27.795507+00:00",
+      "log": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\logs\\analyze.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep\\scripts\\analyze.py",
+        "--plan",
+        "E:\\北化分赛\\bohrium\\research-multistep\\examples\\example_plan.json",
+        "--outdir",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\analysis"
+      ],
+      "error": null
+    },
+    "analyze_check": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T05:19:27.805023+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T05:19:29.688730+00:00",
+      "log": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\logs\\analyze_check.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep\\scripts\\check_analysis.py",
+        "--results",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\analysis\\analysis_results.json",
+        "--cleaned",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\analysis\\cleaned.csv",
+        "--report",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\analysis\\report.md"
+      ],
+      "error": null
+    },
+    "figures": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T05:19:29.688730+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T05:19:35.258321+00:00",
+      "log": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\logs\\figures.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep\\scripts\\visualize.py",
+        "--plan",
+        "E:\\北化分赛\\bohrium\\research-multistep\\examples\\example_plan.json",
+        "--outdir",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\figures"
+      ],
+      "error": null
+    },
+    "figure_audit": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T05:19:35.265849+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T05:19:37.227803+00:00",
+      "log": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\logs\\figure_audit.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep\\scripts\\audit_figure.py",
+        "--outdir",
+        "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\multistep_final_work\\figures"
+      ],
+      "error": null
+    },
+    "pipeline_audit": {
+      "status": "success",
+      "exit_code": 0
+    }
+  },
+  "invalidation": null,
+  "last_run": {
+    "started_utc": "2026-12-14T05:19:20.666118+00:00",
+    "skipped": [],
+    "completed_utc": "2026-12-14T05:19:37.248859+00:00"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}
