@@ -1,0 +1,8 @@
+{
+  "editable_presentation": "presentation.pptx（运行时二进制；按 examples/README.md 重建）",
+  "evidence_map": "evidence_map.json",
+  "speaker_notes": "speaker_notes.md",
+  "rendered_preview": {"pdf": "slides.pdf（运行时生成）", "manifest": "render_log.json", "png_count": 6},
+  "status": "success",
+  "limitations": "仅为合成最小示例；PPTX/PDF/PNG 不进入文本提交包。科学语义仍需对照原论文复核。"
+}

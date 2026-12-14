@@ -1,0 +1,92 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "mode": "create",
+  "template": "work/template.pptx",
+  "audience": "Synthetic journal club",
+  "duration_minutes": 6,
+  "slide_count": {"exact": 6},
+  "strict_numbers": true,
+  "style": {
+    "font_family": "Arial",
+    "title_font_size": 28,
+    "body_font_size": 19,
+    "min_font_size": 12,
+    "title_color": "17365D",
+    "body_color": "1F2937",
+    "body_space_after": 9
+  },
+  "slides": [
+    {
+      "id": "title",
+      "kind": "title",
+      "layout": "Title Slide",
+      "title": "Synthetic Study of Structured Retrieval",
+      "claim": "The paper studies structured retrieval with explicit evidence links.",
+      "elements": [{"type": "text", "name": "Audience", "x": 1.0, "y": 4.4, "w": 8.0, "h": 0.5, "text": "Synthetic journal club", "font_size": 16, "color": "5A6B7B"}],
+      "evidence": [{"source": "work/synthetic_paper.pdf", "page": 1, "section": "Title", "kind": "metadata", "attribution": "metadata", "quote": "Synthetic Study of Structured Retrieval"}],
+      "notes": {"speaker": "Frame the talk as a traceability problem rather than a general retrieval survey.", "transition": "Begin with the research question and the proposed contribution.", "qa": "All content in this example is synthetic."}
+    },
+    {
+      "id": "question",
+      "kind": "problem",
+      "layout": "Title and Content",
+      "title": "Evidence coverage defines the research problem",
+      "claim": "The work targets evidence coverage using structured retrieval.",
+      "body": ["Structured retrieval targets evidence coverage in synthetic benchmarks.", "The proposed contribution is a two-stage method with explicit evidence links."],
+      "evidence": [
+        {"source": "work/synthetic_paper.pdf", "page": 1, "section": "Research question", "kind": "text", "attribution": "own", "quote": "Research question: Structured retrieval improves evidence coverage in synthetic benchmarks."},
+        {"source": "work/synthetic_paper.pdf", "page": 1, "section": "Contribution", "kind": "text", "attribution": "own", "quote": "Contribution: We introduce a two-stage retrieval method with explicit evidence links."}
+      ],
+      "notes": {"speaker": "Separate the target outcome, evidence coverage, from the mechanism used to improve it.", "transition": "The next page explains how the retriever and reader implement that mechanism.", "qa": "Do not generalize beyond the synthetic benchmark stated in the paper."}
+    },
+    {
+      "id": "method",
+      "kind": "method",
+      "layout": "Title and Content",
+      "title": "Retriever and reader preserve explicit evidence links",
+      "claim": "The method ranks passages and selects evidence-linked answers.",
+      "body": ["The retriever ranks candidate passages.", "The reader selects answers with explicit evidence links."],
+      "evidence": [{"source": "work/synthetic_paper.pdf", "page": 1, "section": "Method", "kind": "method", "attribution": "own", "quote": "Method: The retriever ranks passages and the reader selects evidence-linked answers."}],
+      "notes": {"speaker": "Describe the division of labor between ranking passages and selecting an answer.", "transition": "This design leads directly to the evidence-coverage comparison.", "qa": "The source does not report model architecture or training hyperparameters."}
+    },
+    {
+      "id": "result",
+      "kind": "results",
+      "layout": "Title Only",
+      "title": "Figure 1: Structured retrieval improves evidence coverage",
+      "claim": "Structured retrieval reaches 92% evidence coverage, 12 percentage points above the baseline.",
+      "elements": [
+        {"type": "text", "name": "ResultCallout", "x": 0.7, "y": 1.55, "w": 4.8, "h": 2.0, "paragraphs": [{"text": "92% evidence coverage", "font_size": 27, "bold": true, "color": "1F6F78"}, {"text": "12 percentage points above baseline", "font_size": 19}], "alt_text": "Main result supported by Figure 1"},
+        {"type": "image", "name": "Figure1", "path": "work/figure1.png", "x": 5.8, "y": 1.25, "w": 6.7, "h": 4.9, "ref": "Figure 1", "alt_text": "Bar chart comparing baseline 80 percent with structured retrieval 92 percent"}
+      ],
+      "evidence": [
+        {"source": "work/synthetic_paper.pdf", "page": 2, "section": "Results", "ref": "Figure 1", "kind": "figure_data", "attribution": "own", "quote": "Figure 1. Evidence coverage is 92% for structured retrieval and 80% for the baseline."},
+        {"source": "work/synthetic_paper.pdf", "page": 2, "section": "Results", "kind": "text", "attribution": "own", "quote": "Structured retrieval increases evidence coverage by 12 percentage points over the baseline."}
+      ],
+      "notes": {"speaker": "Read the comparison as percentage points, not as a relative percentage increase.", "transition": "The effect is clear in this example, but its scope is constrained by the evaluation design.", "qa": "The source reports coverage only; it does not report significance or external validity."}
+    },
+    {
+      "id": "limitations",
+      "kind": "limitations",
+      "layout": "Title and Content",
+      "title": "Synthetic evaluation limits external validity",
+      "claim": "The evaluation does not establish external validity beyond synthetic data.",
+      "body": ["Evaluation uses only synthetic data.", "External validity is not established."],
+      "evidence": [{"source": "work/synthetic_paper.pdf", "page": 3, "section": "Discussion", "kind": "limitation", "attribution": "own", "quote": "Limitation: The evaluation uses only synthetic data and does not establish external validity."}],
+      "notes": {"speaker": "Keep this limitation attached to the main result rather than treating it as boilerplate.", "transition": "Conclude with the narrow claim that the evidence supports.", "qa": "No real-world dataset or human evaluation is reported."}
+    },
+    {
+      "id": "conclusion",
+      "kind": "conclusion",
+      "layout": "Title and Content",
+      "title": "Evidence links improve traceability within the tested setting",
+      "claim": "The supported conclusion is improved traceability in the synthetic setting.",
+      "body": ["Explicit evidence links improve traceability.", "The conclusion remains bounded by the synthetic evaluation."],
+      "evidence": [
+        {"source": "work/synthetic_paper.pdf", "page": 3, "section": "Conclusion", "kind": "text", "attribution": "own", "quote": "Conclusion: Explicit evidence links improve traceability in this synthetic setting."},
+        {"source": "work/synthetic_paper.pdf", "page": 3, "section": "Discussion", "kind": "limitation", "attribution": "own", "quote": "Limitation: The evaluation uses only synthetic data and does not establish external validity."}
+      ],
+      "notes": {"speaker": "Close on traceability and restate the evaluation boundary in one sentence.", "transition": "End of presentation.", "qa": "For follow-up, return to the page-level evidence map rather than adding unsupported claims."}
+    }
+  ]
+}

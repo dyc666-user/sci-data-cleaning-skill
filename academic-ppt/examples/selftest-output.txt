@@ -1,0 +1,21 @@
+﻿python : test_01_synthetic_pdf_and_real_template (__main__.DeckTests.test_01_synthetic_pdf_and_real_template) ... ok
+At line:1 char:129
++ ... UTF8Encoding]::new($false); python "scripts\selftest.py" 2>&1|Out-Fil ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_synthet...emplate) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_editable_six_slide_deck_and_native_notes (__main__.DeckTests.test_02_editable_six_slide_deck_and_native_notes) 
+... ok
+test_03_real_render_and_all_evidence_verified (__main__.DeckTests.test_03_real_render_and_all_evidence_verified) ... ok
+test_04_wrong_verbatim_quote_rejected (__main__.DeckTests.test_04_wrong_verbatim_quote_rejected) ... ok
+test_05_missing_notes_rejected (__main__.DeckTests.test_05_missing_notes_rejected) ... ok
+test_06_slide_count_constraint_enforced (__main__.DeckTests.test_06_slide_count_constraint_enforced) ... ok
+test_07_adapt_preserves_existing_deck_and_template (__main__.DeckTests.test_07_adapt_preserves_existing_deck_and_templa
+te) ... ok
+test_08_full_slide_raster_rejected (__main__.DeckTests.test_08_full_slide_raster_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 15.984s
+
+OK

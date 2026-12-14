@@ -1,0 +1,63 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "success",
+  "mode": "create",
+  "source_deck": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\template.pptx",
+  "source_deck_sha256": "cc46e812eec3e831ed4dc014dd073663217a70db83df7025b2881e1f1b56da66",
+  "pptx": "presentation.pptx",
+  "pptx_sha256": "ae6a0219cf17b0ff2dc2445c960ba2be545c201ffcdc82fa09dfeadc98f83dbb",
+  "slide_count": 6,
+  "slide_width_inches": 13.333332239720034,
+  "slide_height_inches": 7.5,
+  "layouts": [
+    "Title Slide",
+    "Title and Content",
+    "Title and Content",
+    "Title Only",
+    "Title and Content",
+    "Title and Content"
+  ],
+  "notes_present": true,
+  "evidence_slide_count": 6,
+  "render": {
+    "preview_status": "ok",
+    "preview_reason": "",
+    "renderer": "powerpoint-com",
+    "pdf": "slides.pdf",
+    "png": [
+      {
+        "path": "preview\\slide-1.png",
+        "sha256": "69d9196008d10b765155787ae277af3a82fe600140ea920d365a07ad7215cda5",
+        "bytes": 23991
+      },
+      {
+        "path": "preview\\slide-2.png",
+        "sha256": "ec58981b43b2f9d0233f4ca049ddf510508819f38d8a0b7faca8993f4369041b",
+        "bytes": 51645
+      },
+      {
+        "path": "preview\\slide-3.png",
+        "sha256": "37cda0a1368d0223fe41f63d622553cd032929db9392934d0a8aae1de3c55e13",
+        "bytes": 38569
+      },
+      {
+        "path": "preview\\slide-4.png",
+        "sha256": "dfa3301fc8b7ef60a0c9283526f9b802742df3f1b66168721739da655144c2ac",
+        "bytes": 60610
+      },
+      {
+        "path": "preview\\slide-5.png",
+        "sha256": "2e44a44f392743d5c07ae1fb0628a72963cc36b908ca36c5a61527a89809f99b",
+        "bytes": 39737
+      },
+      {
+        "path": "preview\\slide-6.png",
+        "sha256": "6a7cfa99850b63de7b34fb9f240f6d34ed07ce3b3c5dece5529298d1b6490dce",
+        "bytes": 48881
+      }
+    ],
+    "png_count": 6,
+    "dpi": 110,
+    "pdf_sha256": "ad8fdfbf59af9f94d33e497443c04b102c7491193a7bdd7441485ab8daa5aca1"
+  }
+}

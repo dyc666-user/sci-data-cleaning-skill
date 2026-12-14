@@ -1,0 +1,16 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "pass",
+  "renderer": "powerpoint-com",
+  "preview_directory": "preview/",
+  "image_dimensions": [1467, 825],
+  "slides": [
+    {"slide": 1, "status": "pass", "observation": "论文标题、受众和首页来源脚注完整；未见溢出或遮挡。"},
+    {"slide": 2, "status": "pass", "observation": "研究问题与贡献分为两个原生 bullets；换行正常，来源定位可读。"},
+    {"slide": 3, "status": "pass", "observation": "两行标题居中且未侵入正文；retriever/reader 分工完整。"},
+    {"slide": 4, "status": "pass", "observation": "Figure 1、92% 和 12 percentage points 表述一致；原图比例保持，图注和来源未遮挡。"},
+    {"slide": 5, "status": "pass", "observation": "合成数据与外部有效性限制完整，未作外推。"},
+    {"slide": 6, "status": "pass", "observation": "结论和适用边界同页呈现；标题换行和正文间距正常。"}
+  ],
+  "limitations": "该记录只覆盖合成示例的实际渲染，不认证平台正式案例或科学语义。"
+}
