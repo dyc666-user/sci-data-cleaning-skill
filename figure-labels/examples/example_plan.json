@@ -1,0 +1,56 @@
+{
+  "case_id": "DEMO-LABELS-SYNTHETIC",
+  "figures": [
+    {
+      "id": "figure_bilingual",
+      "source": "input/figure.svg",
+      "output": "figure_bilingual.svg",
+      "language": "bilingual",
+      "font_family": "Noto Sans SC",
+      "neutral_node_ids": ["zero", "hundred", "unit"],
+      "approved_unedited": [],
+      "protected_boxes": [{"id": "process_arrow", "x": 280, "y": 235, "width": 240, "height": 60}],
+      "edits": [
+        {
+          "node_id": "title",
+          "expected_text": "Protein Expresion",
+          "labels": [
+            {"lang": "zh-CN", "text": "蛋白质表达与线粒体功能"},
+            {"lang": "en", "text": "Protein expression and mitochondrial function", "scale": 0.85}
+          ],
+          "box": {"x": 40, "y": 30, "width": 720, "height": 100},
+          "font_size": 30,
+          "min_font_size": 14,
+          "line_gap": 6,
+          "text_anchor": "start"
+        },
+        {
+          "node_id": "nucleus_label",
+          "expected_text": "Nuclues",
+          "labels": [
+            {"lang": "zh-CN", "text": "细胞核"},
+            {"lang": "en", "text": "Cell nucleus", "scale": 0.85}
+          ],
+          "box": {"x": 60, "y": 170, "width": 180, "height": 100},
+          "font_size": 24,
+          "min_font_size": 12,
+          "line_gap": 4,
+          "text_anchor": "start"
+        },
+        {
+          "node_id": "mito_label",
+          "expected_text": "Membrane potential",
+          "labels": [
+            {"lang": "zh-CN", "text": "线粒体膜电位"},
+            {"lang": "en", "text": "Mitochondrial membrane potential", "scale": 0.8}
+          ],
+          "box": {"x": 550, "y": 165, "width": 195, "height": 130},
+          "font_size": 24,
+          "min_font_size": 12,
+          "line_gap": 4,
+          "text_anchor": "start"
+        }
+      ]
+    }
+  ]
+}

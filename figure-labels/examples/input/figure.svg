@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect id="background" x="0" y="0" width="800" height="500" fill="#FFFFFF"/>
+  <text id="title" x="40" y="60" font-family="Times New Roman" font-size="32" font-weight="700" fill="#1F2933">Protein Expresion</text>
+  <rect id="nucleus_panel" x="40" y="150" width="220" height="230" rx="16" fill="#0072B2"/>
+  <text id="nucleus_label" x="60" y="190" font-family="Times New Roman" font-size="24" fill="#FFFFFF">Nuclues</text>
+  <ellipse id="nucleus_icon" cx="150" cy="300" rx="55" ry="45" fill="#D9EEF7" stroke="#1F2933" stroke-width="3"/>
+  <path id="process_arrow" d="M290 265 L500 265" fill="none" stroke="#1F2933" stroke-width="4"/>
+  <rect id="mito_panel" x="540" y="150" width="220" height="230" rx="16" fill="#009E73"/>
+  <text id="mito_label" x="555" y="190" font-family="Times New Roman" font-size="24" fill="#FFFFFF">Membrane potential</text>
+  <ellipse id="mito_icon" cx="650" cy="320" rx="70" ry="38" fill="#D9EEF7" stroke="#1F2933" stroke-width="3"/>
+  <line id="axis" x1="100" y1="440" x2="700" y2="440" stroke="#1F2933" stroke-width="2"/>
+  <text id="zero" x="90" y="470" font-family="Times New Roman" font-size="16" fill="#1F2933">0</text>
+  <text id="hundred" x="680" y="470" font-family="Times New Roman" font-size="16" fill="#1F2933">100</text>
+  <text id="unit" x="360" y="470" font-family="Times New Roman" font-size="16" fill="#1F2933">ΔΨm (mV)</text>
+</svg>

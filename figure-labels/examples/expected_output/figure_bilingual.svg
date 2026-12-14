@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect id="background" x="0" y="0" width="800" height="500" fill="#FFFFFF" />
+  <text id="title" x="40.0" y="30.0" font-family="Noto Sans SC" font-size="30.0" font-weight="700" fill="#1F2933" text-anchor="start" data-source-text="Protein Expresion"><tspan x="40.0" y="60.0" font-size="30.0" xml:lang="zh-CN" data-lang="zh-CN">蛋白质表达与线粒体功能</tspan><tspan x="40.0" y="96.6" font-size="25.5" xml:lang="en" data-lang="en">Protein expression and mitochondrial function</tspan></text>
+  <rect id="nucleus_panel" x="40" y="150" width="220" height="230" rx="16" fill="#0072B2" />
+  <text id="nucleus_label" x="60.0" y="170.0" font-family="Noto Sans SC" font-size="24.0" fill="#FFFFFF" text-anchor="start" data-source-text="Nuclues"><tspan x="60.0" y="194.0" font-size="24.0" xml:lang="zh-CN" data-lang="zh-CN">细胞核</tspan><tspan x="60.0" y="222.48" font-size="20.4" xml:lang="en" data-lang="en">Cell nucleus</tspan></text>
+  <ellipse id="nucleus_icon" cx="150" cy="300" rx="55" ry="45" fill="#D9EEF7" stroke="#1F2933" stroke-width="3" />
+  <path id="process_arrow" d="M290 265 L500 265" fill="none" stroke="#1F2933" stroke-width="4" />
+  <rect id="mito_panel" x="540" y="150" width="220" height="230" rx="16" fill="#009E73" />
+  <text id="mito_label" x="550.0" y="165.0" font-family="Noto Sans SC" font-size="24.0" fill="#FFFFFF" text-anchor="start" data-source-text="Membrane potential"><tspan x="550.0" y="189.0" font-size="24.0" xml:lang="zh-CN" data-lang="zh-CN">线粒体膜电位</tspan><tspan x="550.0" y="216.04" font-size="19.200000000000003" xml:lang="en" data-lang="en">Mitochondrial</tspan><tspan x="550.0" y="239.07999999999998" font-size="19.200000000000003" xml:lang="en" data-lang="en">membrane potential</tspan></text>
+  <ellipse id="mito_icon" cx="650" cy="320" rx="70" ry="38" fill="#D9EEF7" stroke="#1F2933" stroke-width="3" />
+  <line id="axis" x1="100" y1="440" x2="700" y2="440" stroke="#1F2933" stroke-width="2" />
+  <text id="zero" x="90" y="470" font-family="Times New Roman" font-size="16" fill="#1F2933">0</text>
+  <text id="hundred" x="680" y="470" font-family="Times New Roman" font-size="16" fill="#1F2933">100</text>
+  <text id="unit" x="360" y="470" font-family="Times New Roman" font-size="16" fill="#1F2933">ΔΨm (mV)</text>
+</svg>

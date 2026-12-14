@@ -1,0 +1,80 @@
+{
+  "input_dir": "examples\\input",
+  "files": {
+    "figure.svg": {
+      "path": "examples\\input\\figure.svg",
+      "sha256": "c8b2491d32bcc3e83a1ca232d4a9cefac07cbb8a19e80757f584a7237686dee0",
+      "bytes": 1468,
+      "kind": "svg",
+      "width": "800",
+      "height": "500",
+      "viewBox": "0 0 800 500",
+      "node_count": 14,
+      "labels": [
+        {
+          "id": "title",
+          "text": "Protein Expresion",
+          "x": "40",
+          "y": "60",
+          "font_family": "Times New Roman",
+          "font_size": "32",
+          "text_anchor": null,
+          "xml_lang": null
+        },
+        {
+          "id": "nucleus_label",
+          "text": "Nuclues",
+          "x": "60",
+          "y": "190",
+          "font_family": "Times New Roman",
+          "font_size": "24",
+          "text_anchor": null,
+          "xml_lang": null
+        },
+        {
+          "id": "mito_label",
+          "text": "Membrane potential",
+          "x": "555",
+          "y": "190",
+          "font_family": "Times New Roman",
+          "font_size": "24",
+          "text_anchor": null,
+          "xml_lang": null
+        },
+        {
+          "id": "zero",
+          "text": "0",
+          "x": "90",
+          "y": "470",
+          "font_family": "Times New Roman",
+          "font_size": "16",
+          "text_anchor": null,
+          "xml_lang": null
+        },
+        {
+          "id": "hundred",
+          "text": "100",
+          "x": "680",
+          "y": "470",
+          "font_family": "Times New Roman",
+          "font_size": "16",
+          "text_anchor": null,
+          "xml_lang": null
+        },
+        {
+          "id": "unit",
+          "text": "ΔΨm (mV)",
+          "x": "360",
+          "y": "470",
+          "font_family": "Times New Roman",
+          "font_size": "16",
+          "text_anchor": null,
+          "xml_lang": null
+        }
+      ],
+      "duplicate_ids": false
+    }
+  },
+  "errors": [],
+  "note": "Inventory only; replacement text and target language must come from case/task."
+}

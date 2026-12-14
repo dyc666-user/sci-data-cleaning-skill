@@ -1,0 +1,23 @@
+{
+  "description": "Actual development smoke test on synthetic bilingual figure; PNG excluded from submission",
+  "calls": [
+    {
+      "call_id": "english_only_v1",
+      "tool": "generate_image edit",
+      "model": "not exposed by tool",
+      "reference_images": ["compiled synthetic figure_bilingual.png"],
+      "output": "examples/model_smoke_en.png",
+      "status": "generated",
+      "requested_language": "en",
+      "requested_labels": ["Protein expression and mitochondrial function", "Cell nucleus", "Mitochondrial membrane potential"],
+      "visual_check": {
+        "english_labels": "pass",
+        "chinese_removed": "pass",
+        "main_graphics": "visually preserved",
+        "long_label_layout": "pass",
+        "extra_watermark_band": "fail; added by tool"
+      }
+    }
+  ],
+  "conclusion": "Model draft is not counted as fully compliant; deterministic SVG labels and preview are validated separately."
+}

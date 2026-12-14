@@ -1,0 +1,89 @@
+{
+  "status": "pass",
+  "failures": [],
+  "checks": [
+    "figure_bilingual: exact labels, non-target XML, language mode and declared layout boxes checked"
+  ],
+  "labels": [
+    {
+      "figure_id": "figure_bilingual",
+      "node_id": "title",
+      "expected": [
+        {
+          "lang": "zh-CN",
+          "text": "蛋白质表达与线粒体功能"
+        },
+        {
+          "lang": "en",
+          "text": "Protein expression and mitochondrial function",
+          "scale": 0.85
+        }
+      ],
+      "language_pass": true,
+      "layout_pass": true,
+      "status": "pass",
+      "actual_by_language": {
+        "zh": [
+          "蛋白质表达与线粒体功能"
+        ],
+        "en": [
+          "Protein expression and mitochondrial function"
+        ]
+      }
+    },
+    {
+      "figure_id": "figure_bilingual",
+      "node_id": "nucleus_label",
+      "expected": [
+        {
+          "lang": "zh-CN",
+          "text": "细胞核"
+        },
+        {
+          "lang": "en",
+          "text": "Cell nucleus",
+          "scale": 0.85
+        }
+      ],
+      "language_pass": true,
+      "layout_pass": true,
+      "status": "pass",
+      "actual_by_language": {
+        "zh": [
+          "细胞核"
+        ],
+        "en": [
+          "Cell nucleus"
+        ]
+      }
+    },
+    {
+      "figure_id": "figure_bilingual",
+      "node_id": "mito_label",
+      "expected": [
+        {
+          "lang": "zh-CN",
+          "text": "线粒体膜电位"
+        },
+        {
+          "lang": "en",
+          "text": "Mitochondrial membrane potential",
+          "scale": 0.8
+        }
+      ],
+      "language_pass": true,
+      "layout_pass": true,
+      "status": "pass",
+      "actual_by_language": {
+        "zh": [
+          "线粒体膜电位"
+        ],
+        "en": [
+          "Mitochondrial",
+          "membrane potential"
+        ]
+      }
+    }
+  ],
+  "visual_review": "REQUIRED: view PNG for glyph rendering, line breaks, crowding and protected graphics"
+}

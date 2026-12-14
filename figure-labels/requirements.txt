@@ -1,0 +1,5 @@
+Python >=3.10
+Pillow >=10.0
+fontTools >=4.40
+# Optional font discovery fallback: matplotlib >=3.7
+# Optional SVG renderer: CairoSVG >=2.7, or use rsvg-convert/Chromium/Chrome/Edge.
