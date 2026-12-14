@@ -1,0 +1,29 @@
+{
+  "encoding": "auto",
+  "delimiter": "auto",
+  "sentinels": ["-999", "N/A"],
+  "keep_raw_columns": true,
+  "record_id_column": "sample_id",
+  "columns": {
+    "conc_mgL": {
+      "rename": "concentration_ugL",
+      "type": "number",
+      "unit_from": "mg/L",
+      "unit_to": "µg/L",
+      "unit_factor": 1000,
+      "source": "synthetic workorder: concentration unit",
+      "thousands_sep": true
+    },
+    "yield_pct": {
+      "rename": "yield_percent",
+      "type": "number",
+      "range": [0, 100],
+      "fullwidth_digits": true,
+      "source": "synthetic dictionary: yield percent"
+    },
+    "batch_note": {
+      "mojibake_repair": "utf8_via_gbk"
+    }
+  },
+  "dedup": {"keys": ["sample_id"], "action": "flag_only", "source": "synthetic workorder: sample key"}
+}

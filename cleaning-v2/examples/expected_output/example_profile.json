@@ -1,0 +1,159 @@
+{
+  "input": "examples\\example_raw.csv",
+  "bytes": 230,
+  "has_utf8_bom": false,
+  "nul_bytes": 0,
+  "encoding_candidates": [
+    {
+      "encoding": "utf-8-sig",
+      "replacement_chars": 0,
+      "mojibake_score": 4
+    },
+    {
+      "encoding": "utf-8",
+      "replacement_chars": 0,
+      "mojibake_score": 4
+    },
+    {
+      "encoding": "gb18030",
+      "replacement_chars": 0,
+      "mojibake_score": 0
+    },
+    {
+      "encoding": "latin-1",
+      "replacement_chars": 0,
+      "mojibake_score": 20
+    }
+  ],
+  "recommended_encoding": "utf-8-sig",
+  "warning": "best-effort decode still contains mojibake-suspect characters; file may have been transcoded before (e.g. UTF-8 read as GBK/latin-1). Repair only via an explicit rule, see references/fault-taxonomy.md",
+  "delimiter_guess": {
+    "delimiter": ",",
+    "stats": {
+      "\t": {
+        "modal_fields": 1,
+        "consistency": 1.0
+      },
+      ",": {
+        "modal_fields": 4,
+        "consistency": 0.875
+      },
+      ";": {
+        "modal_fields": 1,
+        "consistency": 1.0
+      },
+      "|": {
+        "modal_fields": 1,
+        "consistency": 1.0
+      }
+    }
+  },
+  "line_count": 8,
+  "nonempty_rows": 8,
+  "header": [
+    "sample_id",
+    "conc_mgL",
+    "yield_pct",
+    "batch_note"
+  ],
+  "sample_rows": [
+    [
+      "S-01",
+      "12.5",
+      "９２．５",
+      "瀵圭収缁勫埆"
+    ],
+    [
+      "S-02",
+      "-999",
+      "88.1",
+      "å æ ·éå¤"
+    ],
+    [
+      "s-01 ",
+      "12.5",
+      "91.8",
+      "瀵圭収缁勫埆"
+    ],
+    [
+      "S-03",
+      "1,024.5",
+      "105.2",
+      "ok"
+    ],
+    [
+      "S-04",
+      "0",
+      "0",
+      "ok"
+    ]
+  ],
+  "columns": [
+    {
+      "column": "sample_id",
+      "n": 7,
+      "empty": 0,
+      "sentinel_values": {},
+      "numeric_like": 0,
+      "numeric_with_thousands_sep": 0,
+      "fullwidth_digit_rows": 0,
+      "non_numeric_examples": [
+        "S-01",
+        "S-02",
+        "s-01",
+        "S-03",
+        "S-04"
+      ],
+      "looks_numeric_column": false
+    },
+    {
+      "column": "conc_mgL",
+      "n": 7,
+      "empty": 0,
+      "sentinel_values": {
+        "-999": 1
+      },
+      "numeric_like": 4,
+      "numeric_with_thousands_sep": 1,
+      "fullwidth_digit_rows": 0,
+      "non_numeric_examples": [
+        "~5.2"
+      ],
+      "looks_numeric_column": true,
+      "duplicate_value_count": 1
+    },
+    {
+      "column": "yield_pct",
+      "n": 7,
+      "empty": 0,
+      "sentinel_values": {},
+      "numeric_like": 6,
+      "numeric_with_thousands_sep": 0,
+      "fullwidth_digit_rows": 1,
+      "non_numeric_examples": [],
+      "looks_numeric_column": true
+    },
+    {
+      "column": "batch_note",
+      "n": 7,
+      "empty": 0,
+      "sentinel_values": {},
+      "numeric_like": 0,
+      "numeric_with_thousands_sep": 0,
+      "fullwidth_digit_rows": 0,
+      "non_numeric_examples": [
+        "瀵圭収缁勫埆",
+        "å æ ·éå¤",
+        "ok"
+      ],
+      "looks_numeric_column": false,
+      "mojibake_suspect_chars": 4,
+      "duplicate_value_count": 4
+    }
+  ],
+  "unique_key_candidates": [
+    "sample_id",
+    "yield_pct"
+  ],
+  "exact_duplicate_rows": 0
+}
