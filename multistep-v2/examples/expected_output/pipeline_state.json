@@ -1,0 +1,122 @@
+{
+  "schema_version": "multistep-pipeline/v1",
+  "case_id": "DEMO-MULTISTEP-SYNTHETIC",
+  "plan_sha256": "63ed51a401d456f9377c6d30625008ac9ae43184ca2720168809eec0ff8d4942",
+  "source_path": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\input\\example_data.csv",
+  "source_sha256": "cb54bd1db3c30348495728d760a98e64acada362b6bdb512004a016be43f5e05",
+  "analysis_scope": [
+    {
+      "id": "three_group_comparison",
+      "type": "group_compare",
+      "group": "group",
+      "outcome": "score",
+      "groups": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "status": "success",
+  "steps": {
+    "inspect": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T14:30:15.169523+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T14:30:16.845999+00:00",
+      "log": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\logs\\inspect.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\scripts\\inspect_inputs.py",
+        "--input-dir",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\input",
+        "--out",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\input_inventory.json"
+      ],
+      "error": null
+    },
+    "analyze": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T14:30:16.848638+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T14:30:21.948551+00:00",
+      "log": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\logs\\analyze.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\scripts\\analyze.py",
+        "--plan",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\example_plan.json",
+        "--outdir",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\analysis"
+      ],
+      "error": null
+    },
+    "analyze_check": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T14:30:21.956067+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T14:30:23.782071+00:00",
+      "log": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\logs\\analyze_check.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\scripts\\check_analysis.py",
+        "--results",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\analysis\\analysis_results.json",
+        "--cleaned",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\analysis\\cleaned.csv",
+        "--report",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\analysis\\report.md"
+      ],
+      "error": null
+    },
+    "figures": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T14:30:23.782071+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T14:30:29.338565+00:00",
+      "log": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\logs\\figures.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\scripts\\visualize.py",
+        "--plan",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\example_plan.json",
+        "--outdir",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\figures"
+      ],
+      "error": null
+    },
+    "figure_audit": {
+      "attempts": 1,
+      "status": "success",
+      "started_utc": "2026-12-14T14:30:29.347611+00:00",
+      "exit_code": 0,
+      "completed_utc": "2026-12-14T14:30:31.230706+00:00",
+      "log": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\logs\\figure_audit.log",
+      "command": [
+        "C:\\Users\\ddyycc\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\scripts\\audit_figure.py",
+        "--outdir",
+        "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\figures"
+      ],
+      "error": null
+    },
+    "pipeline_audit": {
+      "status": "success",
+      "exit_code": 0
+    }
+  },
+  "invalidation": null,
+  "last_run": {
+    "started_utc": "2026-12-14T14:30:15.166888+00:00",
+    "skipped": [],
+    "completed_utc": "2026-12-14T14:30:31.244867+00:00"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

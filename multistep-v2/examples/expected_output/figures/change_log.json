@@ -1,0 +1,30 @@
+{
+  "row_count_input": 19,
+  "missing_normalized": [
+    {
+      "column": "score",
+      "count": 1,
+      "examples": [
+        {
+          "source_row": 6,
+          "raw": "-999"
+        }
+      ]
+    }
+  ],
+  "duplicates": {
+    "action": "exact",
+    "keys": [
+      "id",
+      "group",
+      "score",
+      "biomarker"
+    ],
+    "keep": "first",
+    "dropped_source_rows": [
+      8
+    ]
+  },
+  "outlier_policy": "No automatic outlier deletion",
+  "row_count_analyzable": 18
+}

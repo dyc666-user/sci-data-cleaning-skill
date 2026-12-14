@@ -1,0 +1,10 @@
+{
+  "case_id": "DEMO-MULTISTEP-SYNTHETIC",
+  "status": "pass",
+  "scope": "final v2 example PNG review",
+  "figures": [
+    {"id": "figure1_comparison", "status": "pass", "observation": "A/B/C 与统计 groups 一致；n=5/6/6，显著性括号、零基线、95%CI、原始点和单位未见裁切。"},
+    {"id": "figure2_association", "status": "pass", "observation": "散点使用颜色与点形冗余编码，坐标、单位和图例完整；关联未被解释为因果。"}
+  ],
+  "limitations": "仅覆盖合成示例的最终 PNG，不认证正式案例、科学设计或所有数据形态。"
+}

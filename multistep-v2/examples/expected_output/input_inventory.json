@@ -1,0 +1,122 @@
+{
+  "input_dir": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\input",
+  "files": {
+    "example_data.csv": {
+      "path": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\input\\example_data.csv",
+      "bytes": 309,
+      "sha256": "cb54bd1db3c30348495728d760a98e64acada362b6bdb512004a016be43f5e05",
+      "kind": "table",
+      "encoding": "utf-8-sig",
+      "profile": {
+        "rows": 19,
+        "columns": [
+          "id",
+          "group",
+          "score",
+          "biomarker"
+        ],
+        "exact_duplicate_rows": 1,
+        "fields": {
+          "id": {
+            "pandas_dtype": "object",
+            "missing_blank": 0,
+            "sentinel_counts": {},
+            "unique_nonmissing": 18,
+            "numeric_parseable": 0,
+            "non_numeric_examples": [
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05"
+            ],
+            "sample_values": [
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05"
+            ]
+          },
+          "group": {
+            "pandas_dtype": "object",
+            "missing_blank": 0,
+            "sentinel_counts": {},
+            "unique_nonmissing": 3,
+            "numeric_parseable": 0,
+            "non_numeric_examples": [
+              "A",
+              "B",
+              "C"
+            ],
+            "sample_values": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "score": {
+            "pandas_dtype": "object",
+            "missing_blank": 0,
+            "sentinel_counts": {
+              "-999": 1
+            },
+            "unique_nonmissing": 18,
+            "numeric_parseable": 18,
+            "non_numeric_examples": [],
+            "sample_values": [
+              "10.2",
+              "11.1",
+              "9.8",
+              "10.6",
+              "-999"
+            ],
+            "numeric_summary": {
+              "n": 18,
+              "mean": 13.566666666666668,
+              "sd_sample": 2.5578023655428246,
+              "min": 9.8,
+              "q1": 12.0,
+              "median": 13.3,
+              "q3": 15.025,
+              "max": 20.0,
+              "iqr_outlier_count": 1,
+              "iqr_outlier_source_rows": [
+                20
+              ]
+            }
+          },
+          "biomarker": {
+            "pandas_dtype": "object",
+            "missing_blank": 0,
+            "sentinel_counts": {},
+            "unique_nonmissing": 18,
+            "numeric_parseable": 19,
+            "non_numeric_examples": [],
+            "sample_values": [
+              "2.1",
+              "2.4",
+              "1.9",
+              "2.2",
+              "2.5"
+            ],
+            "numeric_summary": {
+              "n": 19,
+              "mean": 3.4,
+              "sd_sample": 1.0370899457402698,
+              "min": 1.9,
+              "q1": 2.65,
+              "median": 3.3,
+              "q3": 4.05,
+              "max": 6.0,
+              "iqr_outlier_count": 0,
+              "iqr_outlier_source_rows": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "errors": [],
+  "note": "Read-only profile. Sentinels/outliers are candidates, not automatic deletion rules."
+}

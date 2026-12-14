@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "failures": [],
+  "warnings": [],
+  "checks": [
+    "figure1_comparison: PNG 2102x708, dpi=300.00, mode=RGBA",
+    "figure1_comparison: SVG editable text nodes=33",
+    "figure2_association: PNG 1051x708, dpi=300.00, mode=RGBA",
+    "figure2_association: SVG editable text nodes=17"
+  ],
+  "visual_review": "REQUIRED: view actual PNG at final physical size for clipping, labels, legends, fonts and marks",
+  "certification": "none; automated audit does not prove scientific validity, accessibility or journal compliance"
+}

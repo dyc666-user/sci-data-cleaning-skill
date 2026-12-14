@@ -1,0 +1,14 @@
+{
+  "started_note": "Timestamp records completion only; numeric results are deterministic",
+  "completed_utc": "2026-12-14T14:30:21.603827+00:00",
+  "plan": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\example_plan.json",
+  "outdir": "E:\\北化分赛\\bohrium\\research-multistep-v2\\examples\\work\\pipeline\\analysis",
+  "status": "success",
+  "seed": 20261214,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  }
+}
