@@ -1,0 +1,31 @@
+[
+  {
+    "operation": 1,
+    "type": "replace_runs",
+    "slide": 2,
+    "slide_id": 257,
+    "shape": {
+      "name": "Content Placeholder 2",
+      "shape_id": 3,
+      "before_box": {
+        "x": 0.5,
+        "y": 1.75,
+        "w": 9.0,
+        "h": 4.9497
+      }
+    },
+    "before_text": "Structured retrieval targets evidence coverage in synthetic benchmarks.\nThe proposed contribution is a two-stage method with explicit evidence links.",
+    "replacement_counts": [
+      1
+    ],
+    "after_text": "Structured retrieval focuses on evidence coverage in synthetic benchmarks.\nThe proposed contribution is a two-stage method with explicit evidence links."
+  },
+  {
+    "operation": 2,
+    "type": "set_notes",
+    "slide": 2,
+    "slide_id": 257,
+    "before": "Speaker: Separate the target outcome, evidence coverage, from the mechanism used to improve it.\nTransition: The next page explains how the retriever and reader implement that mechanism.\nQ&A: Do not generalize beyond the synthetic benchmark stated in the paper.",
+    "after": "Speaker: Emphasize that the revised wording narrows attention to evidence coverage without changing the research claim.\nTransition: Move from this focused problem statement to the two-stage method.\nQ&A: The edit changes presentation wording only; layout, theme, source terminology and scope remain unchanged."
+  }
+]

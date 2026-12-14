@@ -1,0 +1,17 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "pass",
+  "version": "v2 template-safe local revision",
+  "renderer": "powerpoint-com",
+  "preview_directory": "preview/",
+  "image_dimensions": [1467, 825],
+  "slides": [
+    {"slide": 1, "status": "pass", "observation": "Academic Title 版式和 subtitle placeholder 继承有效；标题、受众与来源完整。"},
+    {"slide": 2, "status": "pass", "observation": "局部文字修改后换行正常；标题和正文仍使用 Academic Content 槽位，未遮挡。"},
+    {"slide": 3, "status": "pass", "observation": "单行方法标题与两条正文保持；标题位置和来源与其他内容页一致。"},
+    {"slide": 4, "status": "pass", "observation": "Academic Two Content 左右槽位清晰；原生 chart 位于 placeholder 2，80/92 与 Figure 1 一致，纵轴 0–100%，图例/坐标未裁切。"},
+    {"slide": 5, "status": "pass", "observation": "限制页字体、项目符号和页脚与整册一致，无外推。"},
+    {"slide": 6, "status": "pass", "observation": "单行结论标题和适用边界完整；无旧版式残留或溢出。"}
+  ],
+  "limitations": "仅覆盖合成自定义模板的实际渲染，不认证所有模板、复杂背景或平台正式案例。"
+}

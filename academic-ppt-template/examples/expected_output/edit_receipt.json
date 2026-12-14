@@ -1,0 +1,18 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "revision_id": "20261214T101824_9e7b013a81",
+  "before": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\history-final\\revisions\\20261214T101824_9e7b013a81\\before.pptx",
+  "after": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\history-final\\revisions\\20261214T101824_9e7b013a81\\after.pptx",
+  "source_sha256": "9e7b013a8103cca79b95b79a4c0d9285504452d9a93b19f92f48c17f79115d59",
+  "output_sha256": "1e2d25bb176a438823558cc4a37e13985d9db9e31218af85f267f0118e73c260",
+  "target_shape_ids": {
+    "257": [
+      3
+    ]
+  },
+  "touched_slide_ids": [
+    "257"
+  ],
+  "operation_count": 2,
+  "label": "Template-safe local wording and notes revision"
+}

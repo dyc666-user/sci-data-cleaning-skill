@@ -1,0 +1,55 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "success",
+  "mode": "edit",
+  "source_deck": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\v1\\presentation.pptx",
+  "source_deck_sha256": "9e7b013a8103cca79b95b79a4c0d9285504452d9a93b19f92f48c17f79115d59",
+  "pptx": "presentation.pptx",
+  "pptx_sha256": "1e2d25bb176a438823558cc4a37e13985d9db9e31218af85f267f0118e73c260",
+  "slide_count": 6,
+  "revision_id": "20261214T101824_9e7b013a81",
+  "before_snapshot": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\history-final\\revisions\\20261214T101824_9e7b013a81\\before.pptx",
+  "after_snapshot": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\history-final\\revisions\\20261214T101824_9e7b013a81\\after.pptx",
+  "notes_present": true,
+  "render": {
+    "preview_status": "ok",
+    "preview_reason": "",
+    "renderer": "powerpoint-com",
+    "pdf": "slides.pdf",
+    "png": [
+      {
+        "path": "preview\\slide-1.png",
+        "sha256": "611e501f9db3323c8b6ad57728a357b73ab11efd7e6107464572b36210f70579",
+        "bytes": 24245
+      },
+      {
+        "path": "preview\\slide-2.png",
+        "sha256": "bcc2a62009ad7ae44c8a312860050f5ada1995ba4ee3caa33bc557b811a6d5ac",
+        "bytes": 54584
+      },
+      {
+        "path": "preview\\slide-3.png",
+        "sha256": "3c75bac1bac2d1f2d6fc9a8c6a8e8d7b381b1781e653065e7cc1ce569e0b148b",
+        "bytes": 36800
+      },
+      {
+        "path": "preview\\slide-4.png",
+        "sha256": "b5cc81511679a67d87ca228608480b3634b624f5a9bd3ca3560052c2da5eb75f",
+        "bytes": 75127
+      },
+      {
+        "path": "preview\\slide-5.png",
+        "sha256": "82764c45ae2407f41a41dd1536fbe154e02130a5879f52ddc9df6e8fb39cee1d",
+        "bytes": 39851
+      },
+      {
+        "path": "preview\\slide-6.png",
+        "sha256": "c15132c90e614d6d98bd20eb56720b0b15bcbe1afbed13ff08fbf2f7f5c60657",
+        "bytes": 44286
+      }
+    ],
+    "png_count": 6,
+    "dpi": 110,
+    "pdf_sha256": "ca28d0219c1d5e7f844b7905c04ef34c91d3fa2861698dbcadab3fa77c06d4b9"
+  }
+}

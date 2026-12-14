@@ -1,0 +1,9 @@
+Python >=3.10
+python-pptx >=1.0,<2
+Pillow >=10
+pypdf >=4
+lxml >=4.9
+matplotlib >=3.7  # only for generating the synthetic development example
+# Runtime PDF text: Poppler pdftotext (preferred) or pypdf fallback.
+# Runtime Office rendering: LibreOffice headless or Microsoft PowerPoint on Windows.
+# Runtime PDF-to-PNG: Poppler pdftoppm or PyMuPDF.

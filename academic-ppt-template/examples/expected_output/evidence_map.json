@@ -1,0 +1,126 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "slides": [
+    {
+      "slide": 1,
+      "slide_id": "title",
+      "claim": "The paper studies structured retrieval with explicit evidence links.",
+      "kind": "title",
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Title",
+          "kind": "metadata",
+          "attribution": "metadata",
+          "quote": "Synthetic Study of Structured Retrieval"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "slide_id": "question",
+      "claim": "The work targets evidence coverage using structured retrieval.",
+      "kind": "problem",
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Research question",
+          "kind": "text",
+          "attribution": "own",
+          "quote": "Research question: Structured retrieval improves evidence coverage in synthetic benchmarks."
+        },
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Contribution",
+          "kind": "text",
+          "attribution": "own",
+          "quote": "Contribution: We introduce a two-stage retrieval method with explicit evidence links."
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "slide_id": "method",
+      "claim": "The method ranks passages and selects evidence-linked answers.",
+      "kind": "method",
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Method",
+          "kind": "method",
+          "attribution": "own",
+          "quote": "Method: The retriever ranks passages and the reader selects evidence-linked answers."
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "slide_id": "result",
+      "claim": "Structured retrieval reaches 92% evidence coverage, 12 percentage points above the baseline.",
+      "kind": "results",
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 2,
+          "section": "Results",
+          "ref": "Figure 1",
+          "kind": "figure_data",
+          "attribution": "own",
+          "quote": "Figure 1. Evidence coverage is 92% for structured retrieval and 80% for the baseline."
+        },
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 2,
+          "section": "Results",
+          "kind": "text",
+          "attribution": "own",
+          "quote": "Structured retrieval increases evidence coverage by 12 percentage points over the baseline."
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "slide_id": "limitations",
+      "claim": "The evaluation does not establish external validity beyond synthetic data.",
+      "kind": "limitations",
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 3,
+          "section": "Discussion",
+          "kind": "limitation",
+          "attribution": "own",
+          "quote": "Limitation: The evaluation uses only synthetic data and does not establish external validity."
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "slide_id": "conclusion",
+      "claim": "The supported conclusion is improved traceability in the synthetic setting.",
+      "kind": "conclusion",
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 3,
+          "section": "Conclusion",
+          "kind": "text",
+          "attribution": "own",
+          "quote": "Conclusion: Explicit evidence links improve traceability in this synthetic setting."
+        },
+        {
+          "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\synthetic_paper.pdf",
+          "page": 3,
+          "section": "Discussion",
+          "kind": "limitation",
+          "attribution": "own",
+          "quote": "Limitation: The evaluation uses only synthetic data and does not establish external validity."
+        }
+      ]
+    }
+  ]
+}

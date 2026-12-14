@@ -1,0 +1,28 @@
+﻿python : test_01_custom_template_profile (__main__.TemplateTests.test_01_custom_template_profile) ... ok
+At line:1 char:129
++ ... UTF8Encoding]::new($false); python "scripts\selftest.py" 2>&1|Out-Fil ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_custom_...profile) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_layout_roles_placeholder_inheritance_and_chart (__main__.TemplateTests.test_02_layout_roles_placeholder_inherit
+ance_and_chart) ... ok
+test_03_real_font_fit_contrast_and_batch_consistency (__main__.TemplateTests.test_03_real_font_fit_contrast_and_batch_c
+onsistency) ... ok
+test_04_evidence_notes_and_real_render (__main__.TemplateTests.test_04_evidence_notes_and_real_render) ... ok
+test_05_local_edit_preserves_template_and_untouched_slides (__main__.TemplateTests.test_05_local_edit_preserves_templat
+e_and_untouched_slides) ... ok
+test_06_wrong_expected_text_rejected (__main__.TemplateTests.test_06_wrong_expected_text_rejected) ... ok
+test_07_unknown_layout_role_rejected (__main__.TemplateTests.test_07_unknown_layout_role_rejected) ... ok
+test_08_unreadable_text_shrink_rejected (__main__.TemplateTests.test_08_unreadable_text_shrink_rejected) ... ok
+test_09_low_contrast_rejected (__main__.TemplateTests.test_09_low_contrast_rejected) ... ok
+test_10_batch_source_note_inconsistency_rejected (__main__.TemplateTests.test_10_batch_source_note_inconsistency_reject
+ed) ... ok
+test_11_image_aspect_distortion_rejected (__main__.TemplateTests.test_11_image_aspect_distortion_rejected) ... ok
+test_12_picture_and_table_placeholder_binding (__main__.TemplateTests.test_12_picture_and_table_placeholder_binding) ..
+. ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 33.904s
+
+OK

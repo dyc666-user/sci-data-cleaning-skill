@@ -1,0 +1,15 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "output_contract": {
+    "editable_presentation": "实际可编辑 PPTX 路径",
+    "evidence_map": "逐页证据映射路径",
+    "speaker_notes": "讲稿/备注路径",
+    "rendered_preview": "真实 PDF/PNG 预览与记录",
+    "template_profile": "模板母版、版式、占位符和主题画像",
+    "template_check": "逐页模板继承与格式一致性检查",
+    "version_diff": "逐页版本差异与编辑边界",
+    "rollback": "快照索引与回退记录",
+    "status": "success/partial/failed",
+    "limitations": "缺失材料、字体、渲染和视觉复核限制"
+  }
+}

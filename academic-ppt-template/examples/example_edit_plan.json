@@ -1,0 +1,25 @@
+{
+  "base_plan": "example_plan.json",
+  "starting_deck": "work/v1/presentation.pptx",
+  "revision": {"label": "Template-safe local wording and notes revision", "reason": "Demonstrate that editing does not disturb layout or placeholder inheritance."},
+  "operations": [
+    {
+      "type": "replace_runs",
+      "slide": 2,
+      "target": {
+        "placeholder_idx": 1,
+        "expected_text": "Structured retrieval targets evidence coverage in synthetic benchmarks.\nThe proposed contribution is a two-stage method with explicit evidence links."
+      },
+      "replacements": [{"expected": "targets evidence coverage", "new": "focuses on evidence coverage"}]
+    },
+    {
+      "type": "set_notes",
+      "slide": 2,
+      "notes": {
+        "speaker": "Emphasize that the revised wording narrows attention to evidence coverage without changing the research claim.",
+        "transition": "Move from this focused problem statement to the two-stage method.",
+        "qa": "The edit changes presentation wording only; layout, theme, source terminology and scope remain unchanged."
+      }
+    }
+  ]
+}

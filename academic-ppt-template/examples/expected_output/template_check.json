@@ -1,0 +1,561 @@
+{
+  "status": "pass",
+  "layout_bindings": [
+    {
+      "slide": 1,
+      "role": "title",
+      "expected": "Academic Title",
+      "actual": "Academic Title",
+      "layout_part": "/ppt/slideLayouts/slideLayout1.xml"
+    },
+    {
+      "slide": 2,
+      "role": "content",
+      "expected": "Academic Content",
+      "actual": "Academic Content",
+      "layout_part": "/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "slide": 3,
+      "role": "content",
+      "expected": "Academic Content",
+      "actual": "Academic Content",
+      "layout_part": "/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "slide": 4,
+      "role": "two_content",
+      "expected": "Academic Two Content",
+      "actual": "Academic Two Content",
+      "layout_part": "/ppt/slideLayouts/slideLayout4.xml"
+    },
+    {
+      "slide": 5,
+      "role": "content",
+      "expected": "Academic Content",
+      "actual": "Academic Content",
+      "layout_part": "/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "slide": 6,
+      "role": "content",
+      "expected": "Academic Content",
+      "actual": "Academic Content",
+      "layout_part": "/ppt/slideLayouts/slideLayout2.xml"
+    }
+  ],
+  "placeholder_bindings": [
+    {
+      "slide": 1,
+      "placeholder_idx": 1,
+      "expected_name": "Audience",
+      "actual_name": "Audience",
+      "type": "text",
+      "is_placeholder": true,
+      "geometry": [
+        1.5,
+        4.25,
+        7.0,
+        1.9167
+      ]
+    },
+    {
+      "slide": 4,
+      "placeholder_idx": 2,
+      "expected_name": "EvidenceChart",
+      "actual_name": "EvidenceChart",
+      "type": "chart",
+      "is_placeholder": true,
+      "geometry": [
+        5.0833,
+        1.75,
+        4.4167,
+        4.9497
+      ]
+    }
+  ],
+  "text_measurements": [
+    {
+      "shape": "Title 1",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 597.6,
+      "available_height_pt": 108.55,
+      "required_height_pt": 33.6,
+      "fits": true,
+      "font_sizes": [
+        28.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 39,
+          "font_size": 28.0,
+          "lines": 1
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "shape": "Audience",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 489.6,
+      "available_height_pt": 130.8,
+      "required_height_pt": 19.2,
+      "fits": true,
+      "font_sizes": [
+        16.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 22,
+          "font_size": 16.0,
+          "lines": 1
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "shape": "SourceNote",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 873.6,
+      "available_height_pt": 12.96,
+      "required_height_pt": 10.2,
+      "fits": true,
+      "font_sizes": [
+        8.5
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 32,
+          "font_size": 8.5,
+          "lines": 1
+        }
+      ],
+      "slide": 1
+    },
+    {
+      "shape": "Title 1",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 82.8,
+      "required_height_pt": 33.6,
+      "fits": true,
+      "font_sizes": [
+        28.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 46,
+          "font_size": 28.0,
+          "lines": 1
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "shape": "Content Placeholder 2",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 349.18,
+      "required_height_pt": 109.2,
+      "fits": true,
+      "font_sizes": [
+        19.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 74,
+          "font_size": 19.0,
+          "lines": 2
+        },
+        {
+          "text_characters": 77,
+          "font_size": 19.0,
+          "lines": 2
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "shape": "SourceNote",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 873.6,
+      "available_height_pt": 12.96,
+      "required_height_pt": 10.2,
+      "fits": true,
+      "font_sizes": [
+        8.5
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 58,
+          "font_size": 8.5,
+          "lines": 1
+        }
+      ],
+      "slide": 2
+    },
+    {
+      "shape": "Title 1",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 82.8,
+      "required_height_pt": 33.6,
+      "fits": true,
+      "font_sizes": [
+        28.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 43,
+          "font_size": 28.0,
+          "lines": 1
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "shape": "Content Placeholder 2",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 349.18,
+      "required_height_pt": 63.6,
+      "fits": true,
+      "font_sizes": [
+        19.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 39,
+          "font_size": 19.0,
+          "lines": 1
+        },
+        {
+          "text_characters": 56,
+          "font_size": 19.0,
+          "lines": 1
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "shape": "SourceNote",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 873.6,
+      "available_height_pt": 12.96,
+      "required_height_pt": 10.2,
+      "fits": true,
+      "font_sizes": [
+        8.5
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 32,
+          "font_size": 8.5,
+          "lines": 1
+        }
+      ],
+      "slide": 3
+    },
+    {
+      "shape": "Title 1",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 82.8,
+      "required_height_pt": 33.6,
+      "fits": true,
+      "font_sizes": [
+        28.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 46,
+          "font_size": 28.0,
+          "lines": 1
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "shape": "Content Placeholder 2",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 303.6,
+      "available_height_pt": 349.18,
+      "required_height_pt": 96.0,
+      "fits": true,
+      "font_sizes": [
+        19.0,
+        27.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 21,
+          "font_size": 27.0,
+          "lines": 1
+        },
+        {
+          "text_characters": 35,
+          "font_size": 19.0,
+          "lines": 2
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "shape": "SourceNote",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 873.6,
+      "available_height_pt": 12.96,
+      "required_height_pt": 10.2,
+      "fits": true,
+      "font_sizes": [
+        8.5
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 67,
+          "font_size": 8.5,
+          "lines": 1
+        }
+      ],
+      "slide": 4
+    },
+    {
+      "shape": "Title 1",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 82.8,
+      "required_height_pt": 33.6,
+      "fits": true,
+      "font_sizes": [
+        28.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 45,
+          "font_size": 28.0,
+          "lines": 1
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "shape": "Content Placeholder 2",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 349.18,
+      "required_height_pt": 63.6,
+      "fits": true,
+      "font_sizes": [
+        19.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 36,
+          "font_size": 19.0,
+          "lines": 1
+        },
+        {
+          "text_characters": 37,
+          "font_size": 19.0,
+          "lines": 1
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "shape": "SourceNote",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 873.6,
+      "available_height_pt": 12.96,
+      "required_height_pt": 10.2,
+      "fits": true,
+      "font_sizes": [
+        8.5
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 32,
+          "font_size": 8.5,
+          "lines": 1
+        }
+      ],
+      "slide": 5
+    },
+    {
+      "shape": "Title 1",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 82.8,
+      "required_height_pt": 33.6,
+      "fits": true,
+      "font_sizes": [
+        28.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 46,
+          "font_size": 28.0,
+          "lines": 1
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "shape": "Content Placeholder 2",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 633.6,
+      "available_height_pt": 349.18,
+      "required_height_pt": 63.6,
+      "fits": true,
+      "font_sizes": [
+        19.0
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 45,
+          "font_size": 19.0,
+          "lines": 1
+        },
+        {
+          "text_characters": 59,
+          "font_size": 19.0,
+          "lines": 1
+        }
+      ],
+      "slide": 6
+    },
+    {
+      "shape": "SourceNote",
+      "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+      "available_width_pt": 873.6,
+      "available_height_pt": 12.96,
+      "required_height_pt": 10.2,
+      "fits": true,
+      "font_sizes": [
+        8.5
+      ],
+      "paragraphs": [
+        {
+          "text_characters": 58,
+          "font_size": 8.5,
+          "lines": 1
+        }
+      ],
+      "slide": 6
+    }
+  ],
+  "batch_consistency": {
+    "source_note_geometries": [
+      [
+        0.5,
+        7.12,
+        12.3333,
+        0.28
+      ]
+    ],
+    "title_geometries_by_layout": {
+      "Academic Title": [
+        [
+          0.75,
+          2.3299,
+          8.5,
+          1.6076
+        ]
+      ],
+      "Academic Content": [
+        [
+          0.5,
+          0.3003,
+          9.0,
+          1.25
+        ]
+      ],
+      "Academic Two Content": [
+        [
+          0.5,
+          0.3003,
+          9.0,
+          1.25
+        ]
+      ]
+    }
+  },
+  "contrast": {
+    "title_color": {
+      "foreground": "17365D",
+      "background": "FFFFFF",
+      "ratio": 12.19,
+      "minimum": 3.0
+    },
+    "body_color": {
+      "foreground": "1F2937",
+      "background": "FFFFFF",
+      "ratio": 14.68,
+      "minimum": 4.5
+    }
+  },
+  "failures": [],
+  "template": {
+    "source": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\v1\\presentation.pptx",
+    "parts_checked": 26,
+    "changed_parts": [],
+    "themes": {
+      "ppt/theme/theme1.xml": {
+        "colors": {
+          "dk1": "000000",
+          "lt1": "FFFFFF",
+          "dk2": "1F497D",
+          "lt2": "EEECE1",
+          "accent1": "1F6F78",
+          "accent2": "C0504D",
+          "accent3": "9BBB59",
+          "accent4": "8064A2",
+          "accent5": "4BACC6",
+          "accent6": "F79646",
+          "hlink": "0000FF",
+          "folHlink": "800080"
+        },
+        "fonts": {
+          "majorFont": {
+            "latin": "Arial",
+            "ea": "Microsoft YaHei",
+            "cs": ""
+          },
+          "minorFont": {
+            "latin": "Arial",
+            "ea": "Microsoft YaHei",
+            "cs": ""
+          }
+        }
+      },
+      "ppt/theme/theme2.xml": {
+        "colors": {
+          "dk1": "000000",
+          "lt1": "FFFFFF",
+          "dk2": "1F497D",
+          "lt2": "EEECE1",
+          "accent1": "4F81BD",
+          "accent2": "C0504D",
+          "accent3": "9BBB59",
+          "accent4": "8064A2",
+          "accent5": "4BACC6",
+          "accent6": "F79646",
+          "hlink": "0000FF",
+          "folHlink": "800080"
+        },
+        "fonts": {
+          "majorFont": {
+            "latin": "Calibri",
+            "ea": "",
+            "cs": ""
+          },
+          "minorFont": {
+            "latin": "Calibri",
+            "ea": "",
+            "cs": ""
+          }
+        }
+      }
+    }
+  }
+}

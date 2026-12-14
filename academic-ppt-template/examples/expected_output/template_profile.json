@@ -1,0 +1,683 @@
+{
+  "template": "E:\\北化分赛\\bohrium\\academic-ppt-template\\examples\\work\\template.pptx",
+  "sha256": "8faf80ee8266a909490e8793abd8bc04dcbd98ff724cee6f0fc400e935289870",
+  "bytes": 27472,
+  "slide_width_inches": 13.333332239720034,
+  "slide_height_inches": 7.5,
+  "master_count": 1,
+  "themes": {
+    "ppt/theme/theme1.xml": {
+      "colors": {
+        "dk1": "000000",
+        "lt1": "FFFFFF",
+        "dk2": "1F497D",
+        "lt2": "EEECE1",
+        "accent1": "1F6F78",
+        "accent2": "C0504D",
+        "accent3": "9BBB59",
+        "accent4": "8064A2",
+        "accent5": "4BACC6",
+        "accent6": "F79646",
+        "hlink": "0000FF",
+        "folHlink": "800080"
+      },
+      "fonts": {
+        "majorFont": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei",
+          "cs": ""
+        },
+        "minorFont": {
+          "latin": "Arial",
+          "ea": "Microsoft YaHei",
+          "cs": ""
+        }
+      }
+    }
+  },
+  "layouts": [
+    {
+      "index": 0,
+      "name": "Academic Title",
+      "part": "/ppt/slideLayouts/slideLayout1.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "title",
+        "title_only"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "CENTER_TITLE (3)",
+          "name": "Title 1",
+          "x": 0.75,
+          "y": 2.3299,
+          "w": 8.5,
+          "h": 1.6076
+        },
+        {
+          "idx": 1,
+          "type": "SUBTITLE (4)",
+          "name": "Subtitle 2",
+          "x": 1.5,
+          "y": 4.25,
+          "w": 7.0,
+          "h": 1.9167
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "Academic Content",
+      "part": "/ppt/slideLayouts/slideLayout2.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.5,
+          "y": 0.3003,
+          "w": 9.0,
+          "h": 1.25
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 2",
+          "x": 0.5,
+          "y": 1.75,
+          "w": 9.0,
+          "h": 4.9497
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Section Header",
+      "part": "/ppt/slideLayouts/slideLayout3.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.7899,
+          "y": 4.8194,
+          "w": 8.5,
+          "h": 1.4896
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 2",
+          "x": 0.7899,
+          "y": 3.1788,
+          "w": 8.5,
+          "h": 1.6406
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Academic Two Content",
+      "part": "/ppt/slideLayouts/slideLayout4.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "two_content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.5,
+          "y": 0.3003,
+          "w": 9.0,
+          "h": 1.25
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 2",
+          "x": 0.5,
+          "y": 1.75,
+          "w": 4.4167,
+          "h": 4.9497
+        },
+        {
+          "idx": 2,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 3",
+          "x": 5.0833,
+          "y": 1.75,
+          "w": 4.4167,
+          "h": 4.9497
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 4",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 5",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 6",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Comparison",
+      "part": "/ppt/slideLayouts/slideLayout5.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "two_content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.5,
+          "y": 0.3003,
+          "w": 9.0,
+          "h": 1.25
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 2",
+          "x": 0.5,
+          "y": 1.6788,
+          "w": 4.4184,
+          "h": 0.6997
+        },
+        {
+          "idx": 2,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 3",
+          "x": 0.5,
+          "y": 2.3785,
+          "w": 4.4184,
+          "h": 4.3212
+        },
+        {
+          "idx": 3,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 4",
+          "x": 5.0799,
+          "y": 1.6788,
+          "w": 4.4201,
+          "h": 0.6997
+        },
+        {
+          "idx": 4,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 5",
+          "x": 5.0799,
+          "y": 2.3785,
+          "w": 4.4201,
+          "h": 4.3212
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 6",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 7",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 8",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Academic Figure",
+      "part": "/ppt/slideLayouts/slideLayout6.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "title_only"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.5,
+          "y": 0.3003,
+          "w": 9.0,
+          "h": 1.25
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 2",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 3",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 4",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Blank",
+      "part": "/ppt/slideLayouts/slideLayout7.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [],
+      "placeholders": [
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 1",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 2",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 3",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Content with Caption",
+      "part": "/ppt/slideLayouts/slideLayout8.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "two_content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.5,
+          "y": 0.2986,
+          "w": 3.2899,
+          "h": 1.2708
+        },
+        {
+          "idx": 1,
+          "type": "OBJECT (7)",
+          "name": "Content Placeholder 2",
+          "x": 3.9097,
+          "y": 0.2986,
+          "w": 5.5903,
+          "h": 6.401
+        },
+        {
+          "idx": 2,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 3",
+          "x": 0.5,
+          "y": 1.5694,
+          "w": 3.2899,
+          "h": 5.1302
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 4",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 5",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 6",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Picture with Caption",
+      "part": "/ppt/slideLayouts/slideLayout9.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "two_content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 1.9601,
+          "y": 5.25,
+          "w": 6.0,
+          "h": 0.6198
+        },
+        {
+          "idx": 1,
+          "type": "PICTURE (18)",
+          "name": "Picture Placeholder 2",
+          "x": 1.9601,
+          "y": 0.6701,
+          "w": 6.0,
+          "h": 4.5
+        },
+        {
+          "idx": 2,
+          "type": "BODY (2)",
+          "name": "Text Placeholder 3",
+          "x": 1.9601,
+          "y": 5.8698,
+          "w": 6.0,
+          "h": 0.8802
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 4",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 5",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 6",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Title and Vertical Text",
+      "part": "/ppt/slideLayouts/slideLayout10.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Title 1",
+          "x": 0.5,
+          "y": 0.3003,
+          "w": 9.0,
+          "h": 1.25
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Vertical Text Placeholder 2",
+          "x": 0.5,
+          "y": 1.75,
+          "w": 9.0,
+          "h": 4.9497
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name": "Vertical Title and Text",
+      "part": "/ppt/slideLayouts/slideLayout11.xml",
+      "master_part": "/ppt/slideMasters/slideMaster1.xml",
+      "role_candidates": [
+        "content"
+      ],
+      "placeholders": [
+        {
+          "idx": 0,
+          "type": "TITLE (1)",
+          "name": "Vertical Title 1",
+          "x": 7.25,
+          "y": 0.3003,
+          "w": 2.25,
+          "h": 6.3993
+        },
+        {
+          "idx": 1,
+          "type": "BODY (2)",
+          "name": "Vertical Text Placeholder 2",
+          "x": 0.5,
+          "y": 0.3003,
+          "w": 6.5833,
+          "h": 6.3993
+        },
+        {
+          "idx": 10,
+          "type": "DATE (16)",
+          "name": "Date Placeholder 3",
+          "x": 0.5,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        },
+        {
+          "idx": 11,
+          "type": "FOOTER (15)",
+          "name": "Footer Placeholder 4",
+          "x": 3.4167,
+          "y": 6.9514,
+          "w": 3.1667,
+          "h": 0.3993
+        },
+        {
+          "idx": 12,
+          "type": "SLIDE_NUMBER (13)",
+          "name": "Slide Number Placeholder 5",
+          "x": 7.1667,
+          "y": 6.9514,
+          "w": 2.3333,
+          "h": 0.3993
+        }
+      ]
+    }
+  ],
+  "existing_slide_layout_usage": {}
+}
