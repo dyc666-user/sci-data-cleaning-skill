@@ -1,0 +1,33 @@
+{
+  "figure_id": "figure3_correlation",
+  "width_mm": 89.0,
+  "height_mm": 60.0,
+  "panels": [
+    {
+      "id": "correlation",
+      "label": "A",
+      "type": "correlation",
+      "source_columns": [
+        "score",
+        "biomarker"
+      ],
+      "x_scale": "linear",
+      "y_scale": "linear",
+      "log_excluded_source_rows": [],
+      "significance": [],
+      "method": "pearson",
+      "color_scale": {
+        "vmin": -1,
+        "vcenter": 0,
+        "vmax": 1,
+        "cmap": "RdBu_r"
+      },
+      "n": 18,
+      "encoding": {
+        "correlation": "color + numeric annotation when <=12 variables"
+      },
+      "plot_data": "plot_data/figure3_correlation__correlation.csv"
+    }
+  ],
+  "font_warnings": []
+}

@@ -1,0 +1,14 @@
+{
+  "completed_utc": "2026-12-14T04:48:36.348806+00:00",
+  "plan": "examples\\example_plan.json",
+  "outdir": "examples\\expected_output",
+  "status": "success",
+  "seed": 20261214,
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

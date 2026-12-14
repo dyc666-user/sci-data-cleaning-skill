@@ -1,0 +1,131 @@
+{
+  "case_id": "DEMO-VIS-SYNTHETIC",
+  "status": "success",
+  "source": {
+    "path": "examples\\example_data.csv",
+    "sha256": "cb54bd1db3c30348495728d760a98e64acada362b6bdb512004a016be43f5e05",
+    "encoding": "utf-8-sig",
+    "table": null,
+    "query": null
+  },
+  "cleaning": {
+    "row_count_input": 19,
+    "missing_normalized": [
+      {
+        "column": "score",
+        "count": 1,
+        "examples": [
+          {
+            "source_row": 6,
+            "raw": "-999"
+          }
+        ]
+      }
+    ],
+    "duplicates": {
+      "action": "exact",
+      "keys": [
+        "id",
+        "group",
+        "score",
+        "biomarker"
+      ],
+      "keep": "first",
+      "dropped_source_rows": [
+        8
+      ]
+    },
+    "outlier_policy": "No automatic outlier deletion",
+    "row_count_analyzable": 18
+  },
+  "units": {
+    "score": "synthetic-unit",
+    "biomarker": "synthetic-index"
+  },
+  "seed": 20261214,
+  "export": {
+    "formats": [
+      "svg",
+      "png"
+    ],
+    "dpi": 300,
+    "svg_fonttype": "none",
+    "font_family": "Microsoft YaHei",
+    "font_note": "Editable SVG text depends on viewer-installed fonts; PNG is the fixed-appearance preview",
+    "background": "#FFFFFF",
+    "bbox_inches": null
+  },
+  "figures": [
+    {
+      "id": "figure1_comparison",
+      "status": "success",
+      "width_mm": 178.0,
+      "height_mm": 60.0,
+      "files": {
+        "svg": {
+          "path": "figure1_comparison.svg",
+          "bytes": 32974,
+          "sha256": "11d99260104b33a9a42e0eb941fad0181975043f339a839c2c24a8315eea8321"
+        },
+        "png": {
+          "path": "figure1_comparison.png",
+          "bytes": 96222,
+          "sha256": "fdf70abe29e2f148cce802e327a1ce6721c96010afdb19663fe796fa8fe73f3e"
+        }
+      },
+      "mapping": "mapping\\figure1_comparison.json",
+      "caption": "合成三组观测的分布与均值比较。箱线图显示中位数、四分位数与全部原始点；柱为均值，误差线为双侧 95% t 置信区间。",
+      "alt_text": "(A) box；字段：group, score。 各类别 n={\"A\": 5, \"B\": 6, \"C\": 6}。 显著性标记均有 p、方法和证据定位，详见映射文件。 (B) bar；字段：group, score。 各类别 n={\"A\": 5, \"B\": 6, \"C\": 6}。 柱为 mean；误差线为 two-sided 95% t CI of mean；基线为 0。"
+    },
+    {
+      "id": "figure2_association",
+      "status": "success",
+      "width_mm": 89.0,
+      "height_mm": 60.0,
+      "files": {
+        "svg": {
+          "path": "figure2_association.svg",
+          "bytes": 14632,
+          "sha256": "6f989c6863eb089ad0be8792dd61f9c2529cf8ad5c5fcccdab8f23c382bf0014"
+        },
+        "png": {
+          "path": "figure2_association.png",
+          "bytes": 38565,
+          "sha256": "254adb9df86b807457a7dae74c39f6e04192587712e521d52a7c0817a31ead8f"
+        }
+      },
+      "mapping": "mapping\\figure2_association.json",
+      "caption": "合成 biomarker 与 score 的散点关系。颜色和点形共同区分类别；关联不表示因果。",
+      "alt_text": "(A) scatter；字段：biomarker, score, group。 观测数 n=17。"
+    },
+    {
+      "id": "figure3_correlation",
+      "status": "success",
+      "width_mm": 89.0,
+      "height_mm": 60.0,
+      "files": {
+        "svg": {
+          "path": "figure3_correlation.svg",
+          "bytes": 12354,
+          "sha256": "bcbac8befafdc63b06ba1e2467b500e8cfde476c7fdf350e26eb350a9ba74b8a"
+        },
+        "png": {
+          "path": "figure3_correlation.png",
+          "bytes": 36816,
+          "sha256": "d0c5310c601fb44f7a98158855de0e335373ab8b46aedbd18d2a9814e210c42b"
+        }
+      },
+      "mapping": "mapping\\figure3_correlation.json",
+      "caption": "合成 score 与 biomarker 的 Pearson 相关矩阵。颜色与数值共同编码，色标固定为 -1 至 1。",
+      "alt_text": "(A) correlation；字段：score, biomarker。 观测数 n=18。 pearson 相关，色标固定 [-1,1]；相关不表示因果。"
+    }
+  ],
+  "limitations": [],
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

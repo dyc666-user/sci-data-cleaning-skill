@@ -1,0 +1,85 @@
+{
+  "figure_id": "figure1_comparison",
+  "width_mm": 178.0,
+  "height_mm": 60.0,
+  "panels": [
+    {
+      "id": "distribution",
+      "label": "A",
+      "type": "box",
+      "source_columns": [
+        "group",
+        "score"
+      ],
+      "x_scale": "linear",
+      "y_scale": "linear",
+      "log_excluded_source_rows": [],
+      "significance": [
+        {
+          "x1": "A",
+          "x2": "B",
+          "p": 0.0011363554001152703,
+          "label": "p=0.00114",
+          "method": "Welch t with Holm correction",
+          "evidence": "examples/example_stats.json"
+        }
+      ],
+      "n_per_category": {
+        "A": 5,
+        "B": 6,
+        "C": 6
+      },
+      "encoding": {
+        "distribution": "box + all raw points",
+        "group": "position + color + marker"
+      },
+      "outliers": "Matplotlib showfliers=True; no deletion",
+      "palette": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73"
+      ],
+      "plot_data": "plot_data/figure1_comparison__distribution.csv"
+    },
+    {
+      "id": "means",
+      "label": "B",
+      "type": "bar",
+      "source_columns": [
+        "group",
+        "score"
+      ],
+      "x_scale": "linear",
+      "y_scale": "linear",
+      "log_excluded_source_rows": [],
+      "significance": [],
+      "n_per_category": {
+        "A": 5,
+        "B": 6,
+        "C": 6
+      },
+      "aggregation": "mean",
+      "error_definition": "ci95",
+      "error_meaning": "two-sided 95% t CI of mean",
+      "baseline": "zero",
+      "category_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "raw_points": true,
+      "palette": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73"
+      ],
+      "hatches": [
+        "",
+        "//",
+        "xx"
+      ],
+      "plot_data": "plot_data/figure1_comparison__means.csv"
+    }
+  ],
+  "font_warnings": []
+}

@@ -1,0 +1,39 @@
+{
+  "figure_id": "figure2_association",
+  "width_mm": 89.0,
+  "height_mm": 60.0,
+  "panels": [
+    {
+      "id": "scatter",
+      "label": "A",
+      "type": "scatter",
+      "source_columns": [
+        "biomarker",
+        "score",
+        "group"
+      ],
+      "x_scale": "linear",
+      "y_scale": "linear",
+      "log_excluded_source_rows": [],
+      "significance": [],
+      "n": 17,
+      "encoding": {
+        "x": "position",
+        "y": "position",
+        "group": "color + marker"
+      },
+      "palette": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73"
+      ],
+      "markers": [
+        "o",
+        "s",
+        "^"
+      ],
+      "plot_data": "plot_data/figure2_association__scatter.csv"
+    }
+  ],
+  "font_warnings": []
+}

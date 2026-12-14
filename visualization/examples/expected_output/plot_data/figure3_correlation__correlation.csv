@@ -1,0 +1,5 @@
+variable_1,variable_2,correlation,n_pairwise
+score,score,1.0,17
+score,biomarker,0.9991777700116831,17
+biomarker,score,0.9991777700116831,17
+biomarker,biomarker,1.0,18
