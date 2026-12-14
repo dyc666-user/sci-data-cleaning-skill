@@ -1,0 +1,7 @@
+{
+  "completed_utc": "2026-12-14T07:53:23.968583+00:00",
+  "status": "success",
+  "python": "3.12.10",
+  "plan": "E:\\北化分赛\\bohrium\\series-figure-style\\examples\\example_plan.json",
+  "outdir": "E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output"
+}

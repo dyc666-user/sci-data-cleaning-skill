@@ -1,0 +1,29 @@
+{
+  "case_id": "DEMO-SERIES-SYNTHETIC",
+  "source_type": "synthetic example, not formal case",
+  "figures": [
+    {
+      "figure_id": "fig_a",
+      "source": "input/fig_a.svg",
+      "sha256": "b244d73cdc71ca5e444250e17448055b6fdcabfd1c93a8dbf692c1423e29e2b2",
+      "orientation": "landscape, left-to-right",
+      "node_count": 10,
+      "text": ["Synthetic assay workflow", "A. Isolate", "B. Measure", "Synthetic schematic; no experimental data."],
+      "immutable": ["text", "element IDs", "geometry", "node count", "horizontal topology"],
+      "allowed_changes": ["font and text role hierarchy", "configured colors", "existing strokes", "asset_a image bytes"]
+    },
+    {
+      "figure_id": "fig_b",
+      "source": "input/fig_b.svg",
+      "sha256": "1bfdfbd53454462fbc819abb5707ad0dd113afa532932fde7c2ec1ec92dd1cc1",
+      "orientation": "landscape, left-to-right",
+      "node_count": 10,
+      "text": ["Synthetic validation workflow", "A. Prepare", "B. Validate", "Synthetic schematic; no experimental data."],
+      "immutable": ["text", "element IDs", "geometry", "node count", "horizontal topology"],
+      "allowed_changes": ["font and text role hierarchy", "configured colors", "existing strokes", "asset_a image bytes"]
+    }
+  ],
+  "assets": [
+    {"asset_id": "cell", "source": "input/cell.svg", "sha256": "0eaaf82b785bd06a50598109d3f2e57bdd43776f3ad290fd9a6c00d5bbf42e0f", "required_count": 2}
+  ]
+}

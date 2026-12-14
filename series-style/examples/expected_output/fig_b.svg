@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360">
+  <rect id="background" x="0" y="0" width="640" height="360" fill="#FFFFFF" />
+  <text id="title" class="title" x="32" y="46" font-family="Arial" font-size="26" fill="#1F2933" font-weight="700">Synthetic validation workflow</text>
+  <rect id="stage_one" x="40" y="95" width="230" height="170" rx="18" fill="#0072B2" stroke="#1F2933" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text id="stage_one_label" class="label" x="60" y="130" font-family="Arial" font-size="18" fill="#1F2933" font-weight="600">A. Prepare</text>
+  <image id="asset_a" x="105" y="150" width="100" height="90" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iOTAiIHZpZXdCb3g9IjAgMCAxMDAgOTAiPgogIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjQ1IiByeD0iNDMiIHJ5PSIzNiIgZmlsbD0iI0Q5RUVGNyIgc3Ryb2tlPSIjMUYyOTMzIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjQ0IiByPSIxNSIgZmlsbD0iIzAwNzJCMiIgc3Ryb2tlPSIjMUYyOTMzIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSI0IiBmaWxsPSIjMDA5RTczIi8+CiAgPGNpcmNsZSBjeD0iNzIiIGN5PSI2MCIgcj0iNSIgZmlsbD0iIzAwOUU3MyIvPgo8L3N2Zz4K" xlink:href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iOTAiIHZpZXdCb3g9IjAgMCAxMDAgOTAiPgogIDxlbGxpcHNlIGN4PSI1MCIgY3k9IjQ1IiByeD0iNDMiIHJ5PSIzNiIgZmlsbD0iI0Q5RUVGNyIgc3Ryb2tlPSIjMUYyOTMzIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjQ0IiByPSIxNSIgZmlsbD0iIzAwNzJCMiIgc3Ryb2tlPSIjMUYyOTMzIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSI0IiBmaWxsPSIjMDA5RTczIi8+CiAgPGNpcmNsZSBjeD0iNzIiIGN5PSI2MCIgcj0iNSIgZmlsbD0iIzAwOUU3MyIvPgo8L3N2Zz4K" />
+  <path id="arrow" d="M285 180 L350 180" fill="none" stroke="#1F2933" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="stage_two" x="370" y="95" width="230" height="170" rx="18" fill="#009E73" stroke="#1F2933" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text id="stage_two_label" class="label" x="390" y="130" font-family="Arial" font-size="18" fill="#1F2933" font-weight="600">B. Validate</text>
+  <text id="note" class="note" x="40" y="315" font-family="Arial" font-size="14" fill="#1F2933" font-weight="400">Synthetic schematic; no experimental data.</text>
+</svg>

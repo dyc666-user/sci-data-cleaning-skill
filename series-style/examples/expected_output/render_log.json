@@ -1,0 +1,55 @@
+{
+  "failures": [],
+  "previews": [
+    {
+      "figure_id": "fig_a",
+      "path": "fig_a.png",
+      "width_px": 1280,
+      "height_px": 720,
+      "scale": 2.0,
+      "renderer": "msedge.exe",
+      "sha256": "d2386eedc9c7ccc5fcb267899713decbdf46c11a59b92d9e03b5075c45251410",
+      "bytes": 44587,
+      "command": [
+        "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "--headless",
+        "--disable-gpu",
+        "--no-first-run",
+        "--disable-extensions",
+        "--hide-scrollbars",
+        "--allow-file-access-from-files",
+        "--force-device-scale-factor=1",
+        "--window-size=1280,720",
+        "--screenshot=E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_a.png",
+        "--user-data-dir=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-svg-render-ru2_gr9n\\profile",
+        "file:///C:/Users/ddyycc/AppData/Local/Temp/brain/series-svg-render-ru2_gr9n/preview.svg"
+      ],
+      "renderer_output_tail": "[5784:36980:1214/155326.332:ERROR:components\\named_mojo_ipc_server\\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)\n[5784:3768:1214/155326.687:ERROR:chrome\\browser\\importer\\edge_china_browsers\\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.\n44587 bytes written to file E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_a.png\n"
+    },
+    {
+      "figure_id": "fig_b",
+      "path": "fig_b.png",
+      "width_px": 1280,
+      "height_px": 720,
+      "scale": 2.0,
+      "renderer": "msedge.exe",
+      "sha256": "7832e3dbdfaff77f0d67b17a02ea9c2b2a012733de2678d6e591590f5d4d9ee0",
+      "bytes": 43831,
+      "command": [
+        "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+        "--headless",
+        "--disable-gpu",
+        "--no-first-run",
+        "--disable-extensions",
+        "--hide-scrollbars",
+        "--allow-file-access-from-files",
+        "--force-device-scale-factor=1",
+        "--window-size=1280,720",
+        "--screenshot=E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_b.png",
+        "--user-data-dir=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-svg-render-4aixs4_8\\profile",
+        "file:///C:/Users/ddyycc/AppData/Local/Temp/brain/series-svg-render-4aixs4_8/preview.svg"
+      ],
+      "renderer_output_tail": "[38872:17332:1214/155330.087:ERROR:components\\named_mojo_ipc_server\\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)\n[38872:17332:1214/155330.427:ERROR:chrome\\browser\\importer\\edge_china_browsers\\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.\n43831 bytes written to file E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_b.png\n"
+    }
+  ]
+}
