@@ -1,17 +1,17 @@
 {
-  "input_dir": "examples\\work",
+  "input_dir": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work",
   "files": {
     "synthetic_paper.pdf": {
-      "path": "examples\\work\\synthetic_paper.pdf",
+      "path": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
       "bytes": 25903,
-      "sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e",
+      "sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a",
       "kind": "pdf",
       "pages": 3,
       "encrypted": false,
       "metadata": {
         "/Creator": "Matplotlib v3.11.2, https://matplotlib.org",
         "/Producer": "Matplotlib pdf backend v3.11.2",
-        "/CreationDate": "D:20261214165322+08'00'"
+        "/CreationDate": "D:20261215182052+08'00'"
       },
       "page_text_characters": [
         302,
@@ -20,9 +20,9 @@
       ]
     },
     "template.pptx": {
-      "path": "examples\\work\\template.pptx",
+      "path": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\template.pptx",
       "bytes": 27449,
-      "sha256": "cc46e812eec3e831ed4dc014dd073663217a70db83df7025b2881e1f1b56da66",
+      "sha256": "dd7c0d7a3320ebcc375c2dcd966c49b5165449dba1d25a0f5fd635e3ea933ddf",
       "kind": "pptx",
       "slide_count": 0,
       "slide_width_inches": 13.333332239720034,

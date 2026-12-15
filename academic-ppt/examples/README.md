@@ -7,9 +7,11 @@
 ```bash
 python examples/make_example_assets.py --outdir examples/work
 python scripts/inspect_inputs.py --input-dir examples/work --out /tmp/paper_deck_input_inventory.json
+python scripts/make_deck_plan.py --case examples/input/case.json --inventory /tmp/paper_deck_input_inventory.json --out /tmp/deck_plan_draft.json
 python scripts/create_deck.py --plan examples/example_plan.json --outdir /tmp/paper_deck_output
 python scripts/render_deck.py --outdir /tmp/paper_deck_output --dpi 110
 python scripts/verify_deck.py --plan /tmp/paper_deck_output/deck_plan.json --outdir /tmp/paper_deck_output
+python scripts/dump_deck.py /tmp/paper_deck_output/presentation.pptx
 ```
 
 计划采用 create 模式和模板真实 layout，固定 6 页、6 分钟、合成 journal club。每页都有 PDF 页码和逐字 quote；结果页同时引用 Figure 1 图注和“12 percentage points”原文结果句。讲稿包含 Speaker、Transition、Q&A，并明确合成数据的外推限制。
@@ -31,4 +33,4 @@ python scripts/verify_deck.py --plan /tmp/paper_deck_output/deck_plan.json --out
 python scripts/selftest.py
 ```
 
-8 项测试覆盖真实 PDF/模板、6 页原生对象和备注、全部引文与真实渲染、错误引文、缺备注、页数约束、起始 deck 适配及整页栅格化拒绝。没有 Office 渲染器时可用 `--skip-render` 做开发检查，但不能据此声称渲染通过。
+13 项测试覆盖真实 PDF/模板、6 页原生对象和备注、全部引文与真实渲染、错误引文、缺备注、页数约束、起始 deck 适配、整页栅格化拒绝、成品回读、计划脚手架、占位提示残留、图片拉伸与文本溢出自动缩字号。没有 Office 渲染器时可用 `--skip-render` 做开发检查，但不能据此声称渲染通过。

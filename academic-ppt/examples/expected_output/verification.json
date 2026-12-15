@@ -16,11 +16,21 @@
       ]
     },
     "all_quotes_verified": true,
+    "font_safety": {
+      "fonts": {
+        "Arial": 17
+      },
+      "warnings": []
+    },
     "geometry": {
       "out_of_bounds": [],
       "small_fonts": [],
       "overlaps": [],
       "full_slide_images": []
+    },
+    "layout_fit": {
+      "text_overflow": [],
+      "image_stretch": []
     },
     "render": {
       "status": "ok",
@@ -38,14 +48,14 @@
       "notes_characters": 212,
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Title",
           "ref": null,
           "kind": "metadata",
           "attribution": "metadata",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         }
       ],
       "warnings": []
@@ -58,24 +68,24 @@
       "notes_characters": 260,
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Research question",
           "ref": null,
           "kind": "text",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Contribution",
           "ref": null,
           "kind": "text",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         }
       ],
       "warnings": []
@@ -88,14 +98,14 @@
       "notes_characters": 245,
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Method",
           "ref": null,
           "kind": "method",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         }
       ],
       "warnings": []
@@ -108,24 +118,24 @@
       "notes_characters": 286,
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 2,
           "section": "Results",
           "ref": "Figure 1",
           "kind": "figure_data",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 2,
           "section": "Results",
           "ref": null,
           "kind": "text",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         }
       ],
       "warnings": []
@@ -138,14 +148,14 @@
       "notes_characters": 228,
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Discussion",
           "ref": null,
           "kind": "limitation",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         }
       ],
       "warnings": []
@@ -158,24 +168,24 @@
       "notes_characters": 213,
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Conclusion",
           "ref": null,
           "kind": "text",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Discussion",
           "ref": null,
           "kind": "limitation",
           "attribution": "own",
           "verified": true,
-          "source_sha256": "9d94e7598455f60442a4bc9d8b14f8205c99be64668d2676afe81a0718e5bc3e"
+          "source_sha256": "19c0531aabeff26cd81ec754fc365c073c7a0b1446d4f920e73f13db73e6305a"
         }
       ],
       "warnings": []
@@ -186,5 +196,6 @@
     "required": true,
     "status": "pending",
     "note": "Automated checks do not certify typography or scientific meaning."
-  }
+  },
+  "warnings": []
 }

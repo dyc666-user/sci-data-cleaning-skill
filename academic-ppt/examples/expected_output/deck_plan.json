@@ -1,7 +1,7 @@
 {
   "case_id": "SYNTHETIC-PAPER-DECK",
   "mode": "create",
-  "template": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\template.pptx",
+  "template": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\template.pptx",
   "audience": "Synthetic journal club",
   "duration_minutes": 6,
   "slide_count": {
@@ -39,7 +39,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Title",
           "kind": "metadata",
@@ -65,7 +65,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Research question",
           "kind": "text",
@@ -73,7 +73,7 @@
           "quote": "Research question: Structured retrieval improves evidence coverage in synthetic benchmarks."
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Contribution",
           "kind": "text",
@@ -99,7 +99,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Method",
           "kind": "method",
@@ -144,7 +144,7 @@
         {
           "type": "image",
           "name": "Figure1",
-          "path": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\figure1.png",
+          "path": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\figure1.png",
           "x": 5.8,
           "y": 1.25,
           "w": 6.7,
@@ -155,7 +155,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 2,
           "section": "Results",
           "ref": "Figure 1",
@@ -164,7 +164,7 @@
           "quote": "Figure 1. Evidence coverage is 92% for structured retrieval and 80% for the baseline."
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 2,
           "section": "Results",
           "kind": "text",
@@ -190,7 +190,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Discussion",
           "kind": "limitation",
@@ -216,7 +216,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Conclusion",
           "kind": "text",
@@ -224,7 +224,7 @@
           "quote": "Conclusion: Explicit evidence links improve traceability in this synthetic setting."
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\paper-to-academic-ppt\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Discussion",
           "kind": "limitation",

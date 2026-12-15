@@ -6,36 +6,36 @@
   "png": [
     {
       "path": "preview\\slide-1.png",
-      "sha256": "69d9196008d10b765155787ae277af3a82fe600140ea920d365a07ad7215cda5",
-      "bytes": 23991
+      "sha256": "937818a96b54438d41e4c4c8805afe2ca3588e8bcccfa7c18b169e45b5f4bbd5",
+      "bytes": 26882
     },
     {
       "path": "preview\\slide-2.png",
-      "sha256": "ec58981b43b2f9d0233f4ca049ddf510508819f38d8a0b7faca8993f4369041b",
-      "bytes": 51645
+      "sha256": "a87620281cf2856aa9354ff53457df415c70b0fa4489146c4d5466a70972c7ce",
+      "bytes": 56584
     },
     {
       "path": "preview\\slide-3.png",
-      "sha256": "37cda0a1368d0223fe41f63d622553cd032929db9392934d0a8aae1de3c55e13",
-      "bytes": 38569
+      "sha256": "2a2ac9fb1965eb5f7a6b375ce35c0f2f584b4cfadddf3c2f4b3a958e5283ed0d",
+      "bytes": 45140
     },
     {
       "path": "preview\\slide-4.png",
-      "sha256": "dfa3301fc8b7ef60a0c9283526f9b802742df3f1b66168721739da655144c2ac",
-      "bytes": 60610
+      "sha256": "c911fa49bab2aa0decc1cb6dfcbd9908244a0147039e637510d89705bda3954c",
+      "bytes": 65759
     },
     {
       "path": "preview\\slide-5.png",
-      "sha256": "2e44a44f392743d5c07ae1fb0628a72963cc36b908ca36c5a61527a89809f99b",
-      "bytes": 39737
+      "sha256": "f9ac08a0459d48cb9e5640c96e350c522320a10e78d7b5887486dc5614f6bcef",
+      "bytes": 42127
     },
     {
       "path": "preview\\slide-6.png",
-      "sha256": "6a7cfa99850b63de7b34fb9f240f6d34ed07ce3b3c5dece5529298d1b6490dce",
-      "bytes": 48881
+      "sha256": "145ea9e2e8bca65649f64cf903f6eb8c900b6fa113857800a39413982a180694",
+      "bytes": 52144
     }
   ],
   "png_count": 6,
-  "dpi": 110,
-  "pdf_sha256": "ad8fdfbf59af9f94d33e497443c04b102c7491193a7bdd7441485ab8daa5aca1"
+  "dpi": 120,
+  "pdf_sha256": "afa29c8f2e1849ff6497e38f1a60e42a933c6bbaf2a0718d71d8c9caa62ec45f"
 }
