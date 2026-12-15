@@ -11,7 +11,9 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imgmeta  # noqa: E402
 
 SVG = "http://www.w3.org/2000/svg"
 XLINK = "http://www.w3.org/1999/xlink"
@@ -152,10 +154,8 @@ def main():
             if not preview:
                 failures.append(f"{fid}: actual PNG preview missing")
             else:
-                with Image.open(root / preview["path"]) as im:
-                    im.load()
-                    if im.size != (preview["width_px"], preview["height_px"]):
-                        failures.append(f"{fid}: PNG dimensions differ from manifest")
+                if imgmeta.image_size(root / preview["path"]) != (preview["width_px"], preview["height_px"]):
+                    failures.append(f"{fid}: PNG dimensions differ from manifest")
                 checks.append(f"{fid}: source/output structure, text and asset mapping checked; PNG={preview['width_px']}x{preview['height_px']}")
         except Exception as exc:
             failures.append(f"{fid}: audit error {type(exc).__name__}: {exc}")

@@ -8,7 +8,8 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imgmeta  # noqa: E402
 
 SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
 
@@ -30,7 +31,7 @@ def main():
               "note": "Read-only inventory; scientific preservation requirements still come from case/task."}
     for path in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in SUFFIXES):
         rel = str(path.relative_to(root))
-        entry = {"path": str(path), "bytes": path.stat().st_size,
+        entry = {"path": str(path.resolve()), "bytes": path.stat().st_size,
                  "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "kind": path.suffix.lower()[1:]}
         try:
             if path.suffix.lower() == ".svg":
@@ -41,9 +42,9 @@ def main():
                               "texts": ["".join(e.itertext()) for e in elements if local(e.tag) in {"text", "tspan"}],
                               "image_nodes": [e.get("id") for e in elements if local(e.tag) == "image"]})
             else:
-                with Image.open(path) as im:
-                    entry.update({"width_px": im.width, "height_px": im.height, "mode": im.mode,
-                                  "orientation": "landscape" if im.width > im.height else ("portrait" if im.height > im.width else "square")})
+                width_px, height_px = imgmeta.image_size(path)
+                entry.update({"width_px": width_px, "height_px": height_px,
+                              "orientation": "landscape" if width_px > height_px else ("portrait" if height_px > width_px else "square")})
         except Exception as exc:
             entry["error"] = f"{type(exc).__name__}: {exc}"
             result["errors"].append({"file": rel, "error": entry["error"]})

@@ -1,31 +1,49 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Render actual SVG files to PNG with CairoSVG, rsvg-convert, or headless browser.
+"""Render delivered SVG files to real PNG previews.
 
-No renderer is installed implicitly. Missing rendering is an honest failure. The
-manifest is updated with real pixel dimensions, renderer and output hashes.
+Renderer chain, first match wins:
+  1. CairoSVG (optional pip package)
+  2. rsvg-convert (system tool)
+  3. Chromium / Chrome / Edge headless
+  4. scripts/svg_raster.py built-in stdlib fallback (approximate; no AA/gradients/clips)
+
+Nothing is installed implicitly. The manifest is updated with real pixel
+dimensions, renderer and output hashes. Uses only the standard library plus
+the optional renderers above (Pillow is NOT required).
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
 import platform
 import shutil
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from PIL import Image
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imgmeta  # noqa: E402
 
 
 def sha256(path):
-    import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def local(tag):
-    return tag.rsplit("}", 1)[-1]
+def browser_executable():
+    names = ["chromium", "chromium-browser", "google-chrome", "chrome", "msedge"]
+    for name in names:
+        found = shutil.which(name)
+        if found:
+            return found
+    candidates = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                  r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+                  r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                  r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
+    return next((p for p in candidates if Path(p).is_file()), None)
 
 
 def length_px(value):
@@ -54,30 +72,16 @@ def dimensions(svg_path):
     return max(1, round(width)), max(1, round(height))
 
 
-def browser_executable():
-    names = ["chromium", "chromium-browser", "google-chrome", "chrome", "msedge"]
-    for name in names:
-        found = shutil.which(name)
-        if found:
-            return found
-    candidates = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                  r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-                  r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                  r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
-    return next((p for p in candidates if Path(p).is_file()), None)
-
-
 def render(svg_path, png_path, scale=2):
     svg_path, png_path = Path(svg_path).resolve(), Path(png_path).resolve()
     width, height = dimensions(svg_path)
     tw, th = round(width * scale), round(height * scale)
     png_path.parent.mkdir(parents=True, exist_ok=True)
+    renderer, command, output = None, None, ""
     if importlib.util.find_spec("cairosvg"):
         import cairosvg
         cairosvg.svg2png(url=str(svg_path), write_to=str(png_path), output_width=tw, output_height=th)
         renderer = "cairosvg"
-        command = None
-        output = ""
     elif shutil.which("rsvg-convert"):
         command = [shutil.which("rsvg-convert"), "-w", str(tw), "-h", str(th), "-o", str(png_path), str(svg_path)]
         proc = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True, timeout=120)
@@ -86,30 +90,33 @@ def render(svg_path, png_path, scale=2):
             raise RuntimeError(f"rsvg-convert exit {proc.returncode}: {output[-2000:]}")
     else:
         browser = browser_executable()
-        if not browser:
-            raise RuntimeError("no SVG renderer: install/use CairoSVG, rsvg-convert, Chromium, Chrome or Edge")
-        with tempfile.TemporaryDirectory(prefix="series-svg-render-") as td:
-            temp = Path(td)
-            tree = ET.parse(svg_path)
-            root = tree.getroot()
-            root.set("width", str(tw)); root.set("height", str(th))
-            scaled = temp / "preview.svg"
-            tree.write(scaled, encoding="utf-8", xml_declaration=True)
-            command = [browser, "--headless", "--disable-gpu", "--no-first-run", "--disable-extensions",
-                       "--hide-scrollbars", "--allow-file-access-from-files", "--force-device-scale-factor=1",
-                       f"--window-size={tw},{th}", f"--screenshot={png_path}", f"--user-data-dir={temp / 'profile'}",
-                       scaled.as_uri()]
-            if platform.system() != "Windows" and hasattr(os, "geteuid") and os.geteuid() == 0:
-                command.insert(1, "--no-sandbox")
-            proc = subprocess.run(command, text=True, encoding="utf-8", errors="replace", capture_output=True, timeout=120)
-            renderer, output = Path(browser).name, proc.stdout + proc.stderr
-            if proc.returncode != 0 and not png_path.is_file():
-                raise RuntimeError(f"browser exit {proc.returncode}: {output[-2000:]}")
+        if browser:
+            with tempfile.TemporaryDirectory(prefix="series-svg-render-") as td:
+                temp = Path(td)
+                tree = ET.parse(svg_path)
+                root = tree.getroot()
+                root.set("width", str(tw)); root.set("height", str(th))
+                scaled = temp / "preview.svg"
+                tree.write(scaled, encoding="utf-8", xml_declaration=True)
+                command = [browser, "--headless", "--disable-gpu", "--no-first-run", "--disable-extensions",
+                           "--hide-scrollbars", "--allow-file-access-from-files", "--force-device-scale-factor=1",
+                           f"--window-size={tw},{th}", f"--screenshot={png_path}", f"--user-data-dir={temp / 'profile'}",
+                           scaled.as_uri()]
+                if platform.system() != "Windows" and hasattr(os, "geteuid") and os.geteuid() == 0:
+                    command.insert(1, "--no-sandbox")
+                proc = subprocess.run(command, text=True, encoding="utf-8", errors="replace",
+                                      capture_output=True, timeout=120)
+                renderer, output = Path(browser).name, proc.stdout + proc.stderr
+                if proc.returncode != 0 and not png_path.is_file():
+                    raise RuntimeError(f"browser exit {proc.returncode}: {output[-2000:]}")
+        else:
+            import svg_raster
+            info = svg_raster.render_file(svg_path, png_path, scale)
+            renderer = info["renderer"]
+            output = info.get("note", "")
     if not png_path.is_file():
         raise RuntimeError(f"{renderer} completed without PNG output: {output[-2000:]}")
-    with Image.open(png_path) as im:
-        im.load()
-        actual = im.size
+    actual = imgmeta.image_size(png_path)
     if actual != (tw, th):
         raise RuntimeError(f"PNG dimensions {actual} differ from requested {(tw, th)}")
     return {"path": png_path.name, "width_px": tw, "height_px": th, "scale": scale,
@@ -153,5 +160,4 @@ def main():
 
 
 if __name__ == "__main__":
-    import sys
     sys.exit(main())
