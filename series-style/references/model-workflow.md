@@ -52,4 +52,7 @@ Avoid: extra nodes, changed object counts, 3D, shadows, gradients, watermarks, n
 
 ## 公开参考
 
-提示结构、参考图编辑、生成后必须看图及“不信任模型文字”的原则参考 K-Dense-AI claude-scientific-writer 的 generate-image Skill（MIT）：https://github.com/K-Dense-AI/claude-scientific-writer/tree/main/skills/generate-image 。本题代码和 SVG 保持/审计流程按实际 Harbor 契约独立实现，不依赖其外部 API 或凭据。
+- 提示结构、参考图编辑、生成后必须看图及“不信任模型文字”的原则参考 K-Dense-AI claude-scientific-writer 的 generate-image Skill（MIT）：https://github.com/K-Dense-AI/claude-scientific-writer/tree/main/skills/generate-image 。
+- 样式作为可复用“主题/令牌”（色板 + 字体配对的显式表）并应用到系列内每个图稿的做法，借鉴 anthropics/skills 的 theme-factory 与 brand-guidelines Skill（MIT）：https://github.com/anthropics/skills/tree/main/skills/theme-factory 、https://github.com/anthropics/skills/tree/main/skills/brand-guidelines 。本 Skill 的 style_config.json 即此类令牌表，并额外约束科学内容不可变。
+
+本题代码和 SVG 保持/审计流程按实际 Harbor 契约独立实现，不依赖任何外部 API 或凭据。
