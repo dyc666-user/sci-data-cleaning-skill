@@ -193,6 +193,63 @@ class DeckEditorTests(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("RASTERIZED_SLIDE", (out / "verification.json").read_text(encoding="utf-8"))
 
+    def test_12_dump_deck_readback_stdlib(self):
+        """dump_deck 不依赖 python-pptx，回读文本/备注/图片描述。"""
+        proc = run("dump_deck.py", self.v2 / "presentation.pptx")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("## Slide 1", proc.stdout)
+        self.assertIn("[notes]", proc.stdout)
+        self.assertIn("Speaker:", proc.stdout)
+
+    def test_13_make_deck_plan_scaffold(self):
+        case = {"case_id": "SCAFFOLD", "task": "Create exactly 5 slides from the paper.",
+                "output_contract": {"fields": ["status"]}}
+        case_path = self.temp / "scaffold_case.json"
+        case_path.write_text(json.dumps(case), encoding="utf-8")
+        proc = run("inspect_inputs.py", "--input-dir", self.assets, "--out", self.temp / "inv.json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        proc = run("make_deck_plan.py", "--case", case_path,
+                   "--inventory", self.temp / "inv.json", "--out", self.temp / "scaffold_plan.json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        plan = json.loads((self.temp / "scaffold_plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["case_id"], "SCAFFOLD")
+        self.assertEqual(plan["mode"], "create")
+        self.assertEqual(plan["slide_count"].get("exact"), 5)
+        self.assertEqual(len(plan["slides"]), 5)
+        self.assertTrue(plan["style"]["font_family"], "theme font expected from template")
+
+    def test_14_placeholder_residue_rejected(self):
+        out = self.clone("residue")
+        pptx = out / "presentation.pptx"; prs = Presentation(str(pptx))
+        prs.slides[2].shapes.title.text = "Click to add title"
+        prs.save(str(pptx))
+        proc = run("verify_deck.py", "--plan", out / "deck_plan.json", "--outdir", out, "--skip-render")
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("PLACEHOLDER_RESIDUE", (out / "verification.json").read_text(encoding="utf-8"))
+
+    def test_15_stretched_image_rejected(self):
+        from pptx.util import Inches
+        out = self.clone("stretched")
+        pptx = out / "presentation.pptx"; prs = Presentation(str(pptx))
+        prs.slides[1].shapes.add_picture(str(self.assets / "figure1.png"), Inches(1), Inches(1), Inches(6), Inches(1.2))
+        prs.save(str(pptx))
+        proc = run("verify_deck.py", "--plan", out / "deck_plan.json", "--outdir", out, "--skip-render")
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("IMAGE_STRETCHED", (out / "verification.json").read_text(encoding="utf-8"))
+
+    def test_16_text_overflow_auto_shrunk(self):
+        """超长正文在 create 阶段自动缩字号并在 change_log 留下 fit_adjusted 记录。"""
+        plan = json.loads(self.plan_path.read_text(encoding="utf-8"))
+        plan["slides"][1]["body"] = [{"text": "Long detailed evidence sentence. " * 40, "font_size": 22}]
+        path = self.temp / "overflow_plan.json"; path.write_text(json.dumps(plan), encoding="utf-8")
+        out = self.temp / "overflow_out"
+        proc = run("create_deck.py", "--plan", path, "--outdir", out)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        changes = json.loads((out / "change_log.json").read_text(encoding="utf-8"))
+        body_fit = next((r for r in changes[1]["fit"] if r["element"] == "body"), None)
+        self.assertIsNotNone(body_fit)
+        self.assertIn("fit_adjusted", body_fit, "overflow body should be auto-shrunk")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(); parser.add_argument("--skip-render", action="store_true")

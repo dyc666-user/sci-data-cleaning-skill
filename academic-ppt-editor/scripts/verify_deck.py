@@ -14,7 +14,10 @@ from functools import lru_cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from PIL import Image
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deck_metrics  # noqa: E402
+import imgmeta  # noqa: E402
+
 from pptx import Presentation
 
 
@@ -187,6 +190,34 @@ def main():
                     fail("REF_MISMATCH", f"visible reference absent from evidence map: {ref}", index)
             report["slides"].append(slide_result)
         report["checks"]["all_quotes_verified"] = all_quotes_ok
+        # 占位符残留检查：模板提示文字不得留在交付 deck 里
+        residue_patterns = re.compile(
+            r"(?i)(click to (add|edit)|单击此处(添加|输入)|lorem\s+ipsum|\[insert[^\]]*\]|"
+            r"在此输入(标题|文本|内容)|占位符)")
+        font_usage = {}
+        warnings = []
+        for index, slide in enumerate(prs.slides, 1):
+            for shape in slide.shapes:
+                if not (hasattr(shape, "text") and shape.text):
+                    continue
+                if shape.name == "SourceNote":
+                    continue
+                match = residue_patterns.search(shape.text)
+                if match:
+                    fail("PLACEHOLDER_RESIDUE", f"leftover template prompt text: {match.group(0)!r}", index)
+                if getattr(shape, "has_text_frame", False):
+                    for p in shape.text_frame.paragraphs:
+                        for run in p.runs:
+                            name = run.font.name
+                            if name:
+                                font_usage[name] = font_usage.get(name, 0) + 1
+        for name, count in sorted(font_usage.items()):
+            level = deck_metrics.font_safety(name)
+            if level == "qa_unreliable":
+                warnings.append(f"font {name!r} ({count} runs) renders unreliably in LibreOffice QA previews; prefer safe fonts or add ~10% slack")
+            elif level == "unlisted" and not re.search(r"[一-鿿]", name):
+                warnings.append(f"font {name!r} ({count} runs) is outside the safe list; verify it exists in the export environment")
+        report["checks"]["font_safety"] = {"fonts": font_usage, "warnings": warnings}
         min_font = plan.get("style", {}).get("min_font_size", 12)
         overflow, small_fonts, overlaps, full_slide_images = [], [], [], []
         native_charts = 0
@@ -224,6 +255,41 @@ def main():
         report["checks"]["native_charts"] = {"count": native_charts, "embedded_workbooks": workbooks}
         if len(workbooks) < native_charts:
             fail("CHART_DATA_MISSING", "native chart is missing its editable embedded workbook")
+        # 文本适配估算与图片拉伸检查
+        text_overflow, stretched = [], []
+        for index, slide in enumerate(prs.slides, 1):
+            for shape in slide.shapes:
+                if shape.left is None or shape.width is None or shape.name == "SourceNote":
+                    continue
+                if getattr(shape, "has_text_frame", False) and shape.text.strip() and shape.height:
+                    paragraphs = []
+                    for p in shape.text_frame.paragraphs:
+                        size = next((r.font.size.pt for r in p.runs if r.font.size), 18.0)
+                        paragraphs.append({"text": "".join(r.text for r in p.runs), "font_size": size,
+                                           "space_after": p.space_after.pt if p.space_after else 0})
+                    if any(pp["text"].strip() for pp in paragraphs):
+                        fit = deck_metrics.estimate_fit(paragraphs, deck_metrics.emu_to_pt(shape.width),
+                                                        deck_metrics.emu_to_pt(shape.height))
+                        if fit["fit_ratio"] > 1.25:
+                            text_overflow.append({"slide": index, "shape": shape.name, "ratio": fit["fit_ratio"]})
+                        elif fit["fit_ratio"] > 1.05:
+                            warnings.append(f"slide {index} {shape.name}: estimated text height {fit['fit_ratio']}x box")
+                if shape.shape_type == 13:
+                    try:
+                        iw, ih = shape.image.size
+                        native = iw / ih
+                        placed = shape.width / shape.height
+                        if abs(placed / native - 1) > 0.03:
+                            stretched.append({"slide": index, "shape": shape.name,
+                                              "native_ratio": round(native, 3), "placed_ratio": round(placed, 3)})
+                    except Exception:
+                        pass
+        report["checks"]["layout_fit"] = {"text_overflow": text_overflow, "image_stretch": stretched}
+        for item in text_overflow:
+            fail("TEXT_OVERFLOW_RISK", json.dumps(item, ensure_ascii=False), item.get("slide"))
+        for item in stretched:
+            fail("IMAGE_STRETCHED", json.dumps(item, ensure_ascii=False), item.get("slide"))
+        report["warnings"] = warnings
         for code, items in [("OUT_OF_BOUNDS", overflow), ("FONT_TOO_SMALL", small_fonts),
                             ("OVERLAP", overlaps), ("RASTERIZED_SLIDE", full_slide_images)]:
             for item in items:
@@ -242,11 +308,9 @@ def main():
             for item in pngs:
                 path = outdir / item["path"]
                 try:
-                    with Image.open(path) as im:
-                        im.verify()
-                    with Image.open(path) as im:
-                        if im.width < 100 or im.height < 100:
-                            bad_pngs.append(item["path"])
+                    width_px, height_px = imgmeta.image_size(path)
+                    if width_px < 100 or height_px < 100:
+                        bad_pngs.append(item["path"])
                 except Exception:
                     bad_pngs.append(item["path"])
             report["checks"]["render"] = {"status": render.get("preview_status"), "renderer": render.get("renderer"),
