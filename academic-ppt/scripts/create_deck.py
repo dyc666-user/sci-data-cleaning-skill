@@ -11,7 +11,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import deck_metrics  # noqa: E402
+import imgmeta  # noqa: E402
+
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import PP_PLACEHOLDER
@@ -71,6 +74,55 @@ def style_frame(frame, size=None, family=None, color=None):
             set_run_font(run, size, family, color)
 
 
+def _collect_fit_paragraphs(shape):
+    paragraphs = []
+    for p in shape.text_frame.paragraphs:
+        size = None
+        for run in p.runs:
+            if run.font.size:
+                size = run.font.size.pt
+                break
+        paragraphs.append({"text": "".join(r.text for r in p.runs),
+                           "font_size": size or 18.0,
+                           "space_after": p.space_after.pt if p.space_after else 0})
+    return paragraphs
+
+
+def enforce_fit(shape, style, record, allow_shrink=True):
+    """估算文本是否超出文本框；超出时在 min_font_size 下限内整体缩字号并记录。"""
+    if not shape.has_text_frame or not shape.width or not shape.height:
+        return
+    paragraphs = _collect_fit_paragraphs(shape)
+    if not any(p["text"].strip() for p in paragraphs):
+        return
+    box_w = deck_metrics.emu_to_pt(shape.width)
+    box_h = deck_metrics.emu_to_pt(shape.height)
+    fit = deck_metrics.estimate_fit(paragraphs, box_w, box_h)
+    record["fit_estimate"] = fit
+    if fit["fit_ratio"] <= 1.0:
+        return
+    if not allow_shrink:
+        record["overflow_risk"] = f"estimated text height {fit['fit_ratio']}x box; shorten or resize"
+        return
+    min_size = float(style.get("min_font_size", 12))
+    factor = 1.0 / fit["fit_ratio"]
+    shrunk = False
+    for p in shape.text_frame.paragraphs:
+        for run in p.runs:
+            if run.font.size:
+                new_size = max(min_size, round(run.font.size.pt * factor, 1))
+                if new_size < run.font.size.pt:
+                    run.font.size = Pt(new_size)
+                    shrunk = True
+    if shrunk:
+        fit2 = deck_metrics.estimate_fit(_collect_fit_paragraphs(shape), box_w, box_h)
+        record["fit_adjusted"] = {"by": "font_shrink", "result_ratio": fit2["fit_ratio"]}
+        if fit2["fit_ratio"] > 1.05:
+            record["overflow_risk"] = "text likely exceeds box after min-font floor; shorten text or split slide"
+    else:
+        record["overflow_risk"] = "text likely exceeds box; already at min font size"
+
+
 def set_title(slide, text, spec, style):
     title = slide.shapes.title
     if title is None:
@@ -91,6 +143,36 @@ def body_placeholder(slide):
     return None
 
 
+_BULLET_TAGS = ("a:buNone", "a:buChar", "a:buAutoNum")
+_AFTER_BULLET_TAGS = ("a:tabLst", "a:defRPr", "a:extLst")
+
+
+def _insert_bullet_element(pPr, tag, attr=None):
+    """bu* 元素必须位于 spcAft 之后、tabLst/defRPr/extLst 之前（pPr 子元素有严格顺序）。"""
+    from lxml import etree
+    for old_tag in _BULLET_TAGS:
+        for old in pPr.findall(qn(old_tag)):
+            pPr.remove(old)
+    el = etree.SubElement(pPr, qn(tag))
+    if attr:
+        el.set("char", attr)
+    for later in _AFTER_BULLET_TAGS:
+        anchor = pPr.find(qn(later))
+        if anchor is not None:
+            anchor.addprevious(el)
+            break
+    return el
+
+
+def apply_bullet(paragraph, char="•"):
+    """用段落属性挂项目符号；绝不在文本里写字面 '•'（会与版式符号重复）。"""
+    _insert_bullet_element(paragraph._p.get_or_add_pPr(), "a:buChar", char)
+
+
+def remove_bullet(paragraph):
+    _insert_bullet_element(paragraph._p.get_or_add_pPr(), "a:buNone")
+
+
 def set_body(slide, items, spec, style):
     shape = body_placeholder(slide)
     if shape is None:
@@ -105,10 +187,15 @@ def set_body(slide, items, spec, style):
         if isinstance(item, str):
             item = {"text": item}
         p = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
-        text = item["text"]
-        p.text = text if native_placeholder else ("• " + text if item.get("bullet", True) else text)
+        p.text = item["text"]
         p.level = int(item.get("level", 0))
         p.space_after = Pt(item.get("space_after", style.get("body_space_after", 8)))
+        if native_placeholder:
+            pass  # 项目符号继承版式
+        elif item.get("bullet", True):
+            apply_bullet(p)
+        else:
+            remove_bullet(p)
         for run in p.runs:
             set_run_font(run, item.get("font_size", style.get("body_font_size", 18)),
                          item.get("font_family", style.get("font_family")), item.get("color", style.get("body_color")),
@@ -140,8 +227,7 @@ def add_text(slide, element, style, default_name="Text"):
 
 def add_image(slide, element):
     path = Path(element["resolved_path"])
-    with Image.open(path) as im:
-        iw, ih = im.size
+    iw, ih = imgmeta.image_size(path)
     box_ratio = element["w"] / element["h"]
     image_ratio = iw / ih
     if image_ratio >= box_ratio:
@@ -237,13 +323,23 @@ def main():
                 layout = choose_layout(prs, spec.get("layout", 1))
                 slide = prs.slides.add_slide(layout)
                 layout_name = layout.name
+            fit_records = []
             if spec.get("title"):
-                set_title(slide, spec["title"], spec, style)
+                title_shape = set_title(slide, spec["title"], spec, style)
+                rec = {"element": "title"}
+                enforce_fit(title_shape, style, rec, allow_shrink=False)
+                fit_records.append(rec)
             if spec.get("body") is not None:
-                set_body(slide, spec["body"], spec, style)
+                body_shape = set_body(slide, spec["body"], spec, style)
+                rec = {"element": "body"}
+                enforce_fit(body_shape, style, rec)
+                fit_records.append(rec)
             for element in spec.get("elements", []):
                 if element["type"] == "text":
-                    add_text(slide, element, style)
+                    text_shape = add_text(slide, element, style)
+                    rec = {"element": element.get("name", "Text")}
+                    enforce_fit(text_shape, style, rec)
+                    fit_records.append(rec)
                 elif element["type"] == "image":
                     element = dict(element, resolved_path=str(resolve(element["path"], base)))
                     if not Path(element["resolved_path"]).is_file():
@@ -266,7 +362,8 @@ def main():
             notes_lines += [f"## Slide {index}: {spec.get('title', spec.get('id', ''))}", "", note_text, ""]
             change_records.append({"slide": index, "layout": layout_name, "mode": mode,
                                    "title_updated": bool(spec.get("title")), "body_updated": spec.get("body") is not None,
-                                   "elements_added": len(spec.get("elements", [])), "notes_characters": len(note_text)})
+                                   "elements_added": len(spec.get("elements", [])), "notes_characters": len(note_text),
+                                   "fit": [r for r in fit_records if len(r) > 1]})
         outdir.mkdir(parents=True, exist_ok=True)
         pptx_path = outdir / "presentation.pptx"
         prs.save(str(pptx_path))

@@ -134,6 +134,72 @@ class DeckTests(unittest.TestCase):
         report = json.loads((out / "verification.json").read_text(encoding="utf-8"))
         self.assertIn("RASTERIZED_SLIDE", [f["code"] for f in report["failures"]])
 
+    def test_09_dump_deck_readback_stdlib(self):
+        """dump_deck 不依赖 python-pptx，回读文本/备注/图片描述。"""
+        proc = run("dump_deck.py", self.out / "presentation.pptx")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("## Slide 1", proc.stdout)
+        self.assertIn("[notes]", proc.stdout)
+        self.assertIn("Speaker:", proc.stdout)
+
+    def test_10_make_deck_plan_scaffold(self):
+        case = {"case_id": "SCAFFOLD", "task": "Create exactly 5 slides from the paper.",
+                "output_contract": {"fields": ["status"]}}
+        case_path = self.temp / "scaffold_case.json"
+        case_path.write_text(json.dumps(case), encoding="utf-8")
+        proc = run("make_deck_plan.py", "--case", case_path,
+                   "--inventory", self.assets / "input_inventory.json" if (self.assets / "input_inventory.json").is_file() else self.temp / "inv_missing.json",
+                   "--out", self.temp / "scaffold_plan.json")
+        if not (self.assets / "input_inventory.json").is_file():
+            proc = run("inspect_inputs.py", "--input-dir", self.assets, "--out", self.temp / "inv.json")
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            proc = run("make_deck_plan.py", "--case", case_path,
+                       "--inventory", self.temp / "inv.json", "--out", self.temp / "scaffold_plan.json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        plan = json.loads((self.temp / "scaffold_plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["case_id"], "SCAFFOLD")
+        self.assertEqual(plan["mode"], "create")
+        self.assertEqual(plan["slide_count"].get("exact"), 5)
+        self.assertEqual(len(plan["slides"]), 5)
+        self.assertTrue(plan["style"]["font_family"], "theme font expected from template")
+
+    def test_11_placeholder_residue_rejected(self):
+        out = self.clone("residue")
+        pptx = out / "presentation.pptx"; prs = Presentation(str(pptx))
+        prs.slides[2].shapes.title.text = "Click to add title"
+        prs.save(str(pptx))
+        proc = run("verify_deck.py", "--plan", out / "deck_plan.json", "--outdir", out, "--skip-render")
+        self.assertNotEqual(proc.returncode, 0)
+        report = json.loads((out / "verification.json").read_text(encoding="utf-8"))
+        self.assertIn("PLACEHOLDER_RESIDUE", [f["code"] for f in report["failures"]])
+
+    def test_12_stretched_image_rejected(self):
+        out = self.clone("stretched")
+        pptx = out / "presentation.pptx"; prs = Presentation(str(pptx))
+        prs.slides[1].shapes.add_picture(str(self.assets / "figure1.png"), Inches(1), Inches(1), Inches(6), Inches(1.2))
+        prs.save(str(pptx))
+        proc = run("verify_deck.py", "--plan", out / "deck_plan.json", "--outdir", out, "--skip-render")
+        self.assertNotEqual(proc.returncode, 0)
+        report = json.loads((out / "verification.json").read_text(encoding="utf-8"))
+        self.assertIn("IMAGE_STRETCHED", [f["code"] for f in report["failures"]])
+
+    def test_13_text_overflow_detected_and_shrunk(self):
+        """超长正文：create 阶段自动缩字号；verify 的溢出估算兜底。"""
+        plan = json.loads(self.plan_path.read_text(encoding="utf-8"))
+        plan["slides"][1]["body"] = [{"text": "Long detailed evidence sentence. " * 40, "font_size": 22}]
+        path = self.temp / "overflow_plan.json"; path.write_text(json.dumps(plan), encoding="utf-8")
+        out = self.temp / "overflow_out"
+        proc = run("create_deck.py", "--plan", path, "--outdir", out)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        changes = json.loads((out / "change_log.json").read_text(encoding="utf-8"))
+        body_fit = next((r for r in changes[1]["fit"] if r["element"] == "body"), None)
+        self.assertIsNotNone(body_fit)
+        self.assertIn("fit_adjusted", body_fit, "overflow body should be auto-shrunk")
+        prs = Presentation(str(out / "presentation.pptx"))
+        sizes = [r.font.size.pt for s in prs.slides[1].shapes if s.has_text_frame
+                 for p in s.text_frame.paragraphs for r in p.runs if r.font.size]
+        self.assertLess(min(sizes), 22)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
