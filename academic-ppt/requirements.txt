@@ -1,9 +1,8 @@
 Python >=3.10
-python-pptx >=1.0,<2
-Pillow >=10
-pypdf >=4
-lxml >=4.9
-matplotlib >=3.7  # only for generating the synthetic development example
+python-pptx >=1.0,<2   # deck 生成/读取；其依赖链自带 lxml 与 Pillow（本作品脚本不直接 import PIL）
+# 可选（缺失时自动降级，不隐式安装）:
+#   pypdf >=4          # 无 pdftotext 时的 PDF 文本回退
 # Runtime PDF text: Poppler pdftotext (preferred) or pypdf fallback.
-# Runtime Office rendering: LibreOffice headless or Microsoft PowerPoint on Windows.
-# Runtime PDF-to-PNG: Poppler pdftoppm or PyMuPDF.
+# Runtime Office rendering: LibreOffice headless (soffice) or Microsoft PowerPoint on Windows.
+# Runtime PDF-to-PNG: Poppler pdftoppm or PyMuPDF (fitz).
+# 开发期专用（示例素材生成，回放环境不需要）: matplotlib >=3.7

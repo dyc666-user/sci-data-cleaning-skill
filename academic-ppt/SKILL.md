@@ -20,9 +20,13 @@ description: 将科研 PDF/研究材料重组为可编辑学术 PPTX，适用于
 ```bash
 python $SKILL/scripts/build_result.py --case /input/case.json --show-contract
 python $SKILL/scripts/inspect_inputs.py --input-dir /input --out /app/work/input_inventory.json
+python $SKILL/scripts/make_deck_plan.py --case /input/case.json \
+  --inventory /app/work/input_inventory.json --out /app/work/deck_plan_draft.json
 ```
 
-读取 case.json、task.md、全部 PDF/PPTX。记录论文页数、模板尺寸、真实 layout 名称/索引、占位符、起始 deck 页数与源 SHA256。区分 create 和 adapt：任务要求修改起始 deck 时不能另起空白演示。
+读取 case.json、task.md、全部 PDF/PPTX。记录论文页数、模板尺寸、真实 layout 名称/索引、占位符、起始 deck 页数与源 SHA256。区分 create 和 adapt：任务要求修改起始 deck 时不能另起空白演示。make_deck_plan 生成脚手架（模式识别、真实 layout 名称、模板主题字体、页数约束、每页骨架），**脚手架不是答案**：按论文实际内容填写 claim、正文、元素与逐字证据后使用。
+
+若运行环境缺 python-pptx，先按任务许可尝试 `pip install python-pptx`（公开 PyPI，不含凭据）；仍不可得时交付计划、证据库与说明并标 partial，不静默换路径。
 
 ### 1. 从论文建立主线和证据库
 
@@ -39,7 +43,7 @@ python $SKILL/scripts/inspect_inputs.py --input-dir /input --out /app/work/input
 
 ### 2. 编写页级 deck_plan.json
 
-格式见 references/deck-plan.md。每页填写：
+格式见 references/deck-plan.md。可在 make_deck_plan 脚手架上修订。每页填写：
 
 - id、kind、claim、title、body；
 - create 的实际 layout，或 adapt 的同序号现有页；
@@ -94,9 +98,14 @@ verification.json 检查：
 5. 页面数字/单位能在本页证据中找到，Figure/Table 编号与 evidence.ref 一致；
 6. 结果页不能只有 schematic，所有证据声明 own/prior_work/supplement/metadata；
 7. shape 不出画布、不低于 min_font_size、不发生未声明重叠，不用整页大图冒充编辑性；
-8. PDF 存在且每页一张有效 PNG。
+8. 模板占位提示文字零残留（"Click to add…"/"单击此处…"等模式直接失败）；
+9. 文本适配估算：估算行高超框 1.25 倍即失败，1.05–1.25 记警告；图片放置宽高比与素材不一致即失败；
+10. 字体安全：QA 渲染不可靠字体（Georgia、Impact、Calibri Light、Aptos 等）与安全列表外字体给出警告；
+11. PDF 存在且每页一张有效 PNG。
 
 `--skip-render` 只用于开发期结构检查，不能作为最终验证。
+
+内容回读：`python $SKILL/scripts/dump_deck.py /app/output/presentation.pptx` 用纯标准库逐页列出文本、表格、图片描述与备注，供快速比对计划与实际内容，并内联标记疑似占位残留。
 
 **逐页查看 PNG。** 自动几何检查不能发现所有文字溢出、字体替换或科学误读。检查标题换行、正文/图注字号、图中文字、项目符号、模板页脚、图表编号和主张一致性，将每页结果与未解决项写 `/app/output/visual_review.json`。未查看时标 pending，不声称完整通过。
 
@@ -117,9 +126,12 @@ examples 不含正式案例或预置 PPTX/PDF。文本生成器创建三页合�
 
 ```bash
 python examples/make_example_assets.py --outdir examples/work
+python scripts/inspect_inputs.py --input-dir examples/work --out /tmp/inventory.json
+python scripts/make_deck_plan.py --case examples/input/case.json --inventory /tmp/inventory.json --out /tmp/deck_plan_draft.json
 python scripts/create_deck.py --plan examples/example_plan.json --outdir /tmp/paper_deck_output
 python scripts/render_deck.py --outdir /tmp/paper_deck_output
 python scripts/verify_deck.py --plan /tmp/paper_deck_output/deck_plan.json --outdir /tmp/paper_deck_output
+python scripts/dump_deck.py /tmp/paper_deck_output/presentation.pptx
 python scripts/selftest.py
 ```
 
@@ -128,11 +140,14 @@ expected_output 仅保留真实运行的文本/JSON/Markdown 记录；二进制�
 ## 资源
 
 - scripts/inspect_inputs.py：PDF/PPTX、layout 和占位符只读画像。
-- scripts/create_deck.py：create/adapt、原生对象、备注和证据输出。
+- scripts/make_deck_plan.py：case+盘点生成计划脚手架（模式、真实 layout、主题字体、页数约束）。
+- scripts/create_deck.py：create/adapt、原生对象、项目符号属性、文本适配自动缩字号、备注和证据输出。
 - scripts/office_render.py、render_deck.py：真实 Office/PDF/PNG 渲染。
-- scripts/verify_deck.py：页级证据、模板保持、备注和结构验证。
+- scripts/verify_deck.py：页级证据、模板保持、备注、结构、占位残留、文本适配、图片拉伸和字体安全验证。
+- scripts/dump_deck.py：成品回读（纯标准库）。
+- scripts/deck_metrics.py、imgmeta.py：文本适配估算、字体安全与图像元数据（零第三方依赖）。
 - scripts/build_result.py：原 output_contract 字段构建。
-- scripts/selftest.py：合成正负例。
+- scripts/selftest.py：13 项合成正负例。
 - references/：叙事证据、计划格式、运行时契约与异常处理。
 
-公开参考 EasySlides 的原生 DrawingML、模板复用和渲染检查原则（见 references/runtime-contract.md）；本作品用 python-pptx 独立实现，不依赖其完整项目或二进制模板。
+公开参考：anthropics/skills pptx（MIT）的字体安全清单、占位残留检查、文本溢出纪律与逐页视觉 QA 清单；EasySlides 的原生 DrawingML、模板复用和渲染检查原则（见 references/runtime-contract.md）。本作品用 python-pptx 独立实现，不依赖其完整项目或二进制模板。
