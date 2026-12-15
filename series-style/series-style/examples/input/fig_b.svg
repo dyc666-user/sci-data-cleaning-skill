@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360">
+  <rect id="background" x="0" y="0" width="640" height="360" fill="#FFFFFF"/>
+  <text id="title" class="title" x="32" y="46" font-family="Comic Sans MS" font-size="24" fill="#222222">Synthetic validation workflow</text>
+  <rect id="stage_one" x="40" y="95" width="230" height="170" rx="18" fill="#D9534F" stroke="#222222" stroke-width="1"/>
+  <text id="stage_one_label" class="label" x="60" y="130" font-family="Comic Sans MS" font-size="17" fill="#222222">A. Prepare</text>
+  <image id="asset_a" x="105" y="150" width="100" height="90" href="cell.svg" xlink:href="cell.svg"/>
+  <path id="arrow" d="M285 180 L350 180" fill="none" stroke="#222222" stroke-width="6"/>
+  <rect id="stage_two" x="370" y="95" width="230" height="170" rx="18" fill="#5CB85C" stroke="#222222" stroke-width="1"/>
+  <text id="stage_two_label" class="label" x="390" y="130" font-family="Comic Sans MS" font-size="17" fill="#222222">B. Validate</text>
+  <text id="note" class="note" x="40" y="315" font-family="Comic Sans MS" font-size="13" fill="#222222">Synthetic schematic; no experimental data.</text>
+</svg>

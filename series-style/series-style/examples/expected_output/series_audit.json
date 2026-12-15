@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "failures": [],
+  "warnings": [],
+  "checks": [
+    "fig_a: source/output structure, text and asset mapping checked; PNG=1280x720",
+    "fig_b: source/output structure, text and asset mapping checked; PNG=1280x720"
+  ],
+  "series_fonts": [
+    "Arial"
+  ],
+  "asset_usage": {
+    "cell": 2
+  },
+  "scientific_preservation": "structural/text/geometry comparison only; semantic review of generated assets still required",
+  "visual_review": "REQUIRED: view every PNG for object identity, stage placement, clipping, labels and cross-figure style"
+}

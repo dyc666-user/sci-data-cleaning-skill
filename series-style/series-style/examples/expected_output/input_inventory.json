@@ -1,0 +1,80 @@
+{
+  "input_dir": "bohrium\\series-style-v2\\examples\\input",
+  "files": {
+    "cell.svg": {
+      "path": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\cell.svg",
+      "bytes": 369,
+      "sha256": "0eaaf82b785bd06a50598109d3f2e57bdd43776f3ad290fd9a6c00d5bbf42e0f",
+      "kind": "svg",
+      "width": "100",
+      "height": "90",
+      "viewBox": "0 0 100 90",
+      "node_count": 5,
+      "ids": [],
+      "texts": [],
+      "image_nodes": []
+    },
+    "fig_a.svg": {
+      "path": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\fig_a.svg",
+      "bytes": 1218,
+      "sha256": "b244d73cdc71ca5e444250e17448055b6fdcabfd1c93a8dbf692c1423e29e2b2",
+      "kind": "svg",
+      "width": "640",
+      "height": "360",
+      "viewBox": "0 0 640 360",
+      "node_count": 10,
+      "ids": [
+        "background",
+        "title",
+        "stage_one",
+        "stage_one_label",
+        "asset_a",
+        "arrow",
+        "stage_two",
+        "stage_two_label",
+        "note"
+      ],
+      "texts": [
+        "Synthetic assay workflow",
+        "A. Isolate",
+        "B. Measure",
+        "Synthetic schematic; no experimental data."
+      ],
+      "image_nodes": [
+        "asset_a"
+      ]
+    },
+    "fig_b.svg": {
+      "path": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\fig_b.svg",
+      "bytes": 1216,
+      "sha256": "1bfdfbd53454462fbc819abb5707ad0dd113afa532932fde7c2ec1ec92dd1cc1",
+      "kind": "svg",
+      "width": "640",
+      "height": "360",
+      "viewBox": "0 0 640 360",
+      "node_count": 10,
+      "ids": [
+        "background",
+        "title",
+        "stage_one",
+        "stage_one_label",
+        "asset_a",
+        "arrow",
+        "stage_two",
+        "stage_two_label",
+        "note"
+      ],
+      "texts": [
+        "Synthetic validation workflow",
+        "A. Prepare",
+        "B. Validate",
+        "Synthetic schematic; no experimental data."
+      ],
+      "image_nodes": [
+        "asset_a"
+      ]
+    }
+  },
+  "errors": [],
+  "note": "Read-only inventory; scientific preservation requirements still come from case/task."
+}

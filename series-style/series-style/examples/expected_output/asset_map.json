@@ -1,0 +1,27 @@
+{
+  "schema_version": "asset-stage-map/v1",
+  "case_id": "DEMO-SERIES-SYNTHETIC",
+  "assets": [
+    {
+      "asset_id": "cell",
+      "path": "assets/cell.svg",
+      "role": "synthetic cell object",
+      "sha256": "0eaaf82b785bd06a50598109d3f2e57bdd43776f3ad290fd9a6c00d5bbf42e0f"
+    }
+  ],
+  "mappings": [
+    {
+      "figure_id": "fig_a",
+      "node_id": "asset_a",
+      "asset_id": "cell",
+      "stage": "A. Isolate"
+    },
+    {
+      "figure_id": "fig_b",
+      "node_id": "asset_a",
+      "asset_id": "cell",
+      "stage": "A. Prepare"
+    }
+  ],
+  "errors": []
+}

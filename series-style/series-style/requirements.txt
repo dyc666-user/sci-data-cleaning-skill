@@ -1,0 +1,9 @@
+Python >=3.10
+# All scripts run on the Python standard library alone (zero hard dependencies).
+# Optional renderers are used when already present, never installed implicitly:
+#   CairoSVG >=2.7   (pip; first choice)
+#   rsvg-convert     (system package; second choice)
+#   Chromium/Chrome/Edge headless (third choice)
+# If none exists, scripts/svg_raster.py (built-in, stdlib-only) renders PNG
+# previews as an approximation and records that fact in render_log.json.
+# Pillow is NOT required by any script (image metadata via imgmeta.py).
