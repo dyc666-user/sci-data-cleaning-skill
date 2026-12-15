@@ -6,7 +6,7 @@
     {
       "id": "fig_a",
       "status": "success",
-      "source": "E:\\北化分赛\\bohrium\\series-figure-style\\examples\\input\\fig_a.svg",
+      "source": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\fig_a.svg",
       "source_sha256": "b244d73cdc71ca5e444250e17448055b6fdcabfd1c93a8dbf692c1423e29e2b2",
       "svg": "fig_a.svg",
       "svg_sha256": "c0426ba3f2479d73990bb6428245c26fd9f6a5561ee7f571266fd232731aac89",
@@ -76,17 +76,17 @@
           "--allow-file-access-from-files",
           "--force-device-scale-factor=1",
           "--window-size=1280,720",
-          "--screenshot=E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_a.png",
-          "--user-data-dir=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-svg-render-ru2_gr9n\\profile",
-          "file:///C:/Users/ddyycc/AppData/Local/Temp/brain/series-svg-render-ru2_gr9n/preview.svg"
+          "--screenshot=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-example-out\\fig_a.png",
+          "--user-data-dir=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-svg-render-rxwisybs\\profile",
+          "file:///C:/Users/ddyycc/AppData/Local/Temp/brain/series-svg-render-rxwisybs/preview.svg"
         ],
-        "renderer_output_tail": "[5784:36980:1214/155326.332:ERROR:components\\named_mojo_ipc_server\\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)\n[5784:3768:1214/155326.687:ERROR:chrome\\browser\\importer\\edge_china_browsers\\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.\n44587 bytes written to file E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_a.png\n"
+        "renderer_output_tail": "[40912:34880:1215/113411.064:ERROR:components\\named_mojo_ipc_server\\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)\n[40912:19132:1215/113411.350:ERROR:chrome\\browser\\importer\\edge_china_browsers\\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.\n44587 bytes written to file C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-example-out\\fig_a.png\n"
       }
     },
     {
       "id": "fig_b",
       "status": "success",
-      "source": "E:\\北化分赛\\bohrium\\series-figure-style\\examples\\input\\fig_b.svg",
+      "source": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\fig_b.svg",
       "source_sha256": "1bfdfbd53454462fbc819abb5707ad0dd113afa532932fde7c2ec1ec92dd1cc1",
       "svg": "fig_b.svg",
       "svg_sha256": "041feb10f121332347608fd94450d87dab72ec05675425854da660a2e06a5278",
@@ -156,11 +156,11 @@
           "--allow-file-access-from-files",
           "--force-device-scale-factor=1",
           "--window-size=1280,720",
-          "--screenshot=E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_b.png",
-          "--user-data-dir=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-svg-render-4aixs4_8\\profile",
-          "file:///C:/Users/ddyycc/AppData/Local/Temp/brain/series-svg-render-4aixs4_8/preview.svg"
+          "--screenshot=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-example-out\\fig_b.png",
+          "--user-data-dir=C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-svg-render-vvsl7p12\\profile",
+          "file:///C:/Users/ddyycc/AppData/Local/Temp/brain/series-svg-render-vvsl7p12/preview.svg"
         ],
-        "renderer_output_tail": "[38872:17332:1214/155330.087:ERROR:components\\named_mojo_ipc_server\\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)\n[38872:17332:1214/155330.427:ERROR:chrome\\browser\\importer\\edge_china_browsers\\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.\n43831 bytes written to file E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output\\fig_b.png\n"
+        "renderer_output_tail": "[13508:40544:1215/113414.082:ERROR:components\\named_mojo_ipc_server\\named_mojo_server_endpoint_connector_win.cc:200] Failed to claim pipe name plugin_browser_pipe_Default_; another process may already own it: 拒绝访问。 (0x5)\n[13508:18260:1215/113414.385:ERROR:chrome\\browser\\importer\\edge_china_browsers\\edge_qqbrowser_importer_utils_win.cc:165] QQBrowser user data path not found.\n43831 bytes written to file C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-example-out\\fig_b.png\n"
       }
     }
   ],

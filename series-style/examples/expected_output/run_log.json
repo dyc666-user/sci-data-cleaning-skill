@@ -1,7 +1,7 @@
 {
-  "completed_utc": "2026-12-14T07:53:23.968583+00:00",
+  "completed_utc": "2026-12-15T03:34:09.096644+00:00",
   "status": "success",
   "python": "3.12.10",
-  "plan": "E:\\北化分赛\\bohrium\\series-figure-style\\examples\\example_plan.json",
-  "outdir": "E:\\北化分赛\\bohrium\\series-figure-style\\examples\\expected_output"
+  "plan": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\example_plan.json",
+  "outdir": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\series-example-out"
 }

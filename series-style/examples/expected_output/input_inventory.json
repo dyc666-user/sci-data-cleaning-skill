@@ -1,8 +1,8 @@
 {
-  "input_dir": "examples\\input",
+  "input_dir": "bohrium\\series-style-v2\\examples\\input",
   "files": {
     "cell.svg": {
-      "path": "examples\\input\\cell.svg",
+      "path": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\cell.svg",
       "bytes": 369,
       "sha256": "0eaaf82b785bd06a50598109d3f2e57bdd43776f3ad290fd9a6c00d5bbf42e0f",
       "kind": "svg",
@@ -15,7 +15,7 @@
       "image_nodes": []
     },
     "fig_a.svg": {
-      "path": "examples\\input\\fig_a.svg",
+      "path": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\fig_a.svg",
       "bytes": 1218,
       "sha256": "b244d73cdc71ca5e444250e17448055b6fdcabfd1c93a8dbf692c1423e29e2b2",
       "kind": "svg",
@@ -45,7 +45,7 @@
       ]
     },
     "fig_b.svg": {
-      "path": "examples\\input\\fig_b.svg",
+      "path": "E:\\北化分赛\\bohrium\\series-style-v2\\examples\\input\\fig_b.svg",
       "bytes": 1216,
       "sha256": "1bfdfbd53454462fbc819abb5707ad0dd113afa532932fde7c2ec1ec92dd1cc1",
       "kind": "svg",
