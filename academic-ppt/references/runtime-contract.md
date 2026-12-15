@@ -27,11 +27,23 @@
 | 起始 deck 页数与计划不同 | adapt 拒绝运行；先按任务书修正页序/页数 |
 | 占位符不足 | 在模板内容区添加原生文本框/表格，保持母版、页脚、Logo；空间不足则调整页结构 |
 | 引文不匹配、数字无来源、Figure/Table 错位 | verification 失败，回源修正，不降低检查阈值 |
-| 长标题/正文溢出 | 改页级信息层级、缩短表达而不改变事实；查看渲染，不用自动缩成微字 |
-| 字体缺失/替换 | 使用 environment 字体清单和模板字体；记录替换并重新渲染，缺字则 partial |
+| 长标题/正文溢出 | create_deck 在 min_font_size 下限内自动缩字号并记录 fit_estimate；仍超框则缩短表达或拆页，不改变事实；查看渲染确认 |
+| 字体缺失/替换 | 字体安全规则见下节；使用 environment 字体清单和模板主题字体；记录替换并重新渲染，缺字则 partial |
+| 模板提示文字残留 | verification 直接失败（PLACEHOLDER_RESIDUE）；清空未用占位符或填实，不得保留 "Click to add…"/"单击此处…" |
+| 图片被拉伸 | verification 直接失败（IMAGE_STRETCHED）；按素材原生宽高比等比缩放后重新放置 |
+
+## 字体安全（预览可信的字体选择）
+
+LibreOffice/导出环境对缺字会替换，替换字体的宽度可能不同，导致 QA 预览中的"放得下/溢出"与真实 deck 不一致。规则（参考 anthropics/skills pptx，MIT）：
+
+1. 优先沿用模板主题字体（make_deck_plan 已从 theme XML 提取 major/minor 字体写入 style）。
+2. 自选字体时用安全清单（预览与 Office 行为一致）：Arial、Calibri、Cambria、Times New Roman、Courier New、Bookman Old Style、Century Schoolbook。
+3. Georgia、Trebuchet MS、Impact、Arial Black、Garamond、Consolas、Palatino Linotype、Calibri Light、Aptos 为 QA 不可靠字体：允许用于标题/强调，但容器要留约 10% 余量，且不信任其文本适配估算。
+4. 中文正文优先环境已装 CJK 字体（先用 `fc-list :lang=zh` 核实），未核实前不为中文另起名。
+5. verify_deck 对 QA 不可靠与安全清单外字体给警告；因字体替换导致渲染缺字时标 partial 并记录。
 | 无 Office 渲染器 | 保留 PPTX 和真实 render_log，preview unavailable，整体 partial，不伪造 PDF/PNG |
 | PDF 成功但 PNG 数量不符 | 检查 pdftoppm/PyMuPDF 与页数，verification 不通过 |
 | 公式为图片 | 保留源公式文本和定位；声明公式本身不可逐字符编辑 |
 | 视觉复核未完成 | visual_review=pending，不能声称完整成功 |
 
-公开方法参考：EasySlides 的原生 DrawingML、模板复用和渲染检查思路，https://github.com/Rimagination/easyslides/blob/main/SKILL.md 。本作品使用 python-pptx 独立实现，未复制其二进制模板或声称复现其性能。
+公开方法参考：anthropics/skills 的 pptx Skill（MIT）——字体安全清单、占位符提示残留检查、文本溢出纪律（先缩字号到下限、再缩短或拆页）、逐页视觉 QA 清单与 dump_deck 的回读思路，https://github.com/anthropics/skills/tree/main/skills/pptx ；EasySlides 的原生 DrawingML、模板复用和渲染检查思路，https://github.com/Rimagination/easyslides/blob/main/SKILL.md 。本作品使用 python-pptx 独立实现，未复制其代码、二进制模板或声称复现其性能。
