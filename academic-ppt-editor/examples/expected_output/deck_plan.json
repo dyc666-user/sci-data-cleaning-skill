@@ -38,7 +38,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Title",
           "kind": "metadata",
@@ -64,7 +64,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Research question",
           "kind": "text",
@@ -72,7 +72,7 @@
           "quote": "Research question: Structured retrieval improves evidence coverage in synthetic benchmarks."
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Contribution",
           "kind": "text",
@@ -98,7 +98,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 1,
           "section": "Method",
           "kind": "method",
@@ -171,7 +171,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 2,
           "section": "Results",
           "ref": "Figure 1",
@@ -180,7 +180,7 @@
           "quote": "Figure 1. Evidence coverage is 92% for structured retrieval and 80% for the baseline."
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 2,
           "section": "Results",
           "kind": "text",
@@ -206,7 +206,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Discussion",
           "kind": "limitation",
@@ -232,7 +232,7 @@
       ],
       "evidence": [
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Conclusion",
           "kind": "text",
@@ -240,7 +240,7 @@
           "quote": "Conclusion: Explicit evidence links improve traceability in this synthetic setting."
         },
         {
-          "source": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\synthetic_paper.pdf",
+          "source": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\work\\synthetic_paper.pdf",
           "page": 3,
           "section": "Discussion",
           "kind": "limitation",
@@ -255,5 +255,5 @@
       }
     }
   ],
-  "starting_deck": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v1\\presentation.pptx"
+  "starting_deck": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\v1\\presentation.pptx"
 }

@@ -1,8 +1,8 @@
 {
-  "before": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v1\\presentation.pptx",
-  "after": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v2\\presentation.pptx",
-  "before_sha256": "6c4f492bbf9f8ebed7ee470cc0776ea90da345fbe51547318c060cc53d95924b",
-  "after_sha256": "9992f47d1d65862195c0861cb0c2fb54f7ff3118476ad9a31659b7bc3483e09d",
+  "before": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\v1\\presentation.pptx",
+  "after": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\v2\\presentation.pptx",
+  "before_sha256": "27780fca0a9b746e78e5a8a06eae9f67f1a6065649d4e35add273dda78822d38",
+  "after_sha256": "548990afc1d4b155789c1d32f0067786c78e13c46ccb510b9d191d117f694d1d",
   "before_slides": 6,
   "after_slides": 6,
   "changed_slides": [

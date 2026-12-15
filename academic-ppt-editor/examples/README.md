@@ -6,6 +6,8 @@
 
 ```bash
 python examples/make_example_assets.py --outdir examples/work
+python scripts/inspect_inputs.py --input-dir examples/work --out /tmp/inventory.json
+python scripts/make_deck_plan.py --case examples/input/case.json --inventory /tmp/inventory.json --out /tmp/deck_plan_draft.json
 python scripts/create_deck.py --plan examples/example_plan.json --outdir examples/work/v1
 python scripts/version_deck.py snapshot --pptx examples/work/v1/presentation.pptx --workdir examples/work/versions --label initial
 python scripts/edit_deck.py --plan examples/example_edit_plan.json --outdir examples/work/v2 --workdir examples/work/history
@@ -13,6 +15,7 @@ python scripts/verify_edit.py --receipt examples/work/v2/edit_receipt.json --out
 python scripts/version_deck.py diff --before examples/work/v1/presentation.pptx --after examples/work/v2/presentation.pptx --out examples/work/v2/version_diff.json
 python scripts/render_deck.py --outdir examples/work/v2 --dpi 110
 python scripts/verify_deck.py --plan examples/work/v2/deck_plan.json --outdir examples/work/v2
+python scripts/dump_deck.py examples/work/v2/presentation.pptx
 ```
 
 第一轮按真实 layout 生成 6 页 PPTX。结果页不是位图，而是 PowerPoint 原生 chart 和内嵌 workbook，数据 80/92 来自合成论文 Figure 1，纵轴固定 0–100%。每页都有 PDF 页码、逐字 quote 和 Speaker/Transition/Q&A。
@@ -37,4 +40,4 @@ python scripts/version_deck.py snapshot --pptx examples/work/v2/presentation.ppt
 python scripts/version_deck.py rollback --workdir examples/work/versions --version v001 --out /tmp/ppt_rollback/presentation.pptx
 ```
 
-11 项测试覆盖真实渲染、原生 chart/workbook、证据与备注、局部编辑非目标保持、错误预期文本/几何/图表数据拒绝、图表更新、逐页 diff、版本回退、页数和整页栅格化负例。`--skip-render` 仅供开发，不表示预览通过。
+16 项测试覆盖真实渲染、原生 chart/workbook、证据与备注、局部编辑非目标保持、错误预期文本/几何/图表数据拒绝、图表更新、逐页 diff、版本回退、页数与整页栅格化负例、成品回读、计划脚手架、占位提示残留、图片拉伸与文本溢出自动缩字号。`--skip-render` 仅供开发，不表示预览通过。

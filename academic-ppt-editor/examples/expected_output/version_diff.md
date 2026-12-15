@@ -1,7 +1,7 @@
 # PPTX version diff
 
-- Before: `presentation.pptx` (6c4f492bbf9f8ebed7ee470cc0776ea90da345fbe51547318c060cc53d95924b)
-- After: `presentation.pptx` (9992f47d1d65862195c0861cb0c2fb54f7ff3118476ad9a31659b7bc3483e09d)
+- Before: `presentation.pptx` (27780fca0a9b746e78e5a8a06eae9f67f1a6065649d4e35add273dda78822d38)
+- After: `presentation.pptx` (548990afc1d4b155789c1d32f0067786c78e13c46ccb510b9d191d117f694d1d)
 
 ## Slide 2 → 2 (257)
 

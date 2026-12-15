@@ -2,14 +2,14 @@
   "case_id": "SYNTHETIC-PAPER-DECK",
   "status": "success",
   "mode": "edit",
-  "source_deck": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\v1\\presentation.pptx",
-  "source_deck_sha256": "6c4f492bbf9f8ebed7ee470cc0776ea90da345fbe51547318c060cc53d95924b",
+  "source_deck": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\v1\\presentation.pptx",
+  "source_deck_sha256": "27780fca0a9b746e78e5a8a06eae9f67f1a6065649d4e35add273dda78822d38",
   "pptx": "presentation.pptx",
-  "pptx_sha256": "9992f47d1d65862195c0861cb0c2fb54f7ff3118476ad9a31659b7bc3483e09d",
+  "pptx_sha256": "548990afc1d4b155789c1d32f0067786c78e13c46ccb510b9d191d117f694d1d",
   "slide_count": 6,
-  "revision_id": "20261214T091730_6c4f492bbf",
-  "before_snapshot": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\history\\revisions\\20261214T091730_6c4f492bbf\\before.pptx",
-  "after_snapshot": "E:\\北化分赛\\bohrium\\academic-ppt-editor\\examples\\work\\history\\revisions\\20261214T091730_6c4f492bbf\\after.pptx",
+  "revision_id": "20261215T105704_27780fca0a",
+  "before_snapshot": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\history\\revisions\\20261215T105704_27780fca0a\\before.pptx",
+  "after_snapshot": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\ppt-ed-ex\\history\\revisions\\20261215T105704_27780fca0a\\after.pptx",
   "notes_present": true,
   "render": {
     "preview_status": "ok",
@@ -19,37 +19,37 @@
     "png": [
       {
         "path": "preview\\slide-1.png",
-        "sha256": "69d9196008d10b765155787ae277af3a82fe600140ea920d365a07ad7215cda5",
-        "bytes": 23991
+        "sha256": "937818a96b54438d41e4c4c8805afe2ca3588e8bcccfa7c18b169e45b5f4bbd5",
+        "bytes": 26882
       },
       {
         "path": "preview\\slide-2.png",
-        "sha256": "62408fdd5fdff1485e2639121b514a5cc4384710a907ca008e2f1694836d0213",
-        "bytes": 55101
+        "sha256": "8877dc59920a5eea8a5f1faa1a2d080390b31e5de8a11b32a9e6a560f124966f",
+        "bytes": 61542
       },
       {
         "path": "preview\\slide-3.png",
-        "sha256": "37cda0a1368d0223fe41f63d622553cd032929db9392934d0a8aae1de3c55e13",
-        "bytes": 38569
+        "sha256": "2a2ac9fb1965eb5f7a6b375ce35c0f2f584b4cfadddf3c2f4b3a958e5283ed0d",
+        "bytes": 45140
       },
       {
         "path": "preview\\slide-4.png",
-        "sha256": "85a7ecc563aec04d115782cf1cb478cb208c62baa3a177ffa9e71fe83c07001d",
-        "bytes": 74053
+        "sha256": "113511ee710cf95892e2ec0ab9fdfea81879b137965bc5e0a719a0d4bd7cde53",
+        "bytes": 80671
       },
       {
         "path": "preview\\slide-5.png",
-        "sha256": "2e44a44f392743d5c07ae1fb0628a72963cc36b908ca36c5a61527a89809f99b",
-        "bytes": 39737
+        "sha256": "f9ac08a0459d48cb9e5640c96e350c522320a10e78d7b5887486dc5614f6bcef",
+        "bytes": 42127
       },
       {
         "path": "preview\\slide-6.png",
-        "sha256": "6a7cfa99850b63de7b34fb9f240f6d34ed07ce3b3c5dece5529298d1b6490dce",
-        "bytes": 48881
+        "sha256": "145ea9e2e8bca65649f64cf903f6eb8c900b6fa113857800a39413982a180694",
+        "bytes": 52144
       }
     ],
     "png_count": 6,
-    "dpi": 110,
-    "pdf_sha256": "974cfa883565b06b7c4857cdc771155e0b69950d384d75fb41aba8549b13bec9"
+    "dpi": 120,
+    "pdf_sha256": "e5bb9d324602a5454733b4a9dc2bef8c9f0857b7e80a976fc0be6930988c8228"
   }
 }
