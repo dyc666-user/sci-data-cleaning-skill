@@ -22,9 +22,13 @@ description: 生成并迭代编辑可编辑学术 PPTX，适用于 academic pres
 ```bash
 python $SKILL/scripts/build_result.py --case /input/case.json --show-contract
 python $SKILL/scripts/inspect_inputs.py --input-dir /input --out /app/work/input_inventory.json
+python $SKILL/scripts/make_deck_plan.py --case /input/case.json \
+  --inventory /app/work/input_inventory.json --out /app/work/deck_plan_draft.json
 ```
 
-记录 PDF 页数、真实 layout/占位符、模板尺寸、起始 deck 页数与 SHA256。明确本任务是整稿生成、单页生成、局部内容编辑、图表插入还是多轮迭代。已有 deck 需要局部修改时，不得重新生成整稿。
+记录 PDF 页数、真实 layout/占位符、模板尺寸、起始 deck 页数与 SHA256。明确本任务是整稿生成、单页生成、局部内容编辑、图表插入还是多轮迭代。已有 deck 需要局部修改时，不得重新生成整稿。make_deck_plan 生成脚手架（模式识别、真实 layout、模板主题字体、页数约束、每页骨架）；**脚手架不是答案**：按论文实际内容填写后使用。
+
+若运行环境缺 python-pptx，先按任务许可尝试 `pip install python-pptx`（公开 PyPI，不含凭据）；仍不可得时交付计划、证据库与说明并标 partial，不静默换路径。
 
 ### 1. 建立论文主线与页级证据
 
@@ -36,7 +40,7 @@ python $SKILL/scripts/inspect_inputs.py --input-dir /input --out /app/work/input
 
 ### 2. 编写生成或编辑计划
 
-**整稿/单页生成：** 使用 references/deck-plan.md。每页包含 id、kind、claim、title、body、真实 layout、elements、evidence、notes；设置 exact/min/max 页数和 strict_numbers。原生 chart 指定 categories、series、单位、轴标题和合理轴范围。
+**整稿/单页生成：** 使用 references/deck-plan.md，可在 make_deck_plan 脚手架上修订。每页包含 id、kind、claim、title、body、真实 layout、elements、evidence、notes；设置 exact/min/max 页数和 strict_numbers。原生 chart 指定 categories、series、单位、轴标题和合理轴范围。项目符号经段落属性挂载，不在文本里写字面 "•"；正文超出文本框时 create 在 min_font_size 下限内自动缩字号并在 change_log 留下 fit 记录，仍超框则缩短或拆页。
 
 **已有 deck 定点编辑：** 使用 references/editing-versioning.md。edit_plan 指定 base_plan、starting_deck 和 operations，按 slide + shape_name/shape_id/placeholder_idx 唯一定位：
 
@@ -114,9 +118,14 @@ verification.json 检查：
 5. 母版/版式/theme 未改变，shape 不出画布、不缩小到最低字号以下、不无声明重叠；
 6. 原生 chart 具有可编辑内嵌 workbook，series 数值进入证据检查；
 7. 没有整页栅格化冒充可编辑页面；
-8. 当前 PDF 和每页有效 PNG 存在。
+8. 模板占位提示文字零残留（"Click to add…"/"单击此处…"直接失败）；
+9. 文本适配估算超框 1.25 倍即失败（1.05–1.25 记警告），图片放置宽高比与素材不一致即失败；
+10. QA 渲染不可靠字体与安全清单外字体给出警告；
+11. 当前 PDF 和每页有效 PNG 存在。
 
 `--skip-render` 只用于开发，不能作为最终通过。
+
+内容回读：`python $SKILL/scripts/dump_deck.py /app/output/presentation.pptx` 用纯标准库逐页列出文本、表格、图片描述与备注，内联标记疑似占位残留，供快速比对计划与实际内容。
 
 **逐页查看当前版 PNG，写 visual_review.json。** 重点检查局部修改后的换行、图表裁切/轴范围、字体替换、项目符号、页脚/Logo、图表编号及新旧版本差异。自动 XML/几何通过不证明科学语义或视觉效果。
 
@@ -137,6 +146,8 @@ result.json 含 case_id 和全部 output_contract 字段，给出当前 presenta
 
 ```bash
 python examples/make_example_assets.py --outdir examples/work
+python scripts/inspect_inputs.py --input-dir examples/work --out /tmp/inventory.json
+python scripts/make_deck_plan.py --case examples/input/case.json --inventory /tmp/inventory.json --out /tmp/deck_plan_draft.json
 python scripts/create_deck.py --plan examples/example_plan.json --outdir examples/work/v1
 python scripts/version_deck.py snapshot --pptx examples/work/v1/presentation.pptx \
   --workdir examples/work/versions --label initial
@@ -147,6 +158,7 @@ python scripts/version_deck.py diff --before examples/work/v1/presentation.pptx 
   --after examples/work/v2/presentation.pptx --out examples/work/v2/version_diff.json
 python scripts/render_deck.py --outdir examples/work/v2
 python scripts/verify_deck.py --plan examples/work/v2/deck_plan.json --outdir examples/work/v2
+python scripts/dump_deck.py examples/work/v2/presentation.pptx
 python scripts/selftest.py
 ```
 
@@ -154,10 +166,11 @@ expected_output 只保留真实运行的文本记录，不含 PPTX/PDF/PNG。无
 
 ## 资源与参考
 
-- scripts/create_deck.py、inspect_inputs.py：真实模板与原生对象生成。
+- scripts/create_deck.py、inspect_inputs.py、make_deck_plan.py：真实模板与原生对象生成、输入盘点与计划脚手架。
 - scripts/edit_deck.py、verify_edit.py：受保护的局部编辑和非目标保持验证。
 - scripts/version_deck.py：命名快照、逐页 diff 和哈希校验回退。
-- scripts/office_render.py、render_deck.py、verify_deck.py：真实渲染与证据/结构验证。
+- scripts/office_render.py、render_deck.py、verify_deck.py、dump_deck.py：真实渲染、证据/结构验证与成品回读。
+- scripts/deck_metrics.py、imgmeta.py：文本适配估算、字体安全与图像元数据（零第三方依赖）。
 - references/：叙事证据、计划、编辑版本和 Harbor 异常处理。
 
-公开参考 EasySlides 的原生 DrawingML/模板复用，以及 ppt-master 的已有 deck 局部编辑和未触及页面保持原则：https://github.com/Rimagination/easyslides/blob/main/SKILL.md ，https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/workflows/edit-native-pptx.md 。本作品使用 python-pptx 独立实现，未复制其二进制模板。
+公开参考：anthropics/skills pptx（MIT）的字体安全清单、占位残留检查、文本溢出纪律与逐页视觉 QA 清单；EasySlides 的原生 DrawingML/模板复用；ppt-master 的已有 deck 局部编辑和未触及页面保持原则：https://github.com/anthropics/skills/tree/main/skills/pptx ，https://github.com/Rimagination/easyslides/blob/main/SKILL.md ，https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/workflows/edit-native-pptx.md 。本作品使用 python-pptx 独立实现，未复制其二进制模板。
