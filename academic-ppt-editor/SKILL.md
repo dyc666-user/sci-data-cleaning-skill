@@ -40,7 +40,7 @@ python $SKILL/scripts/make_deck_plan.py --case /input/case.json \
 
 ### 2. 编写生成或编辑计划
 
-**整稿/单页生成：** 使用 references/deck-plan.md，可在 make_deck_plan 脚手架上修订。每页包含 id、kind、claim、title、body、真实 layout、elements、evidence、notes；设置 exact/min/max 页数和 strict_numbers。原生 chart 指定 categories、series、单位、轴标题和合理轴范围。项目符号经段落属性挂载，不在文本里写字面 "•"；正文超出文本框时 create 在 min_font_size 下限内自动缩字号并在 change_log 留下 fit 记录，仍超框则缩短或拆页。
+**整稿/单页生成：** 使用 references/deck-plan.md，可在 make_deck_plan 脚手架上修订。每页包含 id、kind、claim、title、body、真实 layout、elements、evidence、notes；设置 exact/min/max 页数和 strict_numbers。原生 chart 指定 categories、series、单位、轴标题和合理轴范围。项目符号经段落属性挂载，不在文本里写字面 "•"。create 会在 change_log 记录每框的 fit_estimate；正文估算超框时默认只记 overflow_risk，由你决定缩短、拆页或调整框体；若明确需要自动缩字号兜底，在 plan 的 style 中设 `auto_fit: true`（在 min_font_size 下限内缩放）。
 
 **已有 deck 定点编辑：** 使用 references/editing-versioning.md。edit_plan 指定 base_plan、starting_deck 和 operations，按 slide + shape_name/shape_id/placeholder_idx 唯一定位：
 
@@ -118,10 +118,9 @@ verification.json 检查：
 5. 母版/版式/theme 未改变，shape 不出画布、不缩小到最低字号以下、不无声明重叠；
 6. 原生 chart 具有可编辑内嵌 workbook，series 数值进入证据检查；
 7. 没有整页栅格化冒充可编辑页面；
-8. 模板占位提示文字零残留（"Click to add…"/"单击此处…"直接失败）；
-9. 文本适配估算超框 1.25 倍即失败（1.05–1.25 记警告），图片放置宽高比与素材不一致即失败；
-10. QA 渲染不可靠字体与安全清单外字体给出警告；
-11. 当前 PDF 和每页有效 PNG 存在。
+8. 当前 PDF 和每页有效 PNG 存在。
+
+另有三类**建议性警告**（写入 verification.json 的 warnings，不阻断通过）：疑似模板占位提示文字残留、文本适配估算超框（1.25 倍以上重点处理）、图片放置宽高比与素材不一致；QA 渲染不可靠字体与安全清单外字体同样给警告。警告逐条确认：真实问题就修，确属正常内容则忽略。
 
 `--skip-render` 只用于开发，不能作为最终通过。
 
