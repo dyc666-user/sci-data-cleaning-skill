@@ -32,10 +32,10 @@
 | 位图无法可靠取数 | 引用原图和图注，不凭空生成曲线或把估读值当数据 |
 | 占位符不足 | 在模板内容区添加原生文本框/表格，保持母版、页脚、Logo；空间不足则调整页结构 |
 | 引文不匹配、数字无来源、Figure/Table 错位 | verification 失败，回源修正，不降低检查阈值 |
-| 长标题/正文溢出 | create_deck 在 min_font_size 下限内自动缩字号并记录 fit_estimate；仍超框则缩短表达或拆页，不改变事实；查看渲染确认 |
+| 长标题/正文溢出 | change_log 记录 fit_estimate 与 overflow_risk；缩短表达或拆页，不改变事实；查看渲染确认。可选 style.auto_fit=true 在下限内自动缩字号 |
 | 字体缺失/替换 | 字体安全规则见下节；使用 environment 字体清单和模板主题字体；记录替换并重新渲染，缺字则 partial |
-| 模板提示文字残留 | verification 直接失败（PLACEHOLDER_RESIDUE）；清空未用占位符或填实，不得保留 "Click to add…"/"单击此处…" |
-| 图片被拉伸 | verification 直接失败（IMAGE_STRETCHED）；按素材原生宽高比等比缩放后重新放置 |
+| 模板提示文字残留 | verification 记建议性警告；真实残留则清空未用占位符或填实，不得保留 "Click to add…"/"单击此处…"；确为正常内容则忽略 |
+| 图片被拉伸 | verification 记建议性警告；真实拉伸则按素材原生宽高比等比缩放后重新放置 |
 
 ## 字体安全（预览可信的字体选择）
 
