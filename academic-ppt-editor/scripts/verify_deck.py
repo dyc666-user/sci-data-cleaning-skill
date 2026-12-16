@@ -204,7 +204,8 @@ def main():
                     continue
                 match = residue_patterns.search(shape.text)
                 if match:
-                    fail("PLACEHOLDER_RESIDUE", f"leftover template prompt text: {match.group(0)!r}", index)
+                    warnings.append(f"slide {index} {shape.name}: possible leftover template prompt text: {match.group(0)!r} "
+                                    "(advisory only — fix or confirm it is genuine content)")
                 if getattr(shape, "has_text_frame", False):
                     for p in shape.text_frame.paragraphs:
                         for run in p.runs:
@@ -286,9 +287,11 @@ def main():
                         pass
         report["checks"]["layout_fit"] = {"text_overflow": text_overflow, "image_stretch": stretched}
         for item in text_overflow:
-            fail("TEXT_OVERFLOW_RISK", json.dumps(item, ensure_ascii=False), item.get("slide"))
+            warnings.append(f"slide {item['slide']} {item['shape']}: estimated text height {item['ratio']}x box "
+                            "(advisory — confirm with rendered PNG)")
         for item in stretched:
-            fail("IMAGE_STRETCHED", json.dumps(item, ensure_ascii=False), item.get("slide"))
+            warnings.append(f"slide {item['slide']} {item['shape']}: placed ratio {item['placed_ratio']} vs native "
+                            f"{item['native_ratio']} (advisory — re-place with preserved aspect)")
         report["warnings"] = warnings
         for code, items in [("OUT_OF_BOUNDS", overflow), ("FONT_TOO_SMALL", small_fonts),
                             ("OVERLAP", overlaps), ("RASTERIZED_SLIDE", full_slide_images)]:

@@ -218,37 +218,51 @@ class DeckEditorTests(unittest.TestCase):
         self.assertEqual(len(plan["slides"]), 5)
         self.assertTrue(plan["style"]["font_family"], "theme font expected from template")
 
-    def test_14_placeholder_residue_rejected(self):
+    def test_14_placeholder_residue_warned_not_blocked(self):
+        """残留检测是建议性警告，不得阻断验证通过。"""
         out = self.clone("residue")
         pptx = out / "presentation.pptx"; prs = Presentation(str(pptx))
         prs.slides[2].shapes.title.text = "Click to add title"
         prs.save(str(pptx))
         proc = run("verify_deck.py", "--plan", out / "deck_plan.json", "--outdir", out, "--skip-render")
-        self.assertNotEqual(proc.returncode, 0)
-        self.assertIn("PLACEHOLDER_RESIDUE", (out / "verification.json").read_text(encoding="utf-8"))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        report = json.loads((out / "verification.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["status"], "pass")
+        self.assertTrue(any("leftover template prompt" in w for w in report["warnings"]))
 
-    def test_15_stretched_image_rejected(self):
+    def test_15_stretched_image_warned_not_blocked(self):
         from pptx.util import Inches
         out = self.clone("stretched")
         pptx = out / "presentation.pptx"; prs = Presentation(str(pptx))
-        prs.slides[1].shapes.add_picture(str(self.assets / "figure1.png"), Inches(1), Inches(1), Inches(6), Inches(1.2))
+        prs.slides[1].shapes.add_picture(str(self.assets / "figure1.png"), Inches(9.2), Inches(6.6), Inches(3.6), Inches(0.6))
         prs.save(str(pptx))
         proc = run("verify_deck.py", "--plan", out / "deck_plan.json", "--outdir", out, "--skip-render")
-        self.assertNotEqual(proc.returncode, 0)
-        self.assertIn("IMAGE_STRETCHED", (out / "verification.json").read_text(encoding="utf-8"))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        report = json.loads((out / "verification.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["status"], "pass")
+        self.assertTrue(any("placed ratio" in w for w in report["warnings"]))
 
-    def test_16_text_overflow_auto_shrunk(self):
-        """超长正文在 create 阶段自动缩字号并在 change_log 留下 fit_adjusted 记录。"""
+    def test_16_text_overflow_auto_fit_opt_in(self):
+        """auto_fit 默认关闭：超长正文只记录 overflow_risk；显式开启后在下限内缩字号。"""
         plan = json.loads(self.plan_path.read_text(encoding="utf-8"))
         plan["slides"][1]["body"] = [{"text": "Long detailed evidence sentence. " * 40, "font_size": 22}]
         path = self.temp / "overflow_plan.json"; path.write_text(json.dumps(plan), encoding="utf-8")
-        out = self.temp / "overflow_out"
-        proc = run("create_deck.py", "--plan", path, "--outdir", out)
+        out_off = self.temp / "overflow_off"
+        proc = run("create_deck.py", "--plan", path, "--outdir", out_off)
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        changes = json.loads((out / "change_log.json").read_text(encoding="utf-8"))
+        changes = json.loads((out_off / "change_log.json").read_text(encoding="utf-8"))
         body_fit = next((r for r in changes[1]["fit"] if r["element"] == "body"), None)
         self.assertIsNotNone(body_fit)
-        self.assertIn("fit_adjusted", body_fit, "overflow body should be auto-shrunk")
+        self.assertNotIn("fit_adjusted", body_fit, "auto_fit default off must not shrink")
+        self.assertIn("overflow_risk", body_fit)
+        plan["style"] = dict(plan.get("style", {}), auto_fit=True)
+        path.write_text(json.dumps(plan), encoding="utf-8")
+        out_on = self.temp / "overflow_on"
+        proc = run("create_deck.py", "--plan", path, "--outdir", out_on)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        changes = json.loads((out_on / "change_log.json").read_text(encoding="utf-8"))
+        body_fit = next((r for r in changes[1]["fit"] if r["element"] == "body"), None)
+        self.assertIn("fit_adjusted", body_fit, "auto_fit=true should shrink")
 
 
 if __name__ == "__main__":

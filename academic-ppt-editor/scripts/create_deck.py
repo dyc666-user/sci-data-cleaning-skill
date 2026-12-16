@@ -91,7 +91,7 @@ def _collect_fit_paragraphs(shape):
 
 
 def enforce_fit(shape, style, record, allow_shrink=True):
-    """估算文本是否超出文本框；超出时在 min_font_size 下限内整体缩字号并记录。"""
+    """估算文本是否超出文本框；默认只记录，style.auto_fit=true 时才在下限内自动缩字号。"""
     if not shape.has_text_frame or not shape.width or not shape.height:
         return
     paragraphs = _collect_fit_paragraphs(shape)
@@ -103,7 +103,7 @@ def enforce_fit(shape, style, record, allow_shrink=True):
     record["fit_estimate"] = fit
     if fit["fit_ratio"] <= 1.0:
         return
-    if not allow_shrink:
+    if not allow_shrink or not style.get("auto_fit", False):
         record["overflow_risk"] = f"estimated text height {fit['fit_ratio']}x box; shorten or resize"
         return
     min_size = float(style.get("min_font_size", 12))
