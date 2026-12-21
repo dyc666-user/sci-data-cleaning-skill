@@ -1,0 +1,74 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "success",
+  "mode": "create",
+  "builder": "python-pptx",
+  "source_deck": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\template.pptx",
+  "source_deck_sha256": "e6abb6ae000960d34c2523428c94d145a3e5aaed62f535c0ea4d0dd5b592e534",
+  "pptx": "presentation.pptx",
+  "pptx_sha256": "acb3b7d99e445edbfa2fe75ef3c314b06f15768487c5dc76f45d8fe7de1de373",
+  "slide_count": 6,
+  "slide_width_inches": 13.333332239720034,
+  "slide_height_inches": 7.5,
+  "layouts": [
+    "Title Slide",
+    "Title and Content",
+    "Title and Content",
+    "Title Only",
+    "Title and Content",
+    "Title and Content"
+  ],
+  "notes_present": true,
+  "evidence_slide_count": 6,
+  "issues": 0,
+  "style": {
+    "font_family": "Arial",
+    "title_font_family": null,
+    "font_family_ea": null,
+    "title_font_family_ea": null,
+    "title_font_size": 28,
+    "body_font_size": 19,
+    "min_font_size": 12
+  },
+  "render": {
+    "preview_status": "ok",
+    "preview_reason": "",
+    "renderer": "powerpoint-com",
+    "pdf": "slides.pdf",
+    "png": [
+      {
+        "path": "preview\\slide-1.png",
+        "sha256": "c28320007aad19d79ef28aba0810f6cb84f640961377c1f2b7fb512dbab41daf",
+        "bytes": 22629
+      },
+      {
+        "path": "preview\\slide-2.png",
+        "sha256": "8f0dd2c264d875f581dddcea16807accd8102f7c1853d5269e3e0e5175d90641",
+        "bytes": 49112
+      },
+      {
+        "path": "preview\\slide-3.png",
+        "sha256": "e4b06358076e2d53e2703edceac6edd8b34f0c329987b3fa064eb5d048367463",
+        "bytes": 36461
+      },
+      {
+        "path": "preview\\slide-4.png",
+        "sha256": "2a47c5a965277fb00a7010133b91010e15dd51c0cd53434f399d8e9801dcdd75",
+        "bytes": 57406
+      },
+      {
+        "path": "preview\\slide-5.png",
+        "sha256": "7634d0d4a8cf72021259b3bab86fad1e3d1244bd419ccb643401729b240802ab",
+        "bytes": 38405
+      },
+      {
+        "path": "preview\\slide-6.png",
+        "sha256": "c8073e10972d761ee3c97bebf69dc21bf2973b5255673b3ced1e2bdf76efb681",
+        "bytes": 45666
+      }
+    ],
+    "png_count": 6,
+    "dpi": 110,
+    "pdf_sha256": "4b4c95325a78d18d37d1d4053ba5e1e9760a23f6be2a5594575ff3cb667e1704"
+  }
+}

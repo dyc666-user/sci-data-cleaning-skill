@@ -1,0 +1,225 @@
+{
+  "case_id": "SYNTHETIC-PAPER-DECK",
+  "status": "pass",
+  "verifier": "stdlib",
+  "checks": {
+    "slide_count": {
+      "actual": 6,
+      "required": {
+        "exact": 6
+      }
+    },
+    "template_preservation": {
+      "source_parts": 25,
+      "changed": [],
+      "added": [
+        "ppt/theme/theme2.xml"
+      ]
+    },
+    "all_quotes_verified": true,
+    "font_safety": {
+      "fonts": {
+        "Arial": 11
+      },
+      "warnings": []
+    },
+    "consistency": {
+      "title_geometry": {
+        "slides_with_title": 5,
+        "distinct_positions": 1,
+        "consistent": true
+      },
+      "font_ladder": {
+        "body_sizes": [
+          19.0
+        ],
+        "levels": 1,
+        "planned_body": 19
+      },
+      "footer": {
+        "slides_with_source_note": 6,
+        "of": 6,
+        "consistent": true
+      },
+      "numbering": {
+        "slides_with_number": 5,
+        "expected": 5,
+        "consistent": true
+      },
+      "failures": [],
+      "warnings": []
+    },
+    "render": {
+      "status": "ok",
+      "renderer": "powerpoint-com",
+      "png_count": 6,
+      "bad_pngs": []
+    }
+  },
+  "slides": [
+    {
+      "slide": 1,
+      "id": "title",
+      "claim": "The paper studies structured retrieval with explicit evidence links.",
+      "layout": "Title Slide",
+      "text_characters": 62,
+      "notes_characters": 212,
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Title",
+          "ref": null,
+          "kind": "metadata",
+          "attribution": "metadata",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "slide": 2,
+      "id": "question",
+      "claim": "The work targets evidence coverage using structured retrieval.",
+      "layout": "Title and Content",
+      "text_characters": 196,
+      "notes_characters": 260,
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Research question",
+          "ref": null,
+          "kind": "text",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        },
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Contribution",
+          "ref": null,
+          "kind": "text",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "slide": 3,
+      "id": "method",
+      "claim": "The method ranks passages and selects evidence-linked answers.",
+      "layout": "Title and Content",
+      "text_characters": 150,
+      "notes_characters": 245,
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 1,
+          "section": "Method",
+          "ref": null,
+          "kind": "method",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "slide": 4,
+      "id": "result",
+      "claim": "Structured retrieval reaches 92% evidence coverage, 12 percentage points above the baseline.",
+      "layout": "Title Only",
+      "text_characters": 115,
+      "notes_characters": 286,
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 2,
+          "section": "Results",
+          "ref": "Figure 1",
+          "kind": "figure_data",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        },
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 2,
+          "section": "Results",
+          "ref": null,
+          "kind": "text",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "slide": 5,
+      "id": "limitations",
+      "claim": "The evaluation does not establish external validity beyond synthetic data.",
+      "layout": "Title and Content",
+      "text_characters": 120,
+      "notes_characters": 228,
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 3,
+          "section": "Discussion",
+          "ref": null,
+          "kind": "limitation",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "slide": 6,
+      "id": "conclusion",
+      "claim": "The supported conclusion is improved traceability in the synthetic setting.",
+      "layout": "Title and Content",
+      "text_characters": 167,
+      "notes_characters": 213,
+      "evidence": [
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 3,
+          "section": "Conclusion",
+          "ref": null,
+          "kind": "text",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        },
+        {
+          "source": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\synthetic_paper.pdf",
+          "page": 3,
+          "section": "Discussion",
+          "ref": null,
+          "kind": "limitation",
+          "attribution": "own",
+          "verified": true,
+          "source_sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b"
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "failures": [],
+  "visual_review": {
+    "required": true,
+    "status": "pending",
+    "note": "Automated checks do not certify typography or scientific meaning; read every PNG."
+  },
+  "warnings": [],
+  "notes_outside_pptx": false
+}

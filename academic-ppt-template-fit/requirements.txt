@@ -1,0 +1,12 @@
+﻿Python >= 3.8 (standard library only is enough; the OOXML builder and all checks run without third-party packages)
+
+# Preferred (used when importable; each degrades automatically and is recorded when missing):
+python-pptx >= 1.0, < 2      # primary builder (fallback: scripts/ooxml_build.py)
+Pillow >= 9                  # pixel trimming of figure crops + contact sheet (optional)
+pypdf >= 4                   # PDF text fallback when poppler's pdftotext is absent
+PyMuPDF >= 1.20              # alternative figure-extraction backend (optional)
+
+# System tools (not pip packages):
+#   poppler: pdftotext, pdftoppm, pdfinfo   (paper text, figure crops, PNG previews)
+#   LibreOffice (soffice) or Microsoft PowerPoint (Windows) for PDF export (optional; otherwise status=partial)
+# Dev-only (examples and self-test): matplotlib >= 3.7

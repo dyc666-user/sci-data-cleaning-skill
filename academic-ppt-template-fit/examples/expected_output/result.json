@@ -1,0 +1,71 @@
+{
+  "status": "success",
+  "presentation": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\presentation.pptx",
+  "pptx": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\presentation.pptx",
+  "evidence_map": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\evidence_map.json",
+  "speaker_notes": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\speaker_notes.md",
+  "deck_plan": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\deck_plan.json",
+  "render": {
+    "pdf": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\slides.pdf",
+    "png": [
+      "preview\\slide-1.png",
+      "preview\\slide-2.png",
+      "preview\\slide-3.png",
+      "preview\\slide-4.png",
+      "preview\\slide-5.png",
+      "preview\\slide-6.png"
+    ],
+    "renderer": "powerpoint-com",
+    "status": "ok"
+  },
+  "template_check": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\template_check.json",
+  "consistency_report": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\consistency_report.json",
+  "page_deviation": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\page_deviation.json",
+  "verification": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\verification.json",
+  "change_log": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\change_log.json",
+  "sources": [
+    {
+      "path": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\input\\synthetic_paper.pdf",
+      "sha256": "98267545466a9d92a288af7b64621353abb77ad4afa8729b098ff3d604fd8c1b",
+      "role": "paper"
+    },
+    {
+      "path": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\input\\template.pptx",
+      "sha256": "e6abb6ae000960d34c2523428c94d145a3e5aaed62f535c0ea4d0dd5b592e534",
+      "role": "template_or_deck"
+    }
+  ],
+  "uncertainty": {
+    "low_confidence_figures": 1,
+    "low_confidence_note": "figures with confidence=low were cropped from a whole page or a thin band; compare with the PDF page before presenting",
+    "text_fit_is_estimate": "Text overflow is estimated with an empirical character-width model, not a layout engine; the rendered PNGs are the final check.",
+    "font_substitutions": [
+      "template theme declares no font for this script; fallback chosen"
+    ]
+  },
+  "limitations": [],
+  "issues": [],
+  "figures": {
+    "count": 1,
+    "json": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\work\\figures\\synthetic_paper\\figures.json"
+  },
+  "run_log": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\run_log.json",
+  "editable_presentation": {
+    "presentation": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\presentation.pptx",
+    "pptx": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\presentation.pptx"
+  },
+  "rendered_preview": {
+    "pdf": "bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output\\slides.pdf",
+    "png": [
+      "preview\\slide-1.png",
+      "preview\\slide-2.png",
+      "preview\\slide-3.png",
+      "preview\\slide-4.png",
+      "preview\\slide-5.png",
+      "preview\\slide-6.png"
+    ],
+    "renderer": "powerpoint-com",
+    "status": "ok"
+  },
+  "case_id": "SYNTHETIC-PAPER-DECK"
+}

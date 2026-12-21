@@ -1,0 +1,86 @@
+{
+  "verdict": "OK",
+  "passed": 12,
+  "failed": 0,
+  "skipped": 0,
+  "python_pptx": true,
+  "poppler": true,
+  "skip_render": false,
+  "quick": false,
+  "test_templates": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\academic_ppt_selftest_34dxc7rw\\templates",
+  "cases": [
+    {
+      "name": "prepare_synthetic",
+      "status": "PASS",
+      "reason": "mode=create slides=6 figures=1",
+      "seconds": 2.7
+    },
+    {
+      "name": "finish_example_plan",
+      "status": "PASS",
+      "reason": "verification=pass numbering=5/5 png=6 result=partial",
+      "seconds": 11.0
+    },
+    {
+      "name": "result_after_visual_review",
+      "status": "PASS",
+      "reason": "result=success after visual_review.json status=done",
+      "seconds": 0.4
+    },
+    {
+      "name": "negative_quote_mismatch",
+      "status": "PASS",
+      "reason": "exit=2 QUOTE_MISMATCH x1",
+      "seconds": 2.1
+    },
+    {
+      "name": "negative_number_unsupported",
+      "status": "PASS",
+      "reason": "exit=2 NUMBER_UNSUPPORTED x1",
+      "seconds": 2.1
+    },
+    {
+      "name": "negative_figure_source_missing",
+      "status": "PASS",
+      "reason": "deck built with 6 slides + FigureMissing textbox; issues=['FIGURE_SOURCE_MISSING']",
+      "seconds": 1.5
+    },
+    {
+      "name": "negative_layout_missing",
+      "status": "PASS",
+      "reason": "deck built (verify pass); issues=['LAYOUT_MISSING']",
+      "seconds": 2.0
+    },
+    {
+      "name": "negative_long_body",
+      "status": "PASS",
+      "reason": "12-bullet body fit_adjusted={'by': 'font_shrink', 'result_ratio': 0.804} issues=[]",
+      "seconds": 1.0
+    },
+    {
+      "name": "negative_exact_slide_count",
+      "status": "PASS",
+      "reason": "create_deck exit=1: ERROR: ValueError: plan has 6 slides, exact requirement is 5",
+      "seconds": 0.8
+    },
+    {
+      "name": "adapt_titles_only",
+      "status": "PASS",
+      "reason": "verification=pass; 1 untouched slide-5 shape(s) byte-identical; titles updated",
+      "seconds": 1.3
+    },
+    {
+      "name": "finish_skip_render",
+      "status": "PASS",
+      "reason": "verification=pass (render skipped) result=partial",
+      "seconds": 2.6
+    },
+    {
+      "name": "ooxml_fallback_builder",
+      "status": "PASS",
+      "reason": "ooxml-stdlib deck opens with python-pptx: 6 slides, template parts unchanged",
+      "seconds": 0.6
+    }
+  ],
+  "workdir": null
+}

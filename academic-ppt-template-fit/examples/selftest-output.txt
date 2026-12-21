@@ -1,0 +1,14 @@
+﻿PASS prepare_synthetic: mode=create slides=6 figures=1
+PASS finish_example_plan: verification=pass numbering=5/5 png=6 result=partial
+PASS result_after_visual_review: result=success after visual_review.json status=done
+PASS negative_quote_mismatch: exit=2 QUOTE_MISMATCH x1
+PASS negative_number_unsupported: exit=2 NUMBER_UNSUPPORTED x1
+PASS negative_figure_source_missing: deck built with 6 slides + FigureMissing textbox; issues=['FIGURE_SOURCE_MISSING']
+PASS negative_layout_missing: deck built (verify pass); issues=['LAYOUT_MISSING']
+PASS negative_long_body: 12-bullet body fit_adjusted={'by': 'font_shrink', 'result_ratio': 0.804} issues=[]
+PASS negative_exact_slide_count: create_deck exit=1: ERROR: ValueError: plan has 6 slides, exact requirement is 5
+PASS adapt_titles_only: verification=pass; 1 untouched slide-5 shape(s) byte-identical; titles updated
+PASS finish_skip_render: verification=pass (render skipped) result=partial
+PASS ooxml_fallback_builder: ooxml-stdlib deck opens with python-pptx: 6 slides, template parts unchanged
+OK selftest passed=12 failed=0 skipped=0
+report -> E:\北化分赛\bohrium\ppt-v3\skill\examples\selftest_report.json

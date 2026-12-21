@@ -1,0 +1,100 @@
+{
+  "builder": "python-pptx",
+  "template": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\work\\template.pptx",
+  "template_sha256": "e6abb6ae000960d34c2523428c94d145a3e5aaed62f535c0ea4d0dd5b592e534",
+  "output_sha256": "acb3b7d99e445edbfa2fe75ef3c314b06f15768487c5dc76f45d8fe7de1de373",
+  "mode": "create",
+  "master_parts_unchanged": true,
+  "layout_parts_unchanged": true,
+  "theme_parts_unchanged": true,
+  "template_parts_checked": 25,
+  "changed_parts": [],
+  "added_parts": [
+    "ppt/theme/theme2.xml"
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "layout": "Title Slide",
+      "mode": "create",
+      "placeholders_used": [
+        "center_title (3)(filled)",
+        "subtitle (4)"
+      ],
+      "shapes_before": 2,
+      "shapes_after": 4,
+      "textboxes_added": 0,
+      "pictures": 0,
+      "tables": 0
+    },
+    {
+      "slide": 2,
+      "layout": "Title and Content",
+      "mode": "create",
+      "placeholders_used": [
+        "title (1)(filled)",
+        "object (7)(filled)"
+      ],
+      "shapes_before": 2,
+      "shapes_after": 4,
+      "textboxes_added": 1,
+      "pictures": 0,
+      "tables": 0
+    },
+    {
+      "slide": 3,
+      "layout": "Title and Content",
+      "mode": "create",
+      "placeholders_used": [
+        "title (1)(filled)",
+        "object (7)(filled)"
+      ],
+      "shapes_before": 2,
+      "shapes_after": 4,
+      "textboxes_added": 1,
+      "pictures": 0,
+      "tables": 0
+    },
+    {
+      "slide": 4,
+      "layout": "Title Only",
+      "mode": "create",
+      "placeholders_used": [
+        "title (1)(filled)"
+      ],
+      "shapes_before": 1,
+      "shapes_after": 5,
+      "textboxes_added": 1,
+      "pictures": 1,
+      "tables": 0
+    },
+    {
+      "slide": 5,
+      "layout": "Title and Content",
+      "mode": "create",
+      "placeholders_used": [
+        "title (1)(filled)",
+        "object (7)(filled)"
+      ],
+      "shapes_before": 2,
+      "shapes_after": 4,
+      "textboxes_added": 1,
+      "pictures": 0,
+      "tables": 0
+    },
+    {
+      "slide": 6,
+      "layout": "Title and Content",
+      "mode": "create",
+      "placeholders_used": [
+        "title (1)(filled)",
+        "object (7)(filled)"
+      ],
+      "shapes_before": 2,
+      "shapes_after": 4,
+      "textboxes_added": 1,
+      "pictures": 0,
+      "tables": 0
+    }
+  ]
+}

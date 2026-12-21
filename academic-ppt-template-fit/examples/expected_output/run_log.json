@@ -1,0 +1,10 @@
+{
+  "completed_utc": "2026-12-16T13:29:01.976284+00:00",
+  "python": "3.12.10",
+  "python_pptx": "1.0.2",
+  "builder": "python-pptx",
+  "plan": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\planhome\\deck_plan.json",
+  "outdir": "E:\\北化分赛\\bohrium\\ppt-v3\\tests\\tmp\\ex_regen\\output",
+  "status": "success",
+  "issues": 0
+}
