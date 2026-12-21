@@ -50,6 +50,8 @@
 
 | 故障 | 处置 |
 |---|---|
-| 列数不齐（ragged rows） | profile 列出行号；清洗时短行补空并视为缺失记录 |
+| 列数不齐（ragged rows） | 先判断来源：表尾说明行 → 用 `footer_pattern`/`skip_rows` 声明排除（逐条入日志）；分隔符/引号问题 → 按 profile 修正 `delimiter`/`encoding`；真实数据行错位 → 拒绝运行并定位行号，不静默补空 |
+| 表尾 "Note:/Source:" 说明行 | profile 的 `suspected_note_rows` 给出候选；排除行原文保留在 change_log，`rows_in_raw`/`note_rows_excluded` 可核对 |
+| xlsx 输入 | 标准库直接读取存储值；显示格式（千分位）不进入数据，日期为序列数，需按工单声明转换 |
 | 分隔符混入数据（引号包裹） | csv 模块按引号规则解析；解析异常行 flag |
 | 空表/全空列 | 正常产出 0 行结果与如实报告，不视为崩溃 |

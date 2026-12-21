@@ -9,6 +9,9 @@
 | `encoding` | string | `"auto"` | 输入编码。`auto` 按 utf-8-sig→utf-8→gb18030→big5→latin-1 顺序尝试；画像工具给出建议后以工单/证据定夺。 |
 | `delimiter` | string | `"auto"` | `","`、`"\t"`、`";"`、`"|"` 或 `auto`（按出现频次）。 |
 | `header_row` | int | `0` | 表头所在行（0-based）。 |
+| `sheet` | string/int | 第一个表 | 仅 xlsx：工作表名或 0-based 索引；不存在时拒绝运行并列出可用表。 |
+| `skip_rows` | int[] | `[]` | 按**原始行号**（1-based，含表头，与 change_log 的 row 一致）排除的说明/脚注行；每条排除写入 change_log。 |
+| `footer_pattern` | string | 无 | 正则；首个非空单元格匹配的行及其后所有行视为脚注区整段排除（已发表表格常见 "Note: …" / "Source: …" 尾行）。排除行文本保留在 change_log。未声明时错位行仍被拒绝，不会静默丢弃。 |
 | `sentinels` | string[] | `[]` | 全局哨兵缺失值字面量，如 `["-999", "N/A", "--"]`。命中即归一为空并记录。 |
 | `keep_raw_columns` | bool | `true` | 发生单位换算时保留 `列名__raw` 原值列（可逆性证据）。 |
 | `record_id_column` | string | 无 | 稳定记录标识列；写入 change_log/row_lineage，未指定时用 source row。 |
@@ -75,6 +78,12 @@
 规则列不存在、输入/输出表头重名、记录错位、无效 unit_map、未声明 QC 口径或试图关闭冲突 flag 均退出非 0。报告中的 missing_before/missing_rate_before 使用输入行数，missing_after/missing_rate 使用最终表行数；动作计数保留输入处置范围。
 
 交付前必须同时运行 check_consistency.py 与 verify_replay.py。前者重算最终表、动作计数和 SHA256；后者用原输入与规则在临时目录重跑并比较 cleaned、change_log、row_lineage 和规范化 qc。
+
+## 脚注行与 xlsx 输入
+
+- 已发表汇总表转录件常在数据末尾带一行或多行说明（"Note: values are means."），字段数与表头不一致。不要手改原始文件：在 rules 中写 `"footer_pattern": "(?i)^(note|source)\\b"` 或 `"skip_rows": [18, 19]`。`qc_report.json` 记录 `rows_in_raw`、`note_rows_excluded`、`rows_in`，`check_consistency.py` 会用日志重算排除数。
+- xlsx 输入由标准库直接解析：取**存储值**，不应用 Excel 显示格式（单元格格式里的千分位不会进入数据），日期保持序列数——若工单要求日期列，按工单声明转换规则，否则保留并 flag。
+- 用 `draft_rules.py` 起步时，字典给出的范围默认 `range_basis: pre_conversion`；只有工单明确阈值按换算后单位给出时才改为 `post_conversion`。
 
 ## 禁止事项（引擎不会执行，配置也不要写）
 
