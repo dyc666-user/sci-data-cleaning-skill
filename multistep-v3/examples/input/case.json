@@ -1,0 +1,7 @@
+{
+  "case_id": "DEMO-MULTISTEP-SYNTHETIC",
+  "data_path": "example_data.csv",
+  "missing_values": ["-999"],
+  "dedup": {"action": "exact", "keys": []},
+  "alpha": 0.05
+}

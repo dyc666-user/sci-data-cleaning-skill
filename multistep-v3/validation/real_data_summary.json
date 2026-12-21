@@ -1,0 +1,387 @@
+{
+  "generated_utc": "2026-12-16T12:24:44Z",
+  "note": "Local validation on public UCI data using the same auto_pipeline entry point. This is a self-check, not an official challenge score.",
+  "datasets": [
+    {
+      "dataset": "iris",
+      "runtime_sec": 24.7,
+      "exit_code": 0,
+      "status": "success",
+      "test_method": "kruskal",
+      "reported": {
+        "duplicate_count": 3,
+        "clean_row_count": 147,
+        "petal_width_mean": 1.2088435374149662,
+        "correlation_petal_length_petal_width": 0.9618827517033718,
+        "p_value": 1.3290342717295338e-28,
+        "report_path": "report.md",
+        "status": "success"
+      },
+      "independent": {
+        "input_rows": 150,
+        "exact_duplicates": 3,
+        "clean_rows": 147,
+        "petal_width_mean": 1.2088435374149662,
+        "group_means": {
+          "Iris-setosa": 0.24999999999999992,
+          "Iris-versicolor": 1.3259999999999998,
+          "Iris-virginica": 2.0285714285714285
+        },
+        "anova_F": 915.1835853794809,
+        "anova_p": 1.352972947155009e-82,
+        "kruskal_H": 128.3758600736556,
+        "kruskal_p": 1.3290342717295338e-28,
+        "pearson_petal_length_petal_width": 0.9618827517033718,
+        "pearson_p": 1.53905614973689e-83,
+        "expected_min_clean_rows_if_all_duplicates_removed": 147
+      },
+      "checks": [
+        {
+          "dataset": "iris",
+          "field": "duplicate_count",
+          "reported": 3,
+          "expected": 3,
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "iris",
+          "field": "clean_row_count",
+          "reported": 147,
+          "expected": 147,
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "iris",
+          "field": "petal_width_mean",
+          "reported": 1.2088435374149662,
+          "expected": [
+            1.2088435374149662,
+            1e-06
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈1.2088435374149662 tol=1e-06"
+        },
+        {
+          "dataset": "iris",
+          "field": "correlation_petal_length_petal_width",
+          "reported": 0.9618827517033718,
+          "expected": [
+            0.9618827517033718,
+            1e-06
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈0.9618827517033718 tol=1e-06"
+        },
+        {
+          "dataset": "iris",
+          "field": "p_value",
+          "reported": 1.3290342717295338e-28,
+          "expected": "nonempty",
+          "kind": "present",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "iris",
+          "field": "report_path",
+          "reported": "report.md",
+          "expected": "report.md",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "iris",
+          "field": "status",
+          "reported": "success",
+          "expected": "success",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "iris",
+          "field": "_contract",
+          "reported": "11/11",
+          "expected": "all filled",
+          "kind": "eq",
+          "pass": true,
+          "note": "[]"
+        },
+        {
+          "dataset": "iris",
+          "field": "_verification",
+          "reported": "pass",
+          "expected": "pass",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "stderr_tail": "",
+      "work": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\v3_real_validation_1o81epv7\\work_uci_iris_validation",
+      "out": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\v3_real_validation_1o81epv7\\out_uci_iris_validation"
+    },
+    {
+      "dataset": "wine",
+      "runtime_sec": 44.8,
+      "exit_code": 0,
+      "status": "success",
+      "test_method": "one_way_anova",
+      "reported": {
+        "duplicate_count": 0,
+        "clean_row_count": 178,
+        "mean_alcohol": 13.00061797752809,
+        "correlation_alcohol_proline": 0.6437200371782136,
+        "status": "success"
+      },
+      "independent": {
+        "input_rows": 178,
+        "exact_duplicates": 0,
+        "clean_rows": 178,
+        "mean_alcohol": 13.00061797752809,
+        "alcohol_means_by_class": {
+          "1": 13.744745762711865,
+          "2": 12.278732394366195,
+          "3": 13.15375
+        },
+        "anova_F": 135.07762424279912,
+        "anova_p": 3.319503795619654e-36,
+        "pearson_alcohol_proline": 0.6437200371782136,
+        "pearson_p": 3.2883686899925046e-22
+      },
+      "checks": [
+        {
+          "dataset": "wine",
+          "field": "duplicate_count",
+          "reported": 0,
+          "expected": 0,
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "wine",
+          "field": "clean_row_count",
+          "reported": 178,
+          "expected": 178,
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "wine",
+          "field": "mean_alcohol",
+          "reported": 13.00061797752809,
+          "expected": [
+            13.00061797752809,
+            1e-06
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈13.00061797752809 tol=1e-06"
+        },
+        {
+          "dataset": "wine",
+          "field": "correlation_alcohol_proline",
+          "reported": 0.6437200371782136,
+          "expected": [
+            0.6437200371782136,
+            1e-06
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈0.6437200371782136 tol=1e-06"
+        },
+        {
+          "dataset": "wine",
+          "field": "status",
+          "reported": "success",
+          "expected": "success",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "wine",
+          "field": "_contract",
+          "reported": "10/10",
+          "expected": "all filled",
+          "kind": "eq",
+          "pass": true,
+          "note": "[]"
+        },
+        {
+          "dataset": "wine",
+          "field": "_verification",
+          "reported": "pass",
+          "expected": "pass",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "wine",
+          "field": "_target_column",
+          "reported": "alcohol",
+          "expected": "alcohol",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "stderr_tail": "",
+      "work": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\v3_real_validation_1o81epv7\\work_uci_wine_validation",
+      "out": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\v3_real_validation_1o81epv7\\out_uci_wine_validation"
+    },
+    {
+      "dataset": "concrete",
+      "runtime_sec": 34.0,
+      "exit_code": 0,
+      "status": "success",
+      "reported": {
+        "clean_row_count": 1030,
+        "mean_strength": 35.8178358261136,
+        "sd_strength": 16.705679174867946,
+        "r_squared": 0.6154647342687214,
+        "rmse": 10.354313243016428,
+        "status": "success"
+      },
+      "independent": {
+        "input_rows": 1030,
+        "clean_rows": 1030,
+        "target_column": "Concrete compressive strength(MPa, megapascals) ",
+        "mean_strength": 35.8178358261136,
+        "sd_strength": 16.705679174867946,
+        "ols_full_r_squared": 0.6154647342687214,
+        "ols_full_rmse": 10.354313243016426,
+        "pearson_cement_strength": 0.4978327222748439
+      },
+      "checks": [
+        {
+          "dataset": "concrete",
+          "field": "clean_row_count",
+          "reported": 1030,
+          "expected": 1030,
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "concrete",
+          "field": "mean_strength",
+          "reported": 35.8178358261136,
+          "expected": [
+            35.8178358261136,
+            0.0001
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈35.8178358261136 tol=0.0001"
+        },
+        {
+          "dataset": "concrete",
+          "field": "sd_strength",
+          "reported": 16.705679174867946,
+          "expected": [
+            16.705679174867946,
+            0.0001
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈16.705679174867946 tol=0.0001"
+        },
+        {
+          "dataset": "concrete",
+          "field": "r_squared",
+          "reported": 0.6154647342687214,
+          "expected": [
+            0.6154647342687214,
+            0.005
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈0.6154647342687214 tol=0.005"
+        },
+        {
+          "dataset": "concrete",
+          "field": "rmse",
+          "reported": 10.354313243016428,
+          "expected": [
+            10.354313243016426,
+            0.2
+          ],
+          "kind": "close",
+          "pass": true,
+          "note": "expected≈10.354313243016426 tol=0.2"
+        },
+        {
+          "dataset": "concrete",
+          "field": "status",
+          "reported": "success",
+          "expected": "success",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "concrete",
+          "field": "_contract",
+          "reported": "8/8",
+          "expected": "all filled",
+          "kind": "eq",
+          "pass": true,
+          "note": "[]"
+        },
+        {
+          "dataset": "concrete",
+          "field": "_verification",
+          "reported": "pass",
+          "expected": "pass",
+          "kind": "eq",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "dataset": "concrete",
+          "field": "_ols_predictors",
+          "reported": [
+            "Cement (component 1)(kg in a m^3 mixture)",
+            "Blast Furnace Slag (component 2)(kg in a m^3 mixture)",
+            "Fly Ash (component 3)(kg in a m^3 mixture)",
+            "Water  (component 4)(kg in a m^3 mixture)",
+            "Superplasticizer (component 5)(kg in a m^3 mixture)",
+            "Coarse Aggregate  (component 6)(kg in a m^3 mixture)",
+            "Fine Aggregate (component 7)(kg in a m^3 mixture)",
+            "Age (day)"
+          ],
+          "expected": "R2≈0.615465",
+          "kind": "eq",
+          "pass": true,
+          "note": "independent OLS with the exact selected predictors"
+        }
+      ],
+      "selected_predictors": [
+        "Cement (component 1)(kg in a m^3 mixture)",
+        "Blast Furnace Slag (component 2)(kg in a m^3 mixture)",
+        "Fly Ash (component 3)(kg in a m^3 mixture)",
+        "Water  (component 4)(kg in a m^3 mixture)",
+        "Superplasticizer (component 5)(kg in a m^3 mixture)",
+        "Coarse Aggregate  (component 6)(kg in a m^3 mixture)",
+        "Fine Aggregate (component 7)(kg in a m^3 mixture)",
+        "Age (day)"
+      ],
+      "stderr_tail": "",
+      "work": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\v3_real_validation_1o81epv7\\work_concrete",
+      "out": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\v3_real_validation_1o81epv7\\out_concrete"
+    }
+  ],
+  "checks_total": 26,
+  "checks_passed": 26
+}

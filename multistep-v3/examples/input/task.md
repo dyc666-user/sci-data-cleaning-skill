@@ -1,0 +1,1 @@
+Clean the synthetic data (normalize -999 as missing and remove exact duplicate rows), compare score across groups A, B and C, describe score and biomarker, correlate score with biomarker, and produce figures with a report. This is synthetic demo data, not an official benchmark case.

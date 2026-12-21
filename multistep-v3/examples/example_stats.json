@@ -1,0 +1,10 @@
+{
+  "description": "Synthetic demonstration only; calculated from example_data.csv after exact deduplication and -999 to missing",
+  "method": "Pairwise Welch t-tests with Holm familywise correction",
+  "alternative": "two-sided",
+  "pairs": [
+    {"x1": "A", "x2": "B", "p_raw": 0.0005681777000576351, "p_holm": 0.0011363554001152703},
+    {"x1": "A", "x2": "C", "p_raw": 0.0002944405680587493, "p_holm": 0.000883321704176248},
+    {"x1": "B", "x2": "C", "p_raw": 0.011195862330203466, "p_holm": 0.011195862330203466}
+  ]
+}
