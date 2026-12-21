@@ -24,6 +24,11 @@ import shutil
 import sys
 from datetime import datetime, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import table_io  # noqa: E402
+
+ENGINE_VERSION = "3.0.0"
+
 NUM_RE = re.compile(r"^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$")
 SEP_GROUP_RE = re.compile(r"^[+-]?\d{1,3}([,  ]\d{3})+(\.\d+)?([eE][+-]?\d+)?$")
 FULLWIDTH_MAP = {ord(c): ord("0") + i for i, c in enumerate("０１２３４５６７８９")}
@@ -38,6 +43,61 @@ def sha256_bytes(data):
 def sha256_file(path):
     with open(path, "rb") as fh:
         return sha256_bytes(fh.read())
+
+
+def write_missing_svg(col_report, path, title):
+    """逐字段缺失率（清洗前/后）条形图，纯标准库 SVG，确定性输出。"""
+    from xml.sax.saxutils import escape
+    cols = list(col_report.items())
+    row_h, left, top, width = 34, 260, 50, 720
+    height = top + row_h * max(1, len(cols)) + 40
+    max_rate = max([1e-9] + [c.get("missing_rate_before", 0) for _, c in cols] + [c.get("missing_rate", 0) for _, c in cols])
+    bar_max = width - left - 120
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" font-family="Arial, sans-serif" font-size="13">',
+             f'<rect width="100%" height="100%" fill="white"/>',
+             f'<text x="20" y="28" font-size="16" font-weight="bold">{escape(title)}</text>',
+             f'<rect x="{left}" y="34" width="12" height="12" fill="#9aa5b1"/><text x="{left + 18}" y="45">before</text>',
+             f'<rect x="{left + 90}" y="34" width="12" height="12" fill="#1f7a8c"/><text x="{left + 108}" y="45">after</text>']
+    for i, (name, c) in enumerate(cols):
+        y = top + i * row_h
+        parts.append(f'<text x="{left - 8}" y="{y + 14}" text-anchor="end">{escape(str(name))}</text>')
+        for j, (key, color) in enumerate((("missing_rate_before", "#9aa5b1"), ("missing_rate", "#1f7a8c"))):
+            rate = float(c.get(key) or 0)
+            w = bar_max * rate / max_rate
+            yy = y + j * 13
+            parts.append(f'<rect x="{left}" y="{yy}" width="{w:.2f}" height="11" fill="{color}"/>')
+            parts.append(f'<text x="{left + w + 6:.2f}" y="{yy + 10}" fill="#333">{rate:.3f}</text>')
+    parts.append("</svg>")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(parts) + "\n")
+
+
+def field_issue_list(col_report):
+    """字段级问题清单：每个输出列的问题、已执行动作与未决项，全部由 col_report 推导。"""
+    items = []
+    for name, c in col_report.items():
+        issues, actions, unresolved = [], [], []
+        if c["missing_before_clean"]:
+            issues.append(f"missing_before:{c['missing_before_clean']}")
+        if c["sentinel_normalized"]:
+            issues.append(f"sentinel_values:{c['sentinel_normalized']}")
+            actions.append("sentinel_to_missing")
+        if c["unit_converted"]:
+            actions.append(f"unit_converted:{c['unit_converted']}")
+        if c["out_of_range_flagged"]:
+            issues.append(f"out_of_qc_range:{c['out_of_range_flagged']}")
+            unresolved.append("out_of_range_flagged")
+        if c["unparseable_flagged"]:
+            issues.append(f"unparseable_numeric:{c['unparseable_flagged']}")
+            unresolved.append("unparseable_flagged")
+        if c["unresolved_unit_flagged"]:
+            issues.append(f"unit_unresolved:{c['unresolved_unit_flagged']}")
+            unresolved.append("unresolved_unit_flagged")
+        if c["missing_after_clean"]:
+            unresolved.append(f"missing_after:{c['missing_after_clean']}")
+        items.append({"field": name, "issues": issues, "actions_taken": actions,
+                      "unresolved": unresolved, "rule_source": c.get("rule_source")})
+    return items
 
 
 def validate_rules(rules, header, rows, header_row):
@@ -232,17 +292,12 @@ def main():
     started = datetime.now(timezone.utc).isoformat()
 
     try:
-        text, enc_used, enc_notes = decode_input(raw, rules)
-    except SystemExit as exc:
-        print(str(exc), file=sys.stderr)
+        table = table_io.read_table(args.input, rules, raw=raw)
+    except (ValueError, UnicodeDecodeError, table_io.zipfile.BadZipFile, KeyError) as exc:
+        print(f"ERROR: cannot decode {args.input}: {exc}", file=sys.stderr)
         return 2
-
-    delim = rules.get("delimiter", "auto")
-    if delim == "auto":
-        counts = {d: sum(ln.count(d) for ln in text.splitlines()[:50]) for d in ["\t", ",", ";", "|"]}
-        delim = max(counts, key=counts.get) if max(counts.values()) > 0 else ","
-    reader = csv.reader(io.StringIO(text), delimiter=delim)
-    rows = [r for r in reader if any(c.strip() for c in r)]
+    rows, fmt, enc_used, enc_notes = table["rows"], table["format"], table["encoding"], table["notes"]
+    delim = table["delimiter"]
     if not rows:
         # 空表：正常产出空结果与报告
         pass
@@ -252,8 +307,33 @@ def main():
         return 1
     header = rows[header_row] if rows else []
     data = rows[header_row + 1:] if rows else []
+    source_row_numbers = list(range(header_row + 2, header_row + 2 + len(data)))  # 1-based，含表头
+
+    # 可选：脚注/说明行排除（skip_rows、footer_pattern）。每条排除都写入 change_log，绝不静默。
+    skip_rows = set(int(r) for r in rules.get("skip_rows", []))
+    footer_re = re.compile(rules["footer_pattern"]) if rules.get("footer_pattern") else None
+    rows_in_raw, note_rows_excluded = len(data), 0
+    if (skip_rows or footer_re) and data:
+        kept, kept_src, excluded = [], [], []
+        in_footer = False
+        for ridx, row in zip(source_row_numbers, data):
+            first = next((c for c in row if c.strip()), "")
+            is_note = (ridx in skip_rows) or (footer_re is not None and (in_footer or footer_re.search(first.strip()) is not None))
+            if footer_re is not None and footer_re.search(first.strip()):
+                in_footer = True
+            if is_note:
+                excluded.append((ridx, "skip_rows" if ridx in skip_rows else "footer_pattern", " | ".join(c for c in row if c.strip())[:300]))
+                continue
+            kept.append(row); kept_src.append(ridx)
+        for ridx, rule, text in excluded:
+            clog.current_record = f"row:{ridx}"
+            clog.add(ridx, None, text, None, f"note_row:{rule}", "excluded",
+                     note="note/footnote row excluded from data rows per rules; text preserved here")
+        data, source_row_numbers = kept, kept_src
+        note_rows_excluded = len(excluded)
+
     try:
-        validate_rules(rules, header, rows, header_row)
+        validate_rules(rules, header, (rows[:header_row + 1] + data) if rows else rows, header_row)
     except ValueError as exc:
         print(f"ERROR: invalid table/rules: {exc}", file=sys.stderr)
         return 1
@@ -275,7 +355,7 @@ def main():
     per_col_stats = {h: {"missing": 0, "sentinel": 0, "converted": 0,
                          "out_of_range": 0, "unparseable": 0, "unresolved_unit": 0} for h in header}
 
-    for ridx, row in enumerate(data, start=header_row + 2):  # 原始行号(1-based, 含表头)
+    for ridx, row in zip(source_row_numbers, data):  # 原始行号(1-based, 含表头)，排除脚注后保持真实来源行号
         out_row = list(row) + [""] * (len(header) - len(row))
         record_column = rules.get("record_id_column")
         clog.current_record = (out_row[header.index(record_column)] if record_column in header else f"row:{ridx}")
@@ -469,19 +549,26 @@ def main():
             "qc_range_basis": colrules.get(h, {}).get("range_basis", "post_conversion") if colrules.get(h, {}).get("range") else None,
             "rule_source": colrules.get(h, {}).get("source"),
         }
+    figure_path = os.path.join(args.outdir, "qc_missing.svg")
+    write_missing_svg(col_report, figure_path, f"Missing rate per field (before/after) - {args.case_id}")
     qc = {
         "case_id": args.case_id,
         "input_file": args.input,
+        "input_format": fmt,
         "input_sha256": sha256_bytes(raw),
         "rules_sha256": sha256_bytes(rules_bytes),
         "cleaned_sha256": sha256_file(cleaned_path),
         "change_log_sha256": sha256_file(log_path),
         "row_lineage_sha256": sha256_file(lineage_path),
-        "engine_version": "2.0.0",
-        "encoding_used": enc_used,
+        "qc_figure": {"path": "qc_missing.svg", "sha256": sha256_file(figure_path),
+                      "note": "rendered from columns.* missing rates; verify against qc_report.json"},
+        "engine_version": ENGINE_VERSION,
+        "encoding_used": enc_used or "n/a",
         "encoding_notes": enc_notes,
-        "delimiter": {"\t": "\\t"}.get(delim, delim),
+        "delimiter": {"\t": "\\t"}.get(delim, delim) if delim else "n/a",
         "rows_in": len(data),
+        "rows_in_raw": rows_in_raw,
+        "note_rows_excluded": note_rows_excluded,
         "rows_out": len(cleaned_rows),
         "exact_duplicate_rows_remaining": exact_dups,
         "key_duplicate_rows": dup_group_count,
@@ -490,6 +577,7 @@ def main():
         "duplicate_conflict_flags": dup_conflict,
         "dedup_action": dedup.get("action", "flag_only") if dedup.get("keys") else None,
         "columns": col_report,
+        "field_issue_list": field_issue_list(col_report),
         "change_log_records": len(clog.records),
         "imputation_performed": False,
         "generated_utc": started,
@@ -501,10 +589,17 @@ def main():
 
     md = ["# 数据质量报告（由脚本生成，数字可重算）", ""]
     md.append(f"- case_id: {args.case_id}")
-    md.append(f"- 输入: {args.input} | 编码: {enc_used} | 分隔符: {qc['delimiter']}")
-    md.append(f"- 行数: 输入 {qc['rows_in']} → 输出 {qc['rows_out']} | 变更/标记记录: {len(clog.records)} 条")
+    md.append(f"- 输入: {args.input} | 格式: {qc['input_format']} | 编码: {qc['encoding_used']} | 分隔符: {qc['delimiter']}")
+    md.append(f"- 行数: 输入 {qc['rows_in_raw']}（排除脚注/说明行 {note_rows_excluded}）→ 输出 {qc['rows_out']} | 变更/标记记录: {len(clog.records)} 条")
     md.append(f"- 缺失值填补: 未执行（按规则禁止 imputation）")
     md.append(f"- 键重复标记: {dup_group_count} | 完全重复行(剩余): {exact_dups}")
+    md.append(f"- 字段级问题清单见 qc_report.json 的 field_issue_list；缺失率图: qc_missing.svg")
+    md.append("")
+    md.append("## 字段级问题清单")
+    md.append("| 字段 | 问题 | 已执行动作 | 未决（需人工确认） |")
+    md.append("|---|---|---|---|")
+    for item in qc["field_issue_list"]:
+        md.append(f"| {item['field']} | {', '.join(item['issues']) or '-'} | {', '.join(item['actions_taken']) or '-'} | {', '.join(item['unresolved']) or '-'} |")
     md.append("")
     md.append("| 列 | 缺失 | 缺失率 | 哨兵归一 | 单位换算 | 超范围flag | 无法解析flag | 单位未决flag |")
     md.append("|---|---|---|---|---|---|---|---|")
@@ -523,7 +618,7 @@ def main():
     if os.path.abspath(args.rules) != os.path.abspath(rules_snapshot):
         shutil.copyfile(args.rules, rules_snapshot)
     run_log = {
-        "case_id": args.case_id, "status": "success", "engine_version": "2.0.0",
+        "case_id": args.case_id, "status": "success", "engine_version": ENGINE_VERSION,
         "started_utc": started, "finished_utc": datetime.now(timezone.utc).isoformat(),
         "python": platform.python_version(), "input_sha256": sha256_bytes(raw),
         "rules_sha256": sha256_bytes(rules_bytes), "rows_in": len(data), "rows_out": len(cleaned_rows),

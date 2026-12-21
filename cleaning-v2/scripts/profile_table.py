@@ -20,6 +20,9 @@ import re
 import sys
 from collections import Counter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import table_io  # noqa: E402
+
 CANDIDATE_ENCODINGS = ["utf-8-sig", "utf-8", "gb18030", "big5", "latin-1"]
 KNOWN_SENTINELS = ["-999", "-999.0", "-99", "N/A", "NA", "n/a", "null", "NULL",
                    "None", "nan", "NaN", "missing", "MISSING", "--", "-", ""]
@@ -119,50 +122,89 @@ def main():
               "has_utf8_bom": raw.startswith(b"\xef\xbb\xbf"),
               "nul_bytes": raw.count(b"\x00")}
 
-    decodes = try_decode(raw)
-    if not decodes:
-        report["error"] = "no candidate encoding could decode the file"
-        with open(args.out, "w", encoding="utf-8") as fh:
-            json.dump(report, fh, ensure_ascii=False, indent=2)
-        print(f"ERROR: undecodable file, see {args.out}", file=sys.stderr)
-        return 2
-
-    best = decodes[0]
-    report["encoding_candidates"] = [
-        {k: c[k] for k in ("encoding", "replacement_chars", "mojibake_score")} for c in decodes]
-    report["recommended_encoding"] = best["encoding"]
-    if best["mojibake_score"] > 0:
-        report["warning"] = ("best-effort decode still contains mojibake-suspect characters; "
-                             "file may have been transcoded before (e.g. UTF-8 read as GBK/latin-1). "
-                             "Repair only via an explicit rule, see references/fault-taxonomy.md")
-
-    text = best["text"]
-    delim, dcounts = guess_delimiter(text)
-    report["delimiter_guess"] = {"delimiter": {"\t": "\\t"}.get(delim, delim), "stats": dcounts}
-
-    lines = text.splitlines()
-    report["line_count"] = len(lines)
-    if delim:
-        reader = csv.reader(io.StringIO(text), delimiter=delim)
-        rows = [r for r in reader if any(c.strip() for c in r)]
+    if table_io.is_xlsx(raw):
+        try:
+            table = table_io.read_table(args.input, {}, raw=raw)
+        except Exception as exc:  # xlsx 结构损坏
+            report["error"] = f"xlsx cannot be parsed: {exc}"
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(report, fh, ensure_ascii=False, indent=2)
+            print(f"ERROR: {report['error']}", file=sys.stderr)
+            return 2
+        report["input_format"] = "xlsx"
+        report["format_notes"] = table["notes"]
+        rows = table["rows"]
+        report["nonempty_rows"] = len(rows)
+        if not rows:
+            report["note"] = "empty worksheet"
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(report, fh, ensure_ascii=False, indent=2)
+            return 0
+        header = rows[0]
+        report["header"] = header
+        report["sample_rows"] = rows[1:1 + args.sample_rows]
+        ncols = len(header)
+        ragged = [i for i, r in enumerate(rows[1:], start=2) if len(r) != ncols]
+        if ragged:
+            report["ragged_rows(row numbers, first 10)"] = ragged[:10]
+        report["suspected_note_rows"] = [{"row": i, "text": next(c for c in r if c.strip())[:120]}
+                                         for i, r in enumerate(rows[1:], start=2)
+                                         if ncols > 1 and sum(1 for c in r if c.strip()) == 1][:10]
+        data = rows[1:]
     else:
-        rows = [[ln] for ln in lines if ln.strip()]
-    report["nonempty_rows"] = len(rows)
-    if not rows:
-        report["note"] = "empty table: no non-empty rows"
-        with open(args.out, "w", encoding="utf-8") as fh:
-            json.dump(report, fh, ensure_ascii=False, indent=2)
-        return 0
+        decodes = try_decode(raw)
+        if not decodes:
+            report["error"] = "no candidate encoding could decode the file"
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(report, fh, ensure_ascii=False, indent=2)
+            print(f"ERROR: undecodable file, see {args.out}", file=sys.stderr)
+            return 2
 
-    header = rows[0]
-    report["header"] = header
-    report["sample_rows"] = rows[1:1 + args.sample_rows]
-    ncols = len(header)
-    ragged = [i for i, r in enumerate(rows[1:], start=2) if len(r) != ncols]
-    if ragged:
-        report["ragged_rows(line numbers, first 10)"] = ragged[:10]
+        best = decodes[0]
+        report["encoding_candidates"] = [
+            {k: c[k] for k in ("encoding", "replacement_chars", "mojibake_score")} for c in decodes]
+        report["recommended_encoding"] = best["encoding"]
+        if best["mojibake_score"] > 0:
+            report["warning"] = ("best-effort decode still contains mojibake-suspect characters; "
+                                 "file may have been transcoded before (e.g. UTF-8 read as GBK/latin-1). "
+                                 "Repair only via an explicit rule, see references/fault-taxonomy.md")
 
-    data = rows[1:]
+        text = best["text"]
+        delim, dcounts = guess_delimiter(text)
+        report["delimiter_guess"] = {"delimiter": {"\t": "\\t"}.get(delim, delim), "stats": dcounts}
+
+        lines = text.splitlines()
+        report["line_count"] = len(lines)
+        if table_io.looks_like_markdown(text):
+            report["input_format"] = "markdown"
+            rows = table_io.parse_markdown_table(text)
+            delim = "|"
+        else:
+            report["input_format"] = "csv"
+            if delim:
+                reader = csv.reader(io.StringIO(text), delimiter=delim)
+                rows = [r for r in reader if any(c.strip() for c in r)]
+            else:
+                rows = [[ln] for ln in lines if ln.strip()]
+        report["nonempty_rows"] = len(rows)
+        if not rows:
+            report["note"] = "empty table: no non-empty rows"
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(report, fh, ensure_ascii=False, indent=2)
+            return 0
+
+        header = rows[0]
+        report["header"] = header
+        report["sample_rows"] = rows[1:1 + args.sample_rows]
+        ncols = len(header)
+        ragged = [i for i, r in enumerate(rows[1:], start=2) if len(r) != ncols]
+        if ragged:
+            report["ragged_rows(line numbers, first 10)"] = ragged[:10]
+        # 疑似脚注/说明行：仅一个非空单元格且列数>1（如 "Note: ..."），供 footer_pattern 规则参考
+        report["suspected_note_rows"] = [{"row": i, "text": next(c for c in r if c.strip())[:120]}
+                                         for i, r in enumerate(rows[1:], start=2)
+                                         if ncols > 1 and sum(1 for c in r if c.strip()) == 1][:10]
+        data = rows[1:]
     cols = []
     for ci in range(ncols):
         vals = [(r[ci] if ci < len(r) else "") for r in data]
@@ -189,7 +231,8 @@ def main():
 
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)
-    print(f"OK profile -> {args.out} (encoding={best['encoding']}, rows={len(data)}, cols={ncols})")
+    print(f"OK profile -> {args.out} (format={report.get('input_format')}, encoding={report.get('recommended_encoding', 'n/a')}, "
+          f"rows={len(data)}, cols={ncols})")
     return 0
 
 

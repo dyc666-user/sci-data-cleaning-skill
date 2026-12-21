@@ -47,15 +47,18 @@ def main():
                 print(f"ERROR replay execution: {report['error']}", file=sys.stderr)
                 return 1
             mismatches = []
-            for name in ("cleaned.csv", "change_log.jsonl", "row_lineage.json"):
+            for name in ("cleaned.csv", "change_log.jsonl", "row_lineage.json", "qc_missing.svg"):
                 expected, actual = replay / name, outdir / name
-                if expected.read_bytes() != actual.read_bytes():
-                    mismatches.append({"artifact": name, "expected_sha256": digest(expected), "actual_sha256": digest(actual)})
+                if expected.exists() or actual.exists():
+                    if not (expected.exists() and actual.exists()) or expected.read_bytes() != actual.read_bytes():
+                        mismatches.append({"artifact": name,
+                                           "expected_sha256": digest(expected) if expected.exists() else None,
+                                           "actual_sha256": digest(actual) if actual.exists() else None})
             if normalized_qc(replay / "qc_report.json") != normalized_qc(outdir / "qc_report.json"):
                 mismatches.append({"artifact": "qc_report.json", "comparison": "canonical JSON excluding generated_utc"})
             report["status"] = "pass" if not mismatches else "fail"
             report["mismatches"] = mismatches
-            report["compared"] = ["cleaned.csv", "change_log.jsonl", "row_lineage.json", "qc_report.json"]
+            report["compared"] = ["cleaned.csv", "change_log.jsonl", "row_lineage.json", "qc_missing.svg", "qc_report.json"]
         (outdir / "replay_check.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         if mismatches:
             print(f"REPLAY MISMATCH: {len(mismatches)} artifacts", file=sys.stderr)

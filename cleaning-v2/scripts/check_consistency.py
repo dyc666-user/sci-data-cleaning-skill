@@ -15,6 +15,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
 from collections import Counter
 
@@ -110,6 +111,49 @@ def main():
     # 5) 禁止填补：cleaned 中不应出现由 change log 之外的"新值"
     if qc.get("imputation_performed") not in (False, None):
         problems.append("imputation_performed must be false for this task")
+
+    # 6) 脚注/说明行排除数必须与日志一致（排除行不得静默）
+    if "note_rows_excluded" in qc:
+        excluded = sum(1 for r in changes if str(r.get("rule", "")).startswith("note_row:") and r.get("action") == "excluded")
+        if qc["note_rows_excluded"] != excluded:
+            problems.append(f"note_rows_excluded: report={qc['note_rows_excluded']} recomputed={excluded}")
+        if qc.get("rows_in_raw") is not None and qc.get("rows_in_raw") - excluded != qc.get("rows_in"):
+            problems.append(f"rows_in_raw - excluded != rows_in: {qc.get('rows_in_raw')} - {excluded} != {qc.get('rows_in')}")
+
+    # 7) 字段级问题清单必须与 columns 段的数字一致
+    fil = {item.get("field"): item for item in qc.get("field_issue_list", [])}
+    if "field_issue_list" in qc:
+        for col, rep in qc.get("columns", {}).items():
+            item = fil.get(col)
+            if item is None:
+                problems.append(f"field_issue_list missing entry for column {col!r}")
+                continue
+            expect = {
+                "missing_before": rep.get("missing_before_clean", 0),
+                "sentinel_values": rep.get("sentinel_normalized", 0),
+                "out_of_qc_range": rep.get("out_of_range_flagged", 0),
+                "unparseable_numeric": rep.get("unparseable_flagged", 0),
+                "unit_unresolved": rep.get("unresolved_unit_flagged", 0),
+            }
+            for prefix, count in expect.items():
+                listed = [i for i in item.get("issues", []) if i.startswith(prefix + ":")]
+                if count and (not listed or not listed[0].endswith(f":{count}")):
+                    problems.append(f"field_issue_list {col} {prefix}: listed={listed} columns={count}")
+                if not count and listed:
+                    problems.append(f"field_issue_list {col} {prefix}: listed={listed} but columns=0")
+            if (rep.get("missing_after_clean", 0) > 0) != any(u.startswith("missing_after:") for u in item.get("unresolved", [])):
+                problems.append(f"field_issue_list {col}: missing_after unresolved marker disagrees with columns")
+
+    # 8) 可选：qc 图哈希（图与报告同目录时校验）
+    figure = qc.get("qc_figure")
+    if figure and figure.get("sha256"):
+        fig_path = os.path.join(os.path.dirname(os.path.abspath(args.qcreport)), figure.get("path", "qc_missing.svg"))
+        if os.path.isfile(fig_path):
+            actual = sha256_file(fig_path)
+            if actual != figure["sha256"]:
+                problems.append(f"qc_figure.sha256: report={figure['sha256']} actual={actual}")
+        else:
+            problems.append(f"qc_figure file missing: {fig_path}")
 
     if problems:
         print("INCONSISTENT:")
