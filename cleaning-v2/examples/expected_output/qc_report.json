@@ -1,16 +1,24 @@
 {
   "case_id": "EXAMPLE-DEMO",
-  "input_file": "examples\\example_raw.csv",
+  "input_file": "bohrium\\cleaning-v3\\examples\\example_raw.csv",
+  "input_format": "csv",
   "input_sha256": "6193085b274feb3d87091ee11d9a4392760dbcca85dc19059698af11371b9fe7",
   "rules_sha256": "463195ff8c3f695d8175a18ff085bb5df791a3411c75977cf447413d9bcffef8",
   "cleaned_sha256": "c31fde33860e3c61085c56924d28f624f5e15832ba883eca3e411aec88d1f3ad",
   "change_log_sha256": "bb45028b60457cf7f00634efdccd0b7d1b5b03fa0d403b67fe308dd5a52dd7d5",
   "row_lineage_sha256": "ffbe081b0d37bd7ef006ea538c95635523c1b9f9f7504705b23701e120f303bd",
-  "engine_version": "2.0.0",
+  "qc_figure": {
+    "path": "qc_missing.svg",
+    "sha256": "61966e51666d4c0a8959ffe1a9fb62f49c3483b9d0641b4645fd1839c7a87e7d",
+    "note": "rendered from columns.* missing rates; verify against qc_report.json"
+  },
+  "engine_version": "3.0.0",
   "encoding_used": "utf-8-sig",
   "encoding_notes": [],
   "delimiter": ",",
   "rows_in": 7,
+  "rows_in_raw": 7,
+  "note_rows_excluded": 0,
   "rows_out": 7,
   "exact_duplicate_rows_remaining": 0,
   "key_duplicate_rows": 1,
@@ -72,8 +80,52 @@
       "rule_source": null
     }
   },
+  "field_issue_list": [
+    {
+      "field": "sample_id",
+      "issues": [],
+      "actions_taken": [],
+      "unresolved": [],
+      "rule_source": null
+    },
+    {
+      "field": "concentration_ugL",
+      "issues": [
+        "missing_before:1",
+        "sentinel_values:1",
+        "unparseable_numeric:1"
+      ],
+      "actions_taken": [
+        "sentinel_to_missing",
+        "unit_converted:5"
+      ],
+      "unresolved": [
+        "unparseable_flagged",
+        "missing_after:1"
+      ],
+      "rule_source": "synthetic workorder: concentration unit"
+    },
+    {
+      "field": "yield_percent",
+      "issues": [
+        "out_of_qc_range:1"
+      ],
+      "actions_taken": [],
+      "unresolved": [
+        "out_of_range_flagged"
+      ],
+      "rule_source": "synthetic dictionary: yield percent"
+    },
+    {
+      "field": "batch_note",
+      "issues": [],
+      "actions_taken": [],
+      "unresolved": [],
+      "rule_source": null
+    }
+  ],
   "change_log_records": 15,
   "imputation_performed": false,
-  "generated_utc": "2026-12-14T11:07:27.534679+00:00",
+  "generated_utc": "2026-12-16T12:07:19.538479+00:00",
   "generator": "clean_table.py (stdlib, deterministic)"
 }

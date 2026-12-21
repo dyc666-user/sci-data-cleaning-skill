@@ -1,0 +1,71 @@
+{
+  "encoding": "auto",
+  "delimiter": "auto",
+  "header_row": 0,
+  "sentinels": [],
+  "keep_raw_columns": true,
+  "columns": {
+    "sample_id": {
+      "source": "example_dictionary.md:sample_id",
+      "rename": "样品编号"
+    },
+    "conc_mgL": {
+      "source": "example_dictionary.md:conc_mgL",
+      "rename": "浓度",
+      "type": "number",
+      "unit_from": "mg/L",
+      "range": [
+        0,
+        100000
+      ],
+      "range_basis": "pre_conversion",
+      "sentinels": [
+        "-999",
+        "N/A"
+      ]
+    },
+    "yield_pct": {
+      "source": "example_dictionary.md:yield_pct",
+      "rename": "收率",
+      "type": "number",
+      "unit_from": "%",
+      "range": [
+        0,
+        100
+      ],
+      "range_basis": "pre_conversion",
+      "sentinels": [
+        "-999"
+      ]
+    },
+    "batch_note": {
+      "source": "example_dictionary.md:batch_note",
+      "rename": "批次备注"
+    }
+  },
+  "dedup": {
+    "keys": [
+      "sample_id"
+    ],
+    "action": "flag_only",
+    "on_conflict": "flag",
+    "source": "example_dictionary.md:sample_id"
+  },
+  "record_id_column": "sample_id",
+  "_draft": {
+    "generated_by": "draft_rules.py",
+    "dictionary": "example_dictionary.md",
+    "dictionary_format": "markdown",
+    "dictionary_fields": 4,
+    "todo": [
+      "review every rule against the workorder; add unit_to/unit_factor (or unit_map) only where the workorder/dictionary states both units",
+      "set encoding/delimiter/header_row and footer_pattern/skip_rows from the actual file (see profile)",
+      "dedup.action stays flag_only unless the workorder explicitly requires dropping duplicates"
+    ],
+    "suggested_sentinels_from_profile (confirm before use)": {
+      "conc_mgL": {
+        "-999": 1
+      }
+    }
+  }
+}

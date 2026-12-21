@@ -1,13 +1,14 @@
 {
   "status": "pass",
-  "input": "examples\\example_raw.csv",
-  "rules": "examples\\example_rules.json",
-  "outdir": "examples\\expected_output",
+  "input": "bohrium\\cleaning-v3\\examples\\example_raw.csv",
+  "rules": "bohrium\\cleaning-v3\\examples\\example_rules.json",
+  "outdir": "C:\\Users\\ddyycc\\AppData\\Local\\Temp\\brain\\clean-ex",
   "mismatches": [],
   "compared": [
     "cleaned.csv",
     "change_log.jsonl",
     "row_lineage.json",
+    "qc_missing.svg",
     "qc_report.json"
   ]
 }

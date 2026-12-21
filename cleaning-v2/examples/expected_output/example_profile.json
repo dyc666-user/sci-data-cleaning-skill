@@ -1,5 +1,5 @@
 {
-  "input": "examples\\example_raw.csv",
+  "input": "bohrium\\cleaning-v3\\examples\\example_raw.csv",
   "bytes": 230,
   "has_utf8_bom": false,
   "nul_bytes": 0,
@@ -49,6 +49,7 @@
     }
   },
   "line_count": 8,
+  "input_format": "csv",
   "nonempty_rows": 8,
   "header": [
     "sample_id",
@@ -88,6 +89,7 @@
       "ok"
     ]
   ],
+  "suspected_note_rows": [],
   "columns": [
     {
       "column": "sample_id",
